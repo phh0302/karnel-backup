@@ -6,7 +6,7 @@
    script twice adds nothing the second time.
    Places are real; prices, ratings, room counts and seats are
    ILLUSTRATIVE sample values, like the rest of the sample data.
-   No photos yet: ImageUrl is NULL, so the site shows the placeholder.
+   Photos come from Wikimedia Commons; see Docs/Image_Credits.md.
    ===================================================================== */
 USE KarnelTravelDB;
 GO
@@ -78,6 +78,61 @@ FROM (VALUES
 ) AS v(City, Name, Stars, Address, Price, Total, Available, Rating, Facilities, Description, IsNew)
 JOIN Locations l ON l.City = v.City
 WHERE NOT EXISTS (SELECT 1 FROM Resorts r WHERE r.Name = v.Name);
+GO
+
+-- ---------------------------------------------------------------------
+-- Photos (only fills rows that have no photo yet)
+-- ---------------------------------------------------------------------
+UPDATE x SET ImageUrl = v.ImageUrl
+FROM Hotels x JOIN (VALUES
+ (N'Lotte Hotel Hanoi', N'/images/hotels/lotte-hotel-hanoi.jpg'),
+ (N'Hanoi La Siesta Hotel & Spa', N'/images/hotels/la-siesta-hanoi.jpg'),
+ (N'Wyndham Legend Halong', N'/images/hotels/wyndham-legend-halong.jpg'),
+ (N'Mường Thanh Luxury Quảng Ninh', N'/images/hotels/muong-thanh-quang-ninh.jpg'),
+ (N'Pao''s Sapa Leisure Hotel', N'/images/hotels/paos-sapa.jpg'),
+ (N'Indochine Palace', N'/images/hotels/indochine-palace-hue.jpg'),
+ (N'Saigon Morin Hotel', N'/images/hotels/saigon-morin-hue.jpg'),
+ (N'Grand Mercure Danang', N'/images/hotels/grand-mercure-danang.jpg'),
+ (N'Little Riverside Hoi An', N'/images/hotels/little-riverside-hoi-an.jpg'),
+ (N'InterContinental Nha Trang', N'/images/hotels/intercontinental-nha-trang.jpg'),
+ (N'Liberty Central Nha Trang', N'/images/hotels/liberty-central-nha-trang.jpg'),
+ (N'Ladalat Hotel', N'/images/hotels/ladalat-hotel.jpg'),
+ (N'Du Parc Hotel Dalat', N'/images/hotels/du-parc-dalat.jpg'),
+ (N'Caravelle Saigon', N'/images/hotels/caravelle-saigon.jpg'),
+ (N'Hotel Majestic Saigon', N'/images/hotels/majestic-saigon.jpg'),
+ (N'Seashells Phu Quoc Hotel & Spa', N'/images/hotels/seashells-phu-quoc.jpg'),
+ (N'Best Western Premier Sonasea Phu Quoc', N'/images/hotels/sonasea-phu-quoc.jpg')
+) AS v(Name, ImageUrl) ON x.Name = v.Name
+WHERE x.ImageUrl IS NULL;
+GO
+
+UPDATE x SET ImageUrl = v.ImageUrl
+FROM Restaurants x JOIN (VALUES
+ (N'Phở Thìn Lò Đúc', N'/images/restaurants/pho-thin-lo-duc.jpg'),
+ (N'Bún Chả Đắc Kim', N'/images/restaurants/bun-cha-dac-kim.jpg'),
+ (N'Hill Station Signature Restaurant', N'/images/restaurants/hill-station-sapa.jpg'),
+ (N'Little Sapa', N'/images/restaurants/little-sapa.jpg'),
+ (N'Madam Thu', N'/images/restaurants/madam-thu-hue.jpg'),
+ (N'Bánh Xèo Bà Dưỡng', N'/images/restaurants/banh-xeo-ba-duong.jpg'),
+ (N'Bánh Mì Phượng', N'/images/restaurants/banh-mi-phuong.jpg'),
+ (N'Nem Nướng Đặng Văn Quyên', N'/images/restaurants/nem-nuong-dang-van-quyen.jpg'),
+ (N'Bánh Căn Nhà Chung', N'/images/restaurants/banh-can-nha-chung.jpg'),
+ (N'Phở Hòa Pasteur', N'/images/restaurants/pho-hoa-pasteur.jpg'),
+ (N'Bún Quậy Kiến Xây', N'/images/restaurants/bun-quay-kien-xay.jpg')
+) AS v(Name, ImageUrl) ON x.Name = v.Name
+WHERE x.ImageUrl IS NULL;
+GO
+
+UPDATE x SET ImageUrl = v.ImageUrl
+FROM Resorts x JOIN (VALUES
+ (N'Melia Ba Vi Mountain Retreat', N'/images/resorts/melia-ba-vi.jpg'),
+ (N'Vinpearl Resort & Spa Ha Long', N'/images/resorts/vinpearl-ha-long.jpg'),
+ (N'Vedana Lagoon Resort & Spa', N'/images/resorts/vedana-lagoon.jpg'),
+ (N'Terracotta Hotel & Resort Dalat', N'/images/resorts/terracotta-dalat.jpg'),
+ (N'Melia Ho Tram Beach Resort', N'/images/resorts/melia-ho-tram.jpg'),
+ (N'Fusion Resort Phu Quoc', N'/images/resorts/fusion-phu-quoc.jpg')
+) AS v(Name, ImageUrl) ON x.Name = v.Name
+WHERE x.ImageUrl IS NULL;
 GO
 
 PRINT 'Extra hotels, restaurants and resorts added.';
