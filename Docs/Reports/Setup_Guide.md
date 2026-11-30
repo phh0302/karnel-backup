@@ -16,6 +16,7 @@
 1. Open SQL Server Management Studio and connect to your server.
 2. Open `Database/01_create_schema.sql` and press **Execute**. It creates `KarnelTravelDB` (and drops an old copy first).
 3. Open `Database/02_seed_data.sql` and press **Execute**. It loads the sample data.
+   Then open `Database/04_more_places.sql` and press **Execute**. It adds more hotels, restaurants and resorts (safe to run again).
 
 ## 3. Connection string
 

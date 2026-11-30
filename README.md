@@ -20,7 +20,7 @@ Built with **ASP.NET Core MVC 8 (C#)**, **Entity Framework Core** and **Microsof
 
 ## Quick start
 
-1. Run `Database/01_create_schema.sql` then `Database/02_seed_data.sql` in SQL Server Management Studio.
+1. Run `Database/01_create_schema.sql`, `Database/02_seed_data.sql`, then `Database/04_more_places.sql` (extra hotels, restaurants and resorts) in SQL Server Management Studio.
 2. Check the connection string in `src/KarnelTravelGuide/appsettings.json`.
 3. Open `KarnelTravelGuide.sln` in Visual Studio 2022 and press F5, or run `dotnet run --project src/KarnelTravelGuide`.
 4. To use the real domain locally, follow `Docs/Reports/Setup_Guide.md`.
