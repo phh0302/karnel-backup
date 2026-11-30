@@ -76,4 +76,17 @@
             </div>
         </section>
     }
+
+    @if (Model.Extra.Any())
+    {
+        <section class="kt-section">
+            <h2>@Model.ExtraTitle</h2>
+            <div class="row g-4 mt-1">
+                @foreach (var card in Model.Extra)
+                {
+                    <div class="col-sm-6 col-lg-3"><partial name="_PlaceCard" model="card" /></div>
+                }
+            </div>
+        </section>
+    }
 </div>

@@ -88,6 +88,8 @@ public class DetailViewModel
     public List<(string Label, string Value)> Facts { get; set; } = new();
     public List<PlaceCard> Related { get; set; } = new();  // spots in a package, places nearby
     public string RelatedTitle { get; set; } = "";
+    public List<PlaceCard> Extra { get; set; } = new();    // second list, e.g. restaurants near a spot
+    public string ExtraTitle { get; set; } = "";
     public string? BookServiceType { get; set; }           // null = nothing to book (tourist spot)
     public int BookServiceId { get; set; }
 }

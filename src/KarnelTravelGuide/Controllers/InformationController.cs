@@ -119,9 +119,20 @@ public class InformationController : Controller
         var s = await _db.TouristSpots.Include(x => x.Location).FirstOrDefaultAsync(x => x.SpotId == id);
         if (s == null) return NotFound();
 
-        // Places to stay in the same city, shown under the spot
-        var hotels = await _db.Hotels.Include(h => h.Location).Where(h => h.LocationId == s.LocationId).Take(3).ToListAsync();
-        var resorts = await _db.Resorts.Include(r => r.Location).Where(r => r.LocationId == s.LocationId).Take(3).ToListAsync();
+        // Only places in the same province/city as the spot are shown under it
+        string province = s.Location?.Province ?? "";
+        var hotels = await _db.Hotels.Include(h => h.Location)
+            .Where(h => h.Location!.Province == province)
+            .OrderBy(h => h.LocationId != s.LocationId).ThenByDescending(h => h.Stars)
+            .Take(4).ToListAsync();
+        var resorts = await _db.Resorts.Include(r => r.Location)
+            .Where(r => r.Location!.Province == province)
+            .OrderBy(r => r.LocationId != s.LocationId).ThenByDescending(r => r.Stars)
+            .Take(4).ToListAsync();
+        var restaurants = await _db.Restaurants.Include(r => r.Location)
+            .Where(r => r.Location!.Province == province)
+            .OrderBy(r => r.LocationId != s.LocationId).ThenByDescending(r => r.Rating)
+            .Take(4).ToListAsync();
 
         var model = new DetailViewModel
         {
@@ -135,8 +146,10 @@ public class InformationController : Controller
                 ("Entry fee", Money.Vnd(s.EntryFee, zeroIsFree: true)),
                 ("Best time to visit", s.BestTime ?? "-")
             },
-            RelatedTitle = $"Places to stay in {s.Location?.City}",
-            Related = hotels.Select(Cards.From).Concat(resorts.Select(Cards.From)).ToList()
+            RelatedTitle = $"Places to stay in {province}",
+            Related = hotels.Select(Cards.From).Concat(resorts.Select(Cards.From)).Take(4).ToList(),
+            ExtraTitle = $"Restaurants in {province}",
+            Extra = restaurants.Select(Cards.From).ToList()
         };
         return View("Detail", model);
     }
