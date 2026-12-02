@@ -40,6 +40,18 @@ builder.Services.AddScoped<IPasswordHasher<Admin>, PasswordHasher<Admin>>();
 
 var app = builder.Build();
 
+// ---- Database ----
+// On a new PC the database does not exist yet: create it from the scripts in /Database.
+try
+{
+    DatabaseSetup.EnsureCreated(builder.Configuration.GetConnectionString("KarnelDb")!,
+        app.Environment.ContentRootPath, app.Logger);
+}
+catch (Exception ex)
+{
+    app.Logger.LogError(ex, "Automatic database setup failed. Run the scripts in /Database by hand (see README).");
+}
+
 // ---- Culture ----
 // Use en-US for parsing form input so numbers like "4.5" and dates "2026-12-01" bind the same
 // way on every PC, whatever the Windows regional setting is. Prices are still shown in VND
