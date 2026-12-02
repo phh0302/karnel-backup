@@ -27,7 +27,7 @@
     <header class="kt-header">
         <nav class="navbar navbar-expand-lg navbar-dark">
             <div class="container">
-                <a class="navbar-brand kt-brand" asp-controller="Home" asp-action="Index">
+                <a class="navbar-brand kt-brand" asp-area="" asp-controller="Home" asp-action="Index">
                     <img src="~/favicon.svg" alt="" width="32" height="32" />
                     <span>Karnel <strong>Travel Guide</strong></span>
                 </a>
@@ -37,23 +37,23 @@
                 </button>
                 <div class="collapse navbar-collapse" id="mainMenu">
                     <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link @Active("Home")" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li class="nav-item"><a class="nav-link @Active("Home")" asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
                         <li class="nav-item"><a class="nav-link @Active("About")" href="/About">About Us</a></li>
-                        <li class="nav-item"><a class="nav-link @Active("Search")" asp-controller="Search" asp-action="Index">Search</a></li>
+                        <li class="nav-item"><a class="nav-link @Active("Search")" asp-area="" asp-controller="Search" asp-action="Index">Search</a></li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle @Active("Information")" href="#" role="button"
                                data-bs-toggle="dropdown" aria-expanded="false">Information</a>
                             <ul class="dropdown-menu dropdown-menu-end">
-                                <li><a class="dropdown-item" asp-controller="Information" asp-action="Index">All information</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Information" asp-action="Index">All information</a></li>
                                 <li><hr class="dropdown-divider" /></li>
-                                <li><a class="dropdown-item" asp-controller="Information" asp-action="TouristSpots">Tourist Spots</a></li>
-                                <li><a class="dropdown-item" asp-controller="Information" asp-action="Travel">Travel Information</a></li>
-                                <li><a class="dropdown-item" asp-controller="Information" asp-action="Hotels">Hotel Information</a></li>
-                                <li><a class="dropdown-item" asp-controller="Information" asp-action="Restaurants">Restaurant Information</a></li>
-                                <li><a class="dropdown-item" asp-controller="Information" asp-action="Resorts">Resorts Information</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Information" asp-action="TouristSpots">Tourist Spots</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Information" asp-action="Travel">Travel Information</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Information" asp-action="Hotels">Hotel Information</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Information" asp-action="Restaurants">Restaurant Information</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Information" asp-action="Resorts">Resorts Information</a></li>
                             </ul>
                         </li>
-                        <li class="nav-item"><a class="nav-link @Active("Contact")" asp-controller="Contact" asp-action="Index">Contact Us</a></li>
+                        <li class="nav-item"><a class="nav-link @Active("Contact")" asp-area="" asp-controller="Contact" asp-action="Index">Contact Us</a></li>
                     </ul>
                 </div>
             </div>
@@ -76,10 +76,10 @@
                 <div class="col-6 col-md-3">
                     <h3 class="kt-footer-sub">Explore</h3>
                     <ul class="list-unstyled">
-                        <li><a asp-controller="Information" asp-action="TouristSpots">Tourist Spots</a></li>
-                        <li><a asp-controller="Information" asp-action="Hotels">Hotels</a></li>
-                        <li><a asp-controller="Information" asp-action="Resorts">Resorts</a></li>
-                        <li><a asp-controller="Search" asp-action="Advanced">Advanced search</a></li>
+                        <li><a asp-area="" asp-controller="Information" asp-action="TouristSpots">Tourist Spots</a></li>
+                        <li><a asp-area="" asp-controller="Information" asp-action="Hotels">Hotels</a></li>
+                        <li><a asp-area="" asp-controller="Information" asp-action="Resorts">Resorts</a></li>
+                        <li><a asp-area="" asp-controller="Search" asp-action="Advanced">Advanced search</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-md-4">

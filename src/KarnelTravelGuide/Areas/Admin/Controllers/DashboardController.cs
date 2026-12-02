@@ -15,6 +15,7 @@ public class DashboardController : Controller
 
     public DashboardController(KarnelDbContext db) => _db = db;
 
+    // GET /Admin  - dashboard with the counts and the 5 latest bookings
     public async Task<IActionResult> Index()
     {
         var latest = await _db.Bookings.Include(b => b.Customer)
