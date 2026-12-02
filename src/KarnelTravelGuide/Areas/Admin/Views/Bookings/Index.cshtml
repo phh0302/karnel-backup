@@ -4,7 +4,7 @@
     int Count(string s) => Model.Counts.TryGetValue(s, out var n) ? n : 0;
 }
 <h1 class="h3">Bookings</h1>
-<p class="kt-muted">Call the customer, then mark the booking Contacted; this holds the rooms, seats or villas. Cancelling a contacted booking gives them back.</p>
+<p class="kt-muted">Call the customer, then mark the booking Contacted; this holds the rooms, seats or villas. Marking it Contacted also emails a booking confirmation to the customer. Cancelling a contacted booking gives them back.</p>
 
 @* Status filter *@
 <ul class="nav nav-pills mb-3">

@@ -1,6 +1,7 @@
 using KarnelTravelGuide.Areas.Admin.Models;
 using KarnelTravelGuide.Data;
 using KarnelTravelGuide.Models.Entities;
+using KarnelTravelGuide.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -15,8 +16,17 @@ namespace KarnelTravelGuide.Areas.Admin.Controllers;
 public class BookingsController : Controller
 {
     private readonly KarnelDbContext _db;
+    private readonly IEmailSender _email;
+    private readonly IConfiguration _config;
+    private readonly ILogger<BookingsController> _logger;
 
-    public BookingsController(KarnelDbContext db) => _db = db;
+    public BookingsController(KarnelDbContext db, IEmailSender email, IConfiguration config, ILogger<BookingsController> logger)
+    {
+        _db = db;
+        _email = email;
+        _config = config;
+        _logger = logger;
+    }
 
     // Allowed status changes (A8): New → Contacted → Completed; New or Contacted → Cancelled
     private static readonly Dictionary<string, string[]> Allowed = new()
@@ -85,7 +95,38 @@ public class BookingsController : Controller
         await tx.CommitAsync();
 
         TempData["Ok"] = $"Booking #{id} is now {newStatus}.";
+
+        // Booking confirmed: email the customer (the status change is already saved,
+        // so a mail problem only shows a warning and does not undo it)
+        if (newStatus == "Contacted")
+            await SendConfirmationEmail(booking);
+
         return RedirectToAction(nameof(Index), new { status = returnStatus });
+    }
+
+    /// <summary>Emails the customer that their booking is confirmed, from the address in "Email:FromAddress".</summary>
+    private async Task SendConfirmationEmail(Booking booking)
+    {
+        await _db.Entry(booking).Reference(b => b.Customer).LoadAsync();
+        var customer = booking.Customer;
+        if (customer == null || string.IsNullOrWhiteSpace(customer.Email))
+        {
+            TempData["Error"] = $"Booking #{booking.BookingId} is confirmed, but the customer has no email address.";
+            return;
+        }
+
+        try
+        {
+            var row = (await WithServiceNames(_db, new List<Booking> { booking })).Single();
+            var (subject, html) = BookingEmails.Confirmation(booking, row.ServiceName, _config);
+            await _email.SendAsync(customer.Email, customer.FullName, subject, html);
+            TempData["Ok"] = $"Booking #{booking.BookingId} is now Contacted. Confirmation email sent to {customer.Email}.";
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Could not send the confirmation email for booking {BookingId}", booking.BookingId);
+            TempData["Error"] = $"Booking #{booking.BookingId} is confirmed, but the email to {customer.Email} could not be sent: {ex.Message}";
+        }
     }
 
     /// <summary>

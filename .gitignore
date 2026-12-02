@@ -16,6 +16,9 @@ publish/
 appsettings.Development.local.json
 *.local.json
 
+# Emails saved to disk when no SMTP server is set
+App_Data/OutgoingMail/
+
 # Database backups are large; keep them out of Git and put them in the final ZIP only
 *.bak
 

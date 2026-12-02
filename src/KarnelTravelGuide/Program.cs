@@ -5,12 +5,16 @@
 using System.Globalization;
 using KarnelTravelGuide.Data;
 using KarnelTravelGuide.Models.Entities;
+using KarnelTravelGuide.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Optional appsettings.local.json (ignored by Git) for secrets such as the SMTP password
+builder.Configuration.AddJsonFile("appsettings.local.json", optional: true, reloadOnChange: true);
 
 // ---- Services ----
 
@@ -34,6 +38,10 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.SlidingExpiration = true;
     });
 builder.Services.AddAuthorization();
+
+// Email sent to customers (booking confirmations), settings from the "Email" section
+builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("Email"));
+builder.Services.AddScoped<IEmailSender, SmtpEmailSender>();
 
 // Password hasher that verifies the hashes stored in Admins.PasswordHash
 builder.Services.AddScoped<IPasswordHasher<Admin>, PasswordHasher<Admin>>();
