@@ -33,6 +33,12 @@ public abstract class CrudController<T> : Controller where T : class, new()
     /// <summary>Extra rules the attributes cannot express (e.g. rooms available ≤ total rooms).</summary>
     protected virtual void ValidateExtra(T item) { }
 
+    /// <summary>
+    /// Runs after a new item is saved, e.g. to store the photos chosen on the Add form.
+    /// Returns extra text for the success message, or null.
+    /// </summary>
+    protected virtual Task<string?> AfterCreateAsync(T item) => Task.FromResult<string?>(null);
+
     /// <summary>Removes rows that belong to the item but have no foreign key (e.g. its photos). Runs before the delete.</summary>
     protected virtual Task BeforeDeleteAsync(T item) => Task.CompletedTask;
 
@@ -53,8 +59,9 @@ public abstract class CrudController<T> : Controller where T : class, new()
         return View("Form", new T());
     }
 
-    // POST /Admin/{Table}/Create
+    // POST /Admin/{Table}/Create  (the request may carry up to 10 photos of 5 MB, so the size limit is raised)
     [HttpPost, ValidateAntiForgeryToken]
+    [RequestSizeLimit(60_000_000), RequestFormLimits(MultipartBodyLengthLimit = 60_000_000)]
     public async Task<IActionResult> Create(T item)
     {
         ValidateExtra(item);
@@ -66,7 +73,8 @@ public abstract class CrudController<T> : Controller where T : class, new()
         }
         Db.Set<T>().Add(item);
         await Db.SaveChangesAsync();
-        TempData["Ok"] = $"Added {Kind} \"{NameOf(item)}\".";
+        var extra = await AfterCreateAsync(item);
+        TempData["Ok"] = $"Added {Kind} \"{NameOf(item)}\"." + (extra == null ? "" : " " + extra);
         return RedirectToAction(nameof(Index));
     }
 

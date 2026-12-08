@@ -14,8 +14,13 @@ namespace KarnelTravelGuide.Controllers;
 public class InformationController : Controller
 {
     private readonly KarnelDbContext _db;
+    private readonly IWebHostEnvironment _env;
 
-    public InformationController(KarnelDbContext db) => _db = db;
+    public InformationController(KarnelDbContext db, IWebHostEnvironment env)
+    {
+        _db = db;
+        _env = env;
+    }
 
     // GET /Information
     // Five links, new hotels / restaurants / resorts, and current packages (Algorithm A1).
@@ -290,6 +295,8 @@ public class InformationController : Controller
     {
         var urls = await _db.PlaceImages.Where(p => p.PlaceType == placeType && p.PlaceId == placeId)
             .OrderBy(p => p.SortOrder).ThenBy(p => p.ImageId).Select(p => p.ImageUrl).ToListAsync();
+        // Skip extra photos of this site whose file is missing, so the gallery never shows empty frames
+        urls = urls.Where(u => !u.StartsWith('/') || System.IO.File.Exists(Path.Combine(_env.WebRootPath, u.TrimStart('/').Replace('/', Path.DirectorySeparatorChar)))).ToList();
         if (!string.IsNullOrEmpty(mainPhoto)) urls.Insert(0, mainPhoto);
         return urls;
     }

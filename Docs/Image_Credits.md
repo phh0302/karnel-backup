@@ -40,3 +40,64 @@ Photos added with `Database/04_more_places.sql` come from Wikimedia Commons and 
 | `images/resorts/terracotta-dalat.jpg` | Tuyền Lâm Lake | Thai Ho | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Tuy%E1%BB%81n_L%C3%A2m_Lake_(16534496756).jpg) |
 | `images/resorts/melia-ho-tram.jpg` | place | Xuanphuocle | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Meli%C3%A3_Ho_Tram,_ph%C6%B0%E1%BB%9Bc_thu%E1%BA%ADn,_xuy%C3%AAn_m%E1%BB%99c,_b%C3%A0_r%E1%BB%8Ba-v%C5%A9ng_t%C3%A0u.jpg) |
 | `images/resorts/fusion-phu-quoc.jpg` | Phú Quốc coast | Elmschrat | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:1_Phu_Quoc_sunset.jpg) |
+
+## Gallery photos (`Database/06_more_place_photos.sql`)
+
+Extra photos of the hotel, restaurant or resort itself, shown in the gallery of its detail page. They come from Wikimedia Commons and Flickr (found through Openverse), are used under the licence shown and were cropped to 640×480. Places without a free-licence photo of the place itself have no gallery photos yet.
+
+**Non-commercial licences:** photos marked CC BY-NC or CC BY-NC-SA may only be used for non-commercial purposes. They are fine for this school project; remove them (or replace them with your own photos) before using the site commercially.
+
+| Image | Place | Author | Licence | Source |
+|---|---|---|---|---|
+| `images/hotels/caravelle-saigon-2.jpg` | Caravelle Saigon | Caravellesaigon | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Caravelle_Saigon-Facade-01.jpg) |
+| `images/hotels/caravelle-saigon-3.jpg` | Caravelle Saigon | BaonguyenCaravelas | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Caravelle_in_the_Heart_of_Saigon_2.jpg) |
+| `images/hotels/dalat-palace-2.jpg` | Dalat Palace Heritage Hotel | Trần Huy Phương | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Khach_san_Dalat_Palace_-_Huy_Phuong_2.jpg) |
+| `images/hotels/dalat-palace-3.jpg` | Dalat Palace Heritage Hotel | Diane Selwyn | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Dalat_Palace_Hotel_12.JPG) |
+| `images/hotels/du-parc-dalat-2.jpg` | Du Parc Hotel Dalat | Diane Selwyn | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Dalat_Hotel_Du_Parc_03.JPG) |
+| `images/hotels/du-parc-dalat-3.jpg` | Du Parc Hotel Dalat | Diane Selwyn | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Dalat_Hotel_Du_Parc_05.jpg) |
+| `images/hotels/majestic-saigon-2.jpg` | Hotel Majestic Saigon | Bahnfrend | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hotel_Majestic,_Saigon,_2023_(01).jpg) |
+| `images/hotels/majestic-saigon-3.jpg` | Hotel Majestic Saigon | Jean-Marie Hullot | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hotel_Majestic_Saigon.jpg) |
+| `images/hotels/de-la-coupole-2.jpg` | Hotel de la Coupole – MGallery | Vivu Vietnam | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hotel_de_la_Coupole_architecture_Sa_Pa_Viet_Nam.jpg) |
+| `images/hotels/intercontinental-nha-trang-2.jpg` | InterContinental Nha Trang | Twoduy | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/w/index.php?curid=31124984) |
+| `images/hotels/lotte-hotel-hanoi-2.jpg` | Lotte Hotel Hanoi | Saaremees | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Rooftop_Lotte_Tower-Hanoi_Vietnam-Andres_Larin.jpg) |
+| `images/hotels/lotte-hotel-hanoi-3.jpg` | Lotte Hotel Hanoi | Ltn12345 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Lotte_Center_Hanoi.jpg) |
+| `images/hotels/novotel-danang-2.jpg` | Novotel Danang Premier Han River | Tú Hồ | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Novotel_Danang_Premier_Han_River_Night_View.jpg) |
+| `images/hotels/novotel-danang-3.jpg` | Novotel Danang Premier Han River | hotu101191 | CC BY 2.0 | [Flickr](https://www.flickr.com/photos/109638663@N05/15415333351) |
+| `images/hotels/novotel-ha-long-2.jpg` | Novotel Ha Long Bay | Dan Costin | CC BY 2.0 | [Flickr](https://www.flickr.com/photos/30955003@N00/8400129666) |
+| `images/hotels/rex-saigon-2.jpg` | Rex Hotel Saigon | Tony Makepeace | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Rex_Hotel_-_53299019507.jpg) |
+| `images/hotels/rex-saigon-3.jpg` | Rex Hotel Saigon | shankar s. from Dubai, United Arab Emirates | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Rex_Hotel,_a_legend_on_Saigon%27s_Nguyen_Hue_walking_street_(31759347710).jpg) |
+| `images/hotels/saigon-morin-hue-2.jpg` | Saigon Morin Hotel | dronepicr | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hue_Hotel_Saigon_(24675543497).jpg) |
+| `images/hotels/saigon-morin-hue-3.jpg` | Saigon Morin Hotel | Nguyen1310 | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hotel_Saigon_Morin_in_Downtown_Hue,_Vietnam.jpg) |
+| `images/hotels/sheraton-nha-trang-2.jpg` | Sheraton Nha Trang Hotel & Spa | calflier001 | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:SHERATON_HOTEL_NHA_TRANG_AND_OBSERVATION_TOWER_AND_RESTAURANT_VIETNAM_JAN_2012_(7056833841).jpg) |
+| `images/hotels/silk-path-hue-2.jpg` | Silk Path Grand Hue Hotel | Tttrung | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Silk_Path_Grand_Hotel_and_Spa_Hu%E1%BA%BF.jpg) |
+| `images/hotels/metropole-hanoi-2.jpg` | Sofitel Legend Metropole Hanoi | The Hanoian | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sofitel_Metropole,_Ng%C3%B4_Quy%E1%BB%81n_-_2022-09-02_01.jpg) |
+| `images/hotels/metropole-hanoi-3.jpg` | Sofitel Legend Metropole Hanoi | Eustaquio Santimano | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hotel_Metropole_Hanoi_02.jpg) |
+| `images/restaurants/banh-mi-phuong-2.jpg` | Bánh Mì Phượng | DangTungDuong | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Banh_My_Phuong_Hoi_An_quay_banh.jpg) |
+| `images/restaurants/banh-mi-phuong-3.jpg` | Bánh Mì Phượng | Chainwit. | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:B%C3%A1nh_M%C3%AC_Ph%C6%B0%E1%BB%A3ng_(2024)_-_img_03.jpg) |
+| `images/restaurants/cha-ca-thang-long-2.jpg` | Chả Cá Thăng Long | ekkun | CC BY-NC 2.0 | [Flickr](https://www.flickr.com/photos/31655482@N00/52307363413) |
+| `images/restaurants/cuc-gach-quan-2.jpg` | Cục Gạch Quán | Jeremy Weate | CC BY 2.0 | [Flickr](https://www.flickr.com/photos/73542590@N00/5336712801) |
+| `images/restaurants/le-rabelais-2.jpg` | Le Rabelais | Diane Selwyn | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Le_Rabelais,_Dalat_Palace_Hotel_01.JPG) |
+| `images/restaurants/le-rabelais-3.jpg` | Le Rabelais | Diane Selwyn | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Le_Rabelais,_Dalat_Palace_Hotel_02.jpg) |
+| `images/restaurants/lac-canh-2.jpg` | Lạc Cảnh | Tommy Japan 79 | CC BY 2.0 | [Flickr](https://www.flickr.com/photos/97930879@N02/30270235744) |
+| `images/restaurants/morning-glory-2.jpg` | Morning Glory | David McKelvey from Brisbane, Australia | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Morning_Glory_Street_Food_Restaurant_and_Cooking_School,_Hoi_An_Ancient_Town,_Vietnam_(7090600285).jpg) |
+| `images/restaurants/morning-glory-3.jpg` | Morning Glory | Erwin Verbruggen from Amsterdam, The Netherlands | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Morning_Glory_Restaurant%27s_open_kitchen_(14674781432).jpg) |
+| `images/restaurants/pho-hoa-pasteur-2.jpg` | Phở Hòa Pasteur | Charles Haynes | CC BY-SA 2.0 | [Flickr](https://www.flickr.com/photos/87232391@N00/4253822776) |
+| `images/restaurants/pho-hoa-pasteur-3.jpg` | Phở Hòa Pasteur | Charles Haynes | CC BY-SA 2.0 | [Flickr](https://www.flickr.com/photos/87232391@N00/4253052757) |
+| `images/restaurants/pho-thin-lo-duc-2.jpg` | Phở Thìn Lò Đúc | Brian Harries | CC BY 2.0 | [Flickr](https://www.flickr.com/photos/129936023@N02/29027348025) |
+| `images/restaurants/pizza-4ps-2.jpg` | Pizza 4P's Bến Thành | Pizza4ps | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:1P5A8743-HDR.jpg) |
+| `images/restaurants/pizza-4ps-3.jpg` | Pizza 4P's Bến Thành | Prince Roy | CC BY 2.0 | [Flickr](https://www.flickr.com/photos/17352537@N00/29832170791) |
+| `images/resorts/ana-mandara-dalat-2.jpg` | Ana Mandara Villas Dalat | Diane Selwyn | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Ana_Mandara_Villa_Dalat_Resort_00.jpg) |
+| `images/resorts/ana-mandara-dalat-3.jpg` | Ana Mandara Villas Dalat | Sandra Cohen-Rose and Colin Rose from Montreal, Canada | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ana_Mandara,_Dalat_(23043772181).jpg) |
+| `images/resorts/nam-hai-2.jpg` | Four Seasons Resort The Nam Hai | Sanctu | CC BY-NC-SA 2.0 | [Flickr](https://www.flickr.com/photos/71438311@N00/2347889284) |
+| `images/resorts/nam-hai-3.jpg` | Four Seasons Resort The Nam Hai | Vo Thanh Lam | CC BY-NC-SA 2.0 | [Flickr](https://www.flickr.com/photos/26799128@N07/5699179674) |
+| `images/resorts/intercontinental-danang-2.jpg` | InterContinental Danang Sun Peninsula Resort | Daderot | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Danang_Sun_Peninsula_Resort_-_Da_Nang,_Vietnam_-_DSC02302.JPG) |
+| `images/resorts/intercontinental-danang-3.jpg` | InterContinental Danang Sun Peninsula Resort | LVa2013 | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Private_Beach_of_InterContinental_Danang_Sun_Peninsula.jpg) |
+| `images/resorts/jw-marriott-phu-quoc-2.jpg` | JW Marriott Phu Quoc Emerald Bay | Vivu Vietnam | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Jw-marriott-phu-quoc-bai-kem.jpg) |
+| `images/resorts/jw-marriott-phu-quoc-3.jpg` | JW Marriott Phu Quoc Emerald Bay | Vivu Vietnam | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:JW_Marriott_Shell_Pool_Phu_Quoc.jpg) |
+| `images/resorts/pilgrimage-village-2.jpg` | Pilgrimage Village Boutique Resort | Gfcva85 | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Pilgrimage_Village_Boutique_Resort_Spa_(65352593).jpeg) |
+| `images/resorts/pilgrimage-village-3.jpg` | Pilgrimage Village Boutique Resort | Jean-Pierre Dalbéra from Paris, France | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:H%C3%B4tel_Pilgrimage_(Hu%C3%A9)_(4376581906).jpg) |
+| `images/resorts/topas-ecolodge-2.jpg` | Topas Ecolodge | jieming_z | CC BY 2.0 | [Flickr](https://www.flickr.com/photos/12096447@N06/48961896988) |
+| `images/resorts/vinpearl-ha-long-2.jpg` | Vinpearl Resort & Spa Ha Long | Wang Fonghu | CC BY-NC-SA 2.0 | [Flickr](https://www.flickr.com/photos/60396351@N05/23626703560) |
+| `images/resorts/vinpearl-ha-long-3.jpg` | Vinpearl Resort & Spa Ha Long | Wang Fonghu | CC BY-NC-SA 2.0 | [Flickr](https://www.flickr.com/photos/60396351@N05/23896535846) |
+| `images/resorts/vinpearl-nha-trang-2.jpg` | Vinpearl Resort & Spa Nha Trang Bay | RG72 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Na%C4%9Dejo_en_Vinpearl_Nha_Trang_04.jpg) |
+| `images/resorts/vinpearl-nha-trang-3.jpg` | Vinpearl Resort & Spa Nha Trang Bay | James Nguyễn | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Vinpearl_Hotel_-_Nha_Trang.jpg) |

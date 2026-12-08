@@ -49,8 +49,9 @@
         <input type="hidden" name="placeId" value="@Model.PlaceId" />
         <div class="col-md-6">
             <label class="form-label" for="photoFiles">Upload photos</label>
-            <input type="file" id="photoFiles" name="files" class="form-control" multiple accept="@string.Join(",", PlacePhotoStore.AllowedExtensions)" />
+            <input type="file" id="photoFiles" name="files" class="form-control" multiple data-photo-preview accept="@string.Join(",", PlacePhotoStore.AllowedExtensions)" />
             <div class="form-text">Up to @PlacePhotoStore.MaxFilesPerUpload photos at a time, 5 MB each (JPG, PNG, WebP or GIF).</div>
+            <div class="kt-photo-preview mt-2"></div>
         </div>
         <div class="col-md-6">
             <label class="form-label" for="photoUrl">or add a photo by address</label>

@@ -33,7 +33,24 @@ public class HotelsController : CrudController<Hotel>
     public HotelsController(KarnelDbContext db, PlacePhotoStore photos) : base(db) => _photos = photos;
 
     // Deleting a hotel also deletes its extra photos (PlaceImages has no foreign key)
-    protected override Task BeforeDeleteAsync(Hotel x) => _photos.RemoveAllAsync("Hotel", x.HotelId);
+    // and its main photo file when that photo was uploaded from the admin pages
+    protected override async Task BeforeDeleteAsync(Hotel x)
+    {
+        await _photos.RemoveAllAsync("Hotel", x.HotelId);
+        _photos.DeleteFileIfUploaded(x.ImageUrl);
+    }
+
+    // Photos chosen on the Add form: the first becomes the main photo when Image URL is empty
+    protected override async Task<string?> AfterCreateAsync(Hotel x)
+    {
+        var files = Request.HasFormContentType ? Request.Form.Files.GetFiles("photos") : new List<IFormFile>();
+        if (files.Count == 0) return null;
+        var (main, extra, problems) = await _photos.AddForNewPlaceAsync("Hotel", x.HotelId, files, string.IsNullOrWhiteSpace(x.ImageUrl));
+        if (main != null) x.ImageUrl = main;
+        await Db.SaveChangesAsync();
+        if (problems.Count > 0) TempData["Error"] = "Some photos were not added: " + string.Join(" ", problems);
+        return PlacePhotoStore.Describe(main != null, extra);
+    }
     protected override string Kind => "hotel";
     protected override string NameOf(Hotel x) => x.Name;
     protected override IQueryable<Hotel> ListQuery() =>
@@ -54,7 +71,24 @@ public class RestaurantsController : CrudController<Restaurant>
     public RestaurantsController(KarnelDbContext db, PlacePhotoStore photos) : base(db) => _photos = photos;
 
     // Deleting a restaurant also deletes its extra photos (PlaceImages has no foreign key)
-    protected override Task BeforeDeleteAsync(Restaurant x) => _photos.RemoveAllAsync("Restaurant", x.RestaurantId);
+    // and its main photo file when that photo was uploaded from the admin pages
+    protected override async Task BeforeDeleteAsync(Restaurant x)
+    {
+        await _photos.RemoveAllAsync("Restaurant", x.RestaurantId);
+        _photos.DeleteFileIfUploaded(x.ImageUrl);
+    }
+
+    // Photos chosen on the Add form: the first becomes the main photo when Image URL is empty
+    protected override async Task<string?> AfterCreateAsync(Restaurant x)
+    {
+        var files = Request.HasFormContentType ? Request.Form.Files.GetFiles("photos") : new List<IFormFile>();
+        if (files.Count == 0) return null;
+        var (main, extra, problems) = await _photos.AddForNewPlaceAsync("Restaurant", x.RestaurantId, files, string.IsNullOrWhiteSpace(x.ImageUrl));
+        if (main != null) x.ImageUrl = main;
+        await Db.SaveChangesAsync();
+        if (problems.Count > 0) TempData["Error"] = "Some photos were not added: " + string.Join(" ", problems);
+        return PlacePhotoStore.Describe(main != null, extra);
+    }
     protected override string Kind => "restaurant";
     protected override string NameOf(Restaurant x) => x.Name;
     protected override IQueryable<Restaurant> ListQuery() =>
@@ -75,7 +109,24 @@ public class ResortsController : CrudController<Resort>
     public ResortsController(KarnelDbContext db, PlacePhotoStore photos) : base(db) => _photos = photos;
 
     // Deleting a resort also deletes its extra photos (PlaceImages has no foreign key)
-    protected override Task BeforeDeleteAsync(Resort x) => _photos.RemoveAllAsync("Resort", x.ResortId);
+    // and its main photo file when that photo was uploaded from the admin pages
+    protected override async Task BeforeDeleteAsync(Resort x)
+    {
+        await _photos.RemoveAllAsync("Resort", x.ResortId);
+        _photos.DeleteFileIfUploaded(x.ImageUrl);
+    }
+
+    // Photos chosen on the Add form: the first becomes the main photo when Image URL is empty
+    protected override async Task<string?> AfterCreateAsync(Resort x)
+    {
+        var files = Request.HasFormContentType ? Request.Form.Files.GetFiles("photos") : new List<IFormFile>();
+        if (files.Count == 0) return null;
+        var (main, extra, problems) = await _photos.AddForNewPlaceAsync("Resort", x.ResortId, files, string.IsNullOrWhiteSpace(x.ImageUrl));
+        if (main != null) x.ImageUrl = main;
+        await Db.SaveChangesAsync();
+        if (problems.Count > 0) TempData["Error"] = "Some photos were not added: " + string.Join(" ", problems);
+        return PlacePhotoStore.Describe(main != null, extra);
+    }
     protected override string Kind => "resort";
     protected override string NameOf(Resort x) => x.Name;
     protected override IQueryable<Resort> ListQuery() =>

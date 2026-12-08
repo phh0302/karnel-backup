@@ -68,6 +68,47 @@ public class PlacePhotoStore
         return $"{UploadRoot}{folder}/{name}";
     }
 
+    /// <summary>
+    /// Saves the photos chosen on the Add form of a new place. When the place has no main photo yet,
+    /// the first accepted photo becomes the main photo (returned as MainUrl); the others are added to
+    /// PlaceImages. Call SaveChanges afterwards. Problems lists the files that were refused.
+    /// </summary>
+    public async Task<(string? MainUrl, int ExtraCount, List<string> Problems)> AddForNewPlaceAsync(
+        string placeType, int placeId, IReadOnlyList<IFormFile> files, bool needsMainPhoto)
+    {
+        var problems = new List<string>();
+        var urls = new List<string>();
+        if (files.Count > MaxFilesPerUpload)
+        {
+            problems.Add($"Only the first {MaxFilesPerUpload} photos were used.");
+            files = files.Take(MaxFilesPerUpload).ToList();
+        }
+        foreach (var file in files)
+        {
+            try { urls.Add(await SaveUploadAsync(placeType, placeId, file)); }
+            catch (InvalidDataException ex) { problems.Add(ex.Message); }
+        }
+
+        string? main = null;
+        if (needsMainPhoto && urls.Count > 0)
+        {
+            main = urls[0];
+            urls.RemoveAt(0);
+        }
+        for (int i = 0; i < urls.Count; i++)
+            _db.PlaceImages.Add(new PlaceImage { PlaceType = placeType, PlaceId = placeId, ImageUrl = urls[i], SortOrder = i + 1 });
+        return (main, urls.Count, problems);
+    }
+
+    /// <summary>Short message about the photos saved for a new place, e.g. "Main photo and 3 gallery photos saved."</summary>
+    public static string? Describe(bool mainSaved, int extraCount)
+    {
+        var gallery = extraCount == 1 ? "1 gallery photo" : $"{extraCount} gallery photos";
+        if (mainSaved && extraCount > 0) return $"Main photo and {gallery} saved.";
+        if (mainSaved) return "Main photo saved.";
+        return extraCount > 0 ? $"{gallery} saved." : null;
+    }
+
     /// <summary>Deletes the file behind a URL, but only for files that were uploaded here.</summary>
     public void DeleteFileIfUploaded(string? url)
     {

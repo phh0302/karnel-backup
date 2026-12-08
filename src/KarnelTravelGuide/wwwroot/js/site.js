@@ -24,3 +24,21 @@ document.addEventListener("click", function (e) {
         t.setAttribute("aria-pressed", t === thumb ? "true" : "false");
     });
 });
+
+
+// Admin photo pickers (input[data-photo-preview]): show small previews of the chosen photos.
+document.addEventListener("change", function (e) {
+    var input = e.target;
+    if (!input.matches || !input.matches("input[type=file][data-photo-preview]")) return;
+    var box = input.parentElement.querySelector(".kt-photo-preview");
+    if (!box) return;
+    box.innerHTML = "";
+    Array.prototype.forEach.call(input.files, function (file) {
+        if (!file.type || file.type.indexOf("image/") !== 0) return;
+        var img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        img.alt = "";
+        img.title = file.name;
+        box.appendChild(img);
+    });
+});

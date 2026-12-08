@@ -5,7 +5,7 @@
     ViewData["Title"] = (isNew ? "Add " : "Edit ") + "hotel";
 }
 <h1 class="h3">@ViewData["Title"]</h1>
-<form asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@(isNew ? "" : Model.HotelId.ToString())" method="post" class="kt-panel mt-3">
+<form asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@(isNew ? "" : Model.HotelId.ToString())" method="post" enctype="multipart/form-data" class="kt-panel mt-3">
     <input type="hidden" asp-for="HotelId" />
     <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
     <div class="row g-3">
@@ -61,6 +61,17 @@
         <input asp-for="ImageUrl" class="form-control" placeholder="/images/hotels/name.jpg" />
         <span asp-validation-for="ImageUrl" class="text-danger"></span>
     </div>
+    @if (isNew)
+    {
+        @* Several photos at once: the first becomes the main photo when Image URL is empty, the others go to the gallery *@
+        <div class="col-12">
+            <label class="form-label" for="photos">Photos</label>
+            <input type="file" id="photos" name="photos" class="form-control" multiple data-photo-preview
+                   accept="@string.Join(",", KarnelTravelGuide.Services.PlacePhotoStore.AllowedExtensions)" />
+            <div class="form-text">Up to @KarnelTravelGuide.Services.PlacePhotoStore.MaxFilesPerUpload photos, 5 MB each (JPG, PNG, WebP or GIF). If Image URL is empty, the first photo becomes the main photo; the others are shown in the gallery.</div>
+            <div class="kt-photo-preview mt-2"></div>
+        </div>
+    }
     <div class="col-md-4 d-flex align-items-end">
         <div class="form-check mb-2">
             <input asp-for="IsNew" class="form-check-input" />
@@ -79,9 +90,5 @@
 {
     @* Extra photos can be added once the place exists *@
     @await Component.InvokeAsync("PlacePhotos", new { placeType = "Hotel", placeId = Model.HotelId, mainPhotoUrl = Model.ImageUrl })
-}
-else
-{
-    <p class="kt-muted small mt-3">Save first; you can then add more photos on the Edit page.</p>
 }
 @section Scripts { <partial name="/Views/Shared/_ValidationScripts.cshtml" /> }

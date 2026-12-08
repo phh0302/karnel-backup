@@ -213,6 +213,10 @@ a.kt-tile:hover { border-color: var(--kt-primary); color: var(--kt-ink); }
 .kt-photo { margin: 0; border: 1px solid var(--kt-border, #dee2e6); border-radius: 10px; padding: 6px; background: #fff; }
 .kt-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; margin-bottom: 6px; }
 
+.kt-photo-preview { display: flex; flex-wrap: wrap; gap: 8px; }
+.kt-photo-preview:empty { display: none; }
+.kt-photo-preview img { width: 96px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; border: 1px solid var(--kt-border); }
+
 /* ---- 17. Pagination in the site colours ---- */
 .pagination { --bs-pagination-color: var(--kt-primary); --bs-pagination-hover-color: var(--kt-primary-dark);
     --bs-pagination-active-bg: var(--kt-primary); --bs-pagination-active-border-color: var(--kt-primary);
