@@ -33,6 +33,9 @@ public abstract class CrudController<T> : Controller where T : class, new()
     /// <summary>Extra rules the attributes cannot express (e.g. rooms available ≤ total rooms).</summary>
     protected virtual void ValidateExtra(T item) { }
 
+    /// <summary>Removes rows that belong to the item but have no foreign key (e.g. its photos). Runs before the delete.</summary>
+    protected virtual Task BeforeDeleteAsync(T item) => Task.CompletedTask;
+
     /// <summary>Fills drop-down lists used by the form. By default: the list of locations.</summary>
     protected virtual async Task LoadLists()
     {
@@ -127,6 +130,7 @@ public abstract class CrudController<T> : Controller where T : class, new()
         var name = NameOf(item);
         try
         {
+            await BeforeDeleteAsync(item);
             Db.Set<T>().Remove(item);
             await Db.SaveChangesAsync();
             TempData["Ok"] = $"Deleted {Kind} \"{name}\".";

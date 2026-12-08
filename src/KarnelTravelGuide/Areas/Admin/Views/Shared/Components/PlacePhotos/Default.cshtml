@@ -1,0 +1,63 @@
+@model PlacePhotosViewModel
+@using KarnelTravelGuide.Services
+@* Photo manager under the Edit form of a hotel, restaurant or resort (view component PlacePhotos) *@
+<section class="kt-panel mt-4" id="photos">
+    <h2 class="h5 mb-1">Photos</h2>
+    <p class="kt-muted small">The main photo is shown on cards and at the top of the detail page. Extra photos appear under it as a gallery.</p>
+
+    <div class="kt-photo-grid">
+        <figure class="kt-photo">
+            <img class="kt-img" src="@(string.IsNullOrEmpty(Model.MainPhotoUrl) ? "/images/placeholder.svg" : Model.MainPhotoUrl)" alt="Main photo" />
+            <figcaption><span class="kt-pill">Main photo</span></figcaption>
+        </figure>
+        @for (int i = 0; i < Model.Photos.Count; i++)
+        {
+            var p = Model.Photos[i];
+            <figure class="kt-photo">
+                <img class="kt-img" src="@p.ImageUrl" alt="Photo @(i + 1)" loading="lazy" />
+                <figcaption class="d-flex flex-wrap gap-1">
+                    <form asp-area="Admin" asp-controller="PlaceImages" asp-action="MakeMain" asp-route-id="@p.ImageId" method="post">
+                        <button type="submit" class="btn btn-sm btn-outline-primary">Make main</button>
+                    </form>
+                    @if (i > 0)
+                    {
+                        <form asp-area="Admin" asp-controller="PlaceImages" asp-action="Move" asp-route-id="@p.ImageId" asp-route-direction="-1" method="post">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary" aria-label="Move photo @(i + 1) left">←</button>
+                        </form>
+                    }
+                    @if (i < Model.Photos.Count - 1)
+                    {
+                        <form asp-area="Admin" asp-controller="PlaceImages" asp-action="Move" asp-route-id="@p.ImageId" asp-route-direction="1" method="post">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary" aria-label="Move photo @(i + 1) right">→</button>
+                        </form>
+                    }
+                    <form asp-area="Admin" asp-controller="PlaceImages" asp-action="Delete" asp-route-id="@p.ImageId" method="post"
+                          onsubmit="return confirm('Delete this photo? This cannot be undone.');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </figcaption>
+            </figure>
+        }
+    </div>
+    @if (!Model.Photos.Any())
+    {
+        <p class="kt-muted small mt-2 mb-0">No extra photos yet.</p>
+    }
+
+    <form asp-area="Admin" asp-controller="PlaceImages" asp-action="Add" method="post" enctype="multipart/form-data" class="row g-3 mt-2">
+        <input type="hidden" name="placeType" value="@Model.PlaceType" />
+        <input type="hidden" name="placeId" value="@Model.PlaceId" />
+        <div class="col-md-6">
+            <label class="form-label" for="photoFiles">Upload photos</label>
+            <input type="file" id="photoFiles" name="files" class="form-control" multiple accept="@string.Join(",", PlacePhotoStore.AllowedExtensions)" />
+            <div class="form-text">Up to @PlacePhotoStore.MaxFilesPerUpload photos at a time, 5 MB each (JPG, PNG, WebP or GIF).</div>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="photoUrl">or add a photo by address</label>
+            <input type="text" id="photoUrl" name="imageUrl" class="form-control" maxlength="250" placeholder="/images/hotels/name-2.jpg or https://…" />
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Add photos</button>
+        </div>
+    </form>
+</section>

@@ -80,4 +80,13 @@
     </div>
     <partial name="_FormButtons" />
 </form>
+@if (!isNew)
+{
+    @* Extra photos can be added once the place exists *@
+    @await Component.InvokeAsync("PlacePhotos", new { placeType = "Resort", placeId = Model.ResortId, mainPhotoUrl = Model.ImageUrl })
+}
+else
+{
+    <p class="kt-muted small mt-3">Save first; you can then add more photos on the Edit page.</p>
+}
 @section Scripts { <partial name="/Views/Shared/_ValidationScripts.cshtml" /> }

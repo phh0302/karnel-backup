@@ -175,6 +175,7 @@ public class InformationController : Controller
             },
             BookServiceType = "Hotel", BookServiceId = h.HotelId
         };
+        model.Gallery = await GalleryOf("Hotel", h.HotelId, h.ImageUrl);
         await AddSpotsNearby(model, h.LocationId);
         return View("Detail", model);
     }
@@ -203,6 +204,7 @@ public class InformationController : Controller
             },
             BookServiceType = "Restaurant", BookServiceId = r.RestaurantId
         };
+        model.Gallery = await GalleryOf("Restaurant", r.RestaurantId, r.ImageUrl);
         await AddSpotsNearby(model, r.LocationId);
         return View("Detail", model);
     }
@@ -229,6 +231,7 @@ public class InformationController : Controller
             },
             BookServiceType = "Resort", BookServiceId = r.ResortId
         };
+        model.Gallery = await GalleryOf("Resort", r.ResortId, r.ImageUrl);
         await AddSpotsNearby(model, r.LocationId);
         return View("Detail", model);
     }
@@ -282,6 +285,15 @@ public class InformationController : Controller
         };
 
     /// <summary>Adds up to 4 tourist spots in the same city as "Things to see nearby".</summary>
+    /// <summary>Photos for the detail gallery: the main photo first, then the extra photos in their order.</summary>
+    private async Task<List<string>> GalleryOf(string placeType, int placeId, string? mainPhoto)
+    {
+        var urls = await _db.PlaceImages.Where(p => p.PlaceType == placeType && p.PlaceId == placeId)
+            .OrderBy(p => p.SortOrder).ThenBy(p => p.ImageId).Select(p => p.ImageUrl).ToListAsync();
+        if (!string.IsNullOrEmpty(mainPhoto)) urls.Insert(0, mainPhoto);
+        return urls;
+    }
+
     private async Task AddSpotsNearby(DetailViewModel model, int locationId)
     {
         var spots = await _db.TouristSpots.Include(s => s.Location)

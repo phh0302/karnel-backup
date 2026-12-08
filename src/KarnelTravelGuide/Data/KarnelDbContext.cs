@@ -24,6 +24,7 @@ public class KarnelDbContext : DbContext
     public DbSet<Booking> Bookings => Set<Booking>();
     public DbSet<Feedback> Feedbacks => Set<Feedback>();
     public DbSet<Admin> Admins => Set<Admin>();
+    public DbSet<PlaceImage> PlaceImages => Set<PlaceImage>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -40,6 +41,7 @@ public class KarnelDbContext : DbContext
         b.Entity<Booking>().ToTable("Bookings");
         b.Entity<Feedback>().ToTable("Feedbacks");
         b.Entity<Admin>().ToTable("Admins");
+        b.Entity<PlaceImage>().ToTable("PlaceImages").HasKey(x => x.ImageId);
 
         // ---- Money and rating columns: same precision as the SQL script ----
         b.Entity<TouristSpot>().Property(x => x.EntryFee).HasPrecision(12, 0);
@@ -67,6 +69,7 @@ public class KarnelDbContext : DbContext
         b.Entity<Booking>().Property(x => x.CreatedAt).HasDefaultValueSql("SYSDATETIME()");
         b.Entity<Feedback>().Property(x => x.CreatedAt).HasDefaultValueSql("SYSDATETIME()");
         b.Entity<Admin>().Property(x => x.CreatedAt).HasDefaultValueSql("SYSDATETIME()");
+        b.Entity<PlaceImage>().Property(x => x.CreatedAt).HasDefaultValueSql("SYSDATETIME()");
 
         // ---- Relationships: deleting a location must not delete its places ----
         b.Entity<TouristSpot>().HasOne(x => x.Location).WithMany(l => l.TouristSpots)

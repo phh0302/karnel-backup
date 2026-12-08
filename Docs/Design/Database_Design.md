@@ -24,6 +24,7 @@ The database has 12 tables. Every place a customer can visit or book (tourist sp
 | Bookings | Orders from Contact Us | Contact Us, Admin |
 | Feedbacks | Feedback from Contact Us | Contact Us, Admin |
 | Admins | Staff accounts for the admin area | Admin login |
+| PlaceImages | Extra photos of hotels, restaurants and resorts (the place's ImageUrl is the main photo) | Hotel / restaurant / resort detail, Admin edit pages |
 
 ## 3. Relationships
 
@@ -34,6 +35,8 @@ The database has 12 tables. Every place a customer can visit or book (tourist sp
 | Packages ↔ TouristSpots | PackageSpots | many – many | Deleting a package or spot removes its links |
 | Customers | Bookings | 1 – many | |
 | Customers | Feedbacks | 1 – many | |
+
+**PlaceImages.PlaceType + PlaceId** work the same way for Hotels, Restaurants and Resorts; the application deletes a place's photos when the place is deleted (table added by `Database/05_place_images.sql`).
 
 **Bookings.ServiceType + ServiceId** point to one row in Hotels, Restaurants, Resorts, Transports or Packages, depending on the type. A single foreign key cannot cover five tables, so the application checks that the row exists before saving (Algorithms, A5).
 
@@ -238,6 +241,19 @@ Table rules: UNIQUE (Email)
 | FullName | NVARCHAR(100) | No |  |
 | LastLoginAt | DATETIME2 | Yes |  |
 | CreatedAt | DATETIME2 | No | default SYSDATETIME() |
+### PlaceImages
+
+| Column | Type | Null | Key / rule |
+| --- | --- | --- | --- |
+| ImageId | INT | No | PK; identity |
+| PlaceType | NVARCHAR(20) | No | check: Hotel, Restaurant or Resort |
+| PlaceId | INT | No | id in the table named by PlaceType |
+| ImageUrl | NVARCHAR(250) | No | site path (/images/...) or http(s) address |
+| SortOrder | INT | No | default 0; order in the gallery |
+| CreatedAt | DATETIME2 | No | default SYSDATETIME() |
+
+Index IX_PlaceImages_Place on (PlaceType, PlaceId, SortOrder).
+
 ## 6. Sample data
 
 `02_seed_data.sql` loads 10 locations, 20 tourist spots, 12 hotels, 12 restaurants, 8 resorts, 14 transport routes, 5 packages, 5 customers, 5 bookings, 3 feedbacks and 1 admin account. Places are real destinations in Viet Nam. Prices, ratings and room counts are illustrative sample values.

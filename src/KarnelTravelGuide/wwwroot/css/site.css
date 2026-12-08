@@ -176,6 +176,11 @@ a.kt-tile:hover { border-color: var(--kt-primary); color: var(--kt-ink); }
 .kt-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
 .kt-facts dt { color: var(--kt-muted); font-weight: 500; }
 .kt-facts dd { margin: 0; }
+.kt-thumbs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.kt-thumb { flex: 0 0 96px; padding: 0; border: 2px solid transparent; border-radius: 10px; background: none; cursor: pointer; }
+.kt-thumb img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.kt-thumb.active, .kt-thumb:hover { border-color: var(--kt-primary); }
+.kt-thumb:focus-visible { outline: 3px solid var(--kt-accent); outline-offset: 2px; }
 
 /* ---- 15. Footer ---- */
 .kt-footer { background: var(--kt-primary-dark); color: rgba(255,255,255,.85); padding: 40px 0 20px; font-size: .92rem; }
@@ -202,6 +207,11 @@ a.kt-tile:hover { border-color: var(--kt-primary); color: var(--kt-ink); }
     .kt-admin-side a.kt-side-link.active { border-bottom-color: var(--kt-accent); }
     .kt-admin-main { padding: 16px; }
 }
+
+/* Admin photo manager (Edit page of hotels, restaurants, resorts) */
+.kt-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.kt-photo { margin: 0; border: 1px solid var(--kt-border, #dee2e6); border-radius: 10px; padding: 6px; background: #fff; }
+.kt-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; margin-bottom: 6px; }
 
 /* ---- 17. Pagination in the site colours ---- */
 .pagination { --bs-pagination-color: var(--kt-primary); --bs-pagination-hover-color: var(--kt-primary-dark);

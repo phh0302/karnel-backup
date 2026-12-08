@@ -43,6 +43,9 @@ builder.Services.AddAuthorization();
 builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("Email"));
 builder.Services.AddScoped<IEmailSender, SmtpEmailSender>();
 
+// Photos of hotels, restaurants and resorts (table PlaceImages + files in wwwroot/images/uploads)
+builder.Services.AddScoped<PlacePhotoStore>();
+
 // Password hasher that verifies the hashes stored in Admins.PasswordHash
 builder.Services.AddScoped<IPasswordHasher<Admin>, PasswordHasher<Admin>>();
 

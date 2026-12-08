@@ -52,3 +52,12 @@ public class DeleteViewModel
     public string Kind { get; set; } = "";     // e.g. "hotel"
     public string Name { get; set; } = "";
 }
+
+/// <summary>Photo section under the Edit form of a hotel, restaurant or resort.</summary>
+public class PlacePhotosViewModel
+{
+    public string PlaceType { get; set; } = "";     // Hotel, Restaurant or Resort
+    public int PlaceId { get; set; }
+    public string? MainPhotoUrl { get; set; }        // the place's ImageUrl column
+    public List<KarnelTravelGuide.Models.Entities.PlaceImage> Photos { get; set; } = new();
+}

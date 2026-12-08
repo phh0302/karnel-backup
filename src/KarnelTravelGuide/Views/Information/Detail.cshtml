@@ -35,7 +35,23 @@
     <section class="kt-section">
         <div class="row g-4">
             <div class="col-lg-7">
-                <img class="kt-img kt-detail-img" src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "/images/placeholder.svg" : Model.ImageUrl)" alt="@Model.Title" />
+                @{
+                    var mainPhoto = Model.Gallery.FirstOrDefault() ?? Model.ImageUrl;
+                }
+                <img id="ktMainPhoto" class="kt-img kt-detail-img" src="@(string.IsNullOrEmpty(mainPhoto) ? "/images/placeholder.svg" : mainPhoto)" alt="@Model.Title" />
+                @if (Model.Gallery.Count > 1)
+                {
+                    @* Photo gallery: clicking a small photo shows it in the big frame (wwwroot/js/site.js) *@
+                    <div class="kt-thumbs mt-2" aria-label="More photos of @Model.Title">
+                        @for (int i = 0; i < Model.Gallery.Count; i++)
+                        {
+                            <button type="button" class="kt-thumb @(i == 0 ? "active" : "")" data-photo="@Model.Gallery[i]"
+                                    aria-label="Show photo @(i + 1) of @Model.Gallery.Count" aria-pressed="@(i == 0 ? "true" : "false")">
+                                <img class="kt-img" src="@Model.Gallery[i]" alt="" loading="lazy" />
+                            </button>
+                        }
+                    </div>
+                }
             </div>
             <div class="col-lg-5">
                 <div class="kt-panel">

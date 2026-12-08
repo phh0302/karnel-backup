@@ -82,6 +82,7 @@ public class DetailViewModel
     public string Title { get; set; } = "";
     public string Subtitle { get; set; } = "";
     public string? ImageUrl { get; set; }
+    public List<string> Gallery { get; set; } = new();     // main photo first, then the extra photos (hotels, restaurants, resorts)
     public string? Description { get; set; }
     public int Stars { get; set; }
     public string? Badge { get; set; }

@@ -1,5 +1,6 @@
 using KarnelTravelGuide.Data;
 using KarnelTravelGuide.Models.Entities;
+using KarnelTravelGuide.Services;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
@@ -28,7 +29,11 @@ public class TouristSpotsController : CrudController<TouristSpot>
 [Microsoft.AspNetCore.Mvc.Area("Admin")]
 public class HotelsController : CrudController<Hotel>
 {
-    public HotelsController(KarnelDbContext db) : base(db) { }
+    private readonly PlacePhotoStore _photos;
+    public HotelsController(KarnelDbContext db, PlacePhotoStore photos) : base(db) => _photos = photos;
+
+    // Deleting a hotel also deletes its extra photos (PlaceImages has no foreign key)
+    protected override Task BeforeDeleteAsync(Hotel x) => _photos.RemoveAllAsync("Hotel", x.HotelId);
     protected override string Kind => "hotel";
     protected override string NameOf(Hotel x) => x.Name;
     protected override IQueryable<Hotel> ListQuery() =>
@@ -45,7 +50,11 @@ public class HotelsController : CrudController<Hotel>
 [Microsoft.AspNetCore.Mvc.Area("Admin")]
 public class RestaurantsController : CrudController<Restaurant>
 {
-    public RestaurantsController(KarnelDbContext db) : base(db) { }
+    private readonly PlacePhotoStore _photos;
+    public RestaurantsController(KarnelDbContext db, PlacePhotoStore photos) : base(db) => _photos = photos;
+
+    // Deleting a restaurant also deletes its extra photos (PlaceImages has no foreign key)
+    protected override Task BeforeDeleteAsync(Restaurant x) => _photos.RemoveAllAsync("Restaurant", x.RestaurantId);
     protected override string Kind => "restaurant";
     protected override string NameOf(Restaurant x) => x.Name;
     protected override IQueryable<Restaurant> ListQuery() =>
@@ -62,7 +71,11 @@ public class RestaurantsController : CrudController<Restaurant>
 [Microsoft.AspNetCore.Mvc.Area("Admin")]
 public class ResortsController : CrudController<Resort>
 {
-    public ResortsController(KarnelDbContext db) : base(db) { }
+    private readonly PlacePhotoStore _photos;
+    public ResortsController(KarnelDbContext db, PlacePhotoStore photos) : base(db) => _photos = photos;
+
+    // Deleting a resort also deletes its extra photos (PlaceImages has no foreign key)
+    protected override Task BeforeDeleteAsync(Resort x) => _photos.RemoveAllAsync("Resort", x.ResortId);
     protected override string Kind => "resort";
     protected override string NameOf(Resort x) => x.Name;
     protected override IQueryable<Resort> ListQuery() =>

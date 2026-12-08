@@ -90,7 +90,12 @@ Tester: Claude (run for Ha Pham)  Browser: Claude desktop built-in browser (Chro
 | UT-90 | Not allowed | Completed booking | No status buttons shown | Pass – Completed #3, #7, #8, #9 have no buttons |
 | UT-91 | Feedback read | Mark as read | Moves below unread items | Pass – moved below the unread items |
 | UT-92 | Log out | Click Log out | Back to login; /Admin redirects to login | Pass – back to login; /Admin redirects to login |
-| UT-93 | Menu on the login page | Log out, open /Admin, click Home, Search, Contact Us and an Information link | Each opens the public page (no 404) | |
+| UT-93 | Menu on the login page | Log out, open /Admin, click Home, Search, Contact Us and an Information link | Each opens the public page (no 404) | Pass (08/12/2026) – all 11 menu and footer links on the login page open the public pages (200) |
+| UT-97 | Add photos | Edit a hotel → Photos → choose 3 JPG files → Add photos | "Added 3 photos."; 3 new photos under the main photo | Pass (08/12/2026) – "Added 3 photos."; 3 photos shown after the main photo |
+| UT-98 | Wrong file | Upload a .txt file renamed to .jpg | "… is not a valid image file."; nothing added | Pass (08/12/2026) – fake-photo.jpg: "is not a valid image file"; notes.txt: "is not a JPG, PNG, WebP or GIF photo"; nothing added |
+| UT-99 | Photo gallery | Open the hotel's public detail page | Big photo + strip of 4 small photos; clicking one shows it in the big frame | Pass (08/12/2026) – big photo + 4 small photos; photo 3 clicked shows in the big frame |
+| UT-100 | Make main / order / delete | Make a photo main, move one with → , delete one | Main photo changes on cards and detail; order and delete are kept after reload | Pass (08/12/2026) – "Changed the main photo." (hotel card uses it), → / ← order kept after reload, "Deleted the photo." and its file removed |
+| UT-101 | Delete place | Delete a restaurant that has extra photos | Restaurant and its photos are removed | Pass (08/12/2026) – QA restaurant with 2 photos deleted; both photo files removed |
 
 ## 7. Code standards
 

@@ -25,3 +25,6 @@ App_Data/OutgoingMail/
 # OS
 Thumbs.db
 .DS_Store
+
+# Photos uploaded from the admin pages (they belong to the local database, not to the code)
+src/KarnelTravelGuide/wwwroot/images/uploads/
