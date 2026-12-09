@@ -140,6 +140,9 @@ a.kt-tile:hover { border-color: var(--kt-primary); color: var(--kt-ink); }
 .kt-stat { background: var(--kt-surface); border: 1px solid var(--kt-border); border-radius: var(--kt-radius); padding: 16px; }
 .kt-stat b { display: block; font-family: var(--kt-font-heading); font-size: 1.8rem; color: var(--kt-primary); font-variant-numeric: tabular-nums; }
 .kt-stat span { color: var(--kt-muted); font-size: .9rem; }
+a.kt-stat { display: block; transition: border-color .15s, box-shadow .15s, transform .15s; }
+a.kt-stat:hover { border-color: var(--kt-primary); box-shadow: 0 4px 14px rgba(0, 0, 0, .08); transform: translateY(-2px); }
+a.kt-stat:focus-visible { outline: 3px solid var(--kt-accent); outline-offset: 2px; }
 
 /* ---- 11. Forms ---- */
 .kt-panel { background: var(--kt-surface); border: 1px solid var(--kt-border); border-radius: var(--kt-radius); padding: 24px; }

@@ -5,15 +5,16 @@
 }
 <h1 class="h3">Dashboard</h1>
 
+@* Every tile links to its admin page *@
 <div class="kt-stats mt-3">
     <a class="kt-stat text-decoration-none" asp-controller="Bookings" asp-action="Index" asp-route-status="New"><b>@Model.NewBookings</b><span>new bookings to call back</span></a>
     <a class="kt-stat text-decoration-none" asp-controller="Feedbacks" asp-action="Index"><b>@Model.UnreadFeedback</b><span>unread feedback</span></a>
-    <div class="kt-stat"><b>@Model.Spots</b><span>tourist spots</span></div>
-    <div class="kt-stat"><b>@Model.Hotels</b><span>hotels</span></div>
-    <div class="kt-stat"><b>@Model.Restaurants</b><span>restaurants</span></div>
-    <div class="kt-stat"><b>@Model.Resorts</b><span>resorts</span></div>
-    <div class="kt-stat"><b>@Model.Routes</b><span>routes</span></div>
-    <div class="kt-stat"><b>@Model.Packages</b><span>packages</span></div>
+    <a class="kt-stat text-decoration-none" asp-controller="TouristSpots" asp-action="Index"><b>@Model.Spots</b><span>tourist spots</span></a>
+    <a class="kt-stat text-decoration-none" asp-controller="Hotels" asp-action="Index"><b>@Model.Hotels</b><span>hotels</span></a>
+    <a class="kt-stat text-decoration-none" asp-controller="Restaurants" asp-action="Index"><b>@Model.Restaurants</b><span>restaurants</span></a>
+    <a class="kt-stat text-decoration-none" asp-controller="Resorts" asp-action="Index"><b>@Model.Resorts</b><span>resorts</span></a>
+    <a class="kt-stat text-decoration-none" asp-controller="Transports" asp-action="Index"><b>@Model.Routes</b><span>routes</span></a>
+    <a class="kt-stat text-decoration-none" asp-controller="Packages" asp-action="Index"><b>@Model.Packages</b><span>packages</span></a>
 </div>
 
 <div class="kt-section-head mt-5">
