@@ -1,0 +1,198 @@
+@model BusinessListingViewModel
+@using KarnelTravelGuide.Controllers
+@{
+    // "List your business": owners of a hotel, restaurant or resort ask to be shown on the site.
+    // Fields marked data-for-types are shown only for those types (see site.js).
+    ViewData["Title"] = "List your business";
+    ViewData["Menu"] = "ListYourBusiness";
+    var f = Model.Form;
+    bool Show(string types) => types.Split(' ').Contains(f.PlaceType);
+}
+
+<div class="kt-page-head">
+    <div class="container">
+        <h1>List your business</h1>
+        <p class="kt-muted mb-0">Own a hotel, restaurant or resort in Viet Nam? Show it to travellers on Karnel Travels, free of charge.</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row g-4 kt-section">
+        <div class="col-lg-8">
+            <section class="kt-panel" aria-labelledby="listingTitle">
+                <h2 id="listingTitle">Your business</h2>
+                <p class="kt-muted">Fields marked <span class="text-danger">*</span> are required.</p>
+
+                <form asp-action="Index" method="post" enctype="multipart/form-data" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    @* Honeypot: hidden from people; a bot that fills it in is ignored *@
+                    <div class="kt-hp" aria-hidden="true">
+                        <label for="Form_Website">Website</label>
+                        <input asp-for="Form.Website" tabindex="-1" autocomplete="off" />
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Form.PlaceType" class="form-label kt-req"></label>
+                            <select asp-for="Form.PlaceType" class="form-select" data-listing-type>
+                                <option value="">Choose…</option>
+                                @foreach (var t in BusinessListing.PlaceTypes)
+                                {
+                                    <option value="@t">@t</option>
+                                }
+                            </select>
+                            <span asp-validation-for="Form.PlaceType"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Form.LocationId" class="form-label kt-req"></label>
+                            <select asp-for="Form.LocationId" asp-items="Model.Cities" class="form-select">
+                                <option value="0">Choose a city…</option>
+                            </select>
+                            <span asp-validation-for="Form.LocationId"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Form.Name" class="form-label kt-req"></label>
+                            <input asp-for="Form.Name" class="form-control" placeholder="e.g. Sunrise Riverside Hotel" />
+                            <span asp-validation-for="Form.Name"></span>
+                        </div>
+                        <div class="col-md-8">
+                            <label asp-for="Form.Address" class="form-label kt-req"></label>
+                            <input asp-for="Form.Address" class="form-control" placeholder="Street, ward, district" />
+                            <span asp-validation-for="Form.Address"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Form.Phone" class="form-label kt-req"></label>
+                            <input asp-for="Form.Phone" class="form-control" placeholder="0236 3888 999" inputmode="tel" />
+                            <span asp-validation-for="Form.Phone"></span>
+                        </div>
+
+                        @* ---- Hotel and resort ---- *@
+                        <div class="col-md-4 kt-type-field" data-for-types="Hotel Resort" hidden="@(!Show("Hotel Resort"))">
+                            <label asp-for="Form.Stars" class="form-label kt-req"></label>
+                            <select asp-for="Form.Stars" class="form-select">
+                                <option value="">Choose…</option>
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <option value="@i">@i star@(i > 1 ? "s" : "")</option>
+                                }
+                            </select>
+                            <span asp-validation-for="Form.Stars"></span>
+                        </div>
+
+                        @* ---- Restaurant ---- *@
+                        <div class="col-md-4 kt-type-field" data-for-types="Restaurant" hidden="@(!Show("Restaurant"))">
+                            <label asp-for="Form.Cuisine" class="form-label kt-req"></label>
+                            <input asp-for="Form.Cuisine" class="form-control" placeholder="Vietnamese, Seafood…" />
+                            <span asp-validation-for="Form.Cuisine"></span>
+                        </div>
+                        <div class="col-md-4 kt-type-field" data-for-types="Restaurant" hidden="@(!Show("Restaurant"))">
+                            <label asp-for="Form.PriceLevel" class="form-label kt-req"></label>
+                            <select asp-for="Form.PriceLevel" class="form-select">
+                                <option value="">Choose…</option>
+                                <option value="1">₫ · Budget</option>
+                                <option value="2">₫₫ · Moderate</option>
+                                <option value="3">₫₫₫ · Upscale</option>
+                                <option value="4">₫₫₫₫ · Fine dining</option>
+                            </select>
+                            <span asp-validation-for="Form.PriceLevel"></span>
+                        </div>
+                        <div class="col-md-4 kt-type-field" data-for-types="Restaurant" hidden="@(!Show("Restaurant"))">
+                            <label asp-for="Form.OpenHours" class="form-label"></label>
+                            <input asp-for="Form.OpenHours" class="form-control" placeholder="10:00 - 22:00" />
+                            <span asp-validation-for="Form.OpenHours"></span>
+                        </div>
+
+                        @* ---- Every type: price and capacity (labels change with the type) ---- *@
+                        <div class="col-md-4">
+                            <label asp-for="Form.Price" class="form-label kt-req"
+                                   data-label-Hotel="Price per night (VND)" data-label-Resort="Price per night (VND)"
+                                   data-label-Restaurant="Average price per person (VND)"></label>
+                            <input asp-for="Form.Price" type="number" min="1000" step="1000" class="form-control" placeholder="1200000" />
+                            <span asp-validation-for="Form.Price"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Form.Capacity" class="form-label kt-req"
+                                   data-label-Hotel="Number of rooms" data-label-Resort="Number of villas / units"
+                                   data-label-Restaurant="Number of seats"></label>
+                            <input asp-for="Form.Capacity" type="number" min="1" class="form-control" />
+                            <span asp-validation-for="Form.Capacity"></span>
+                        </div>
+
+                        @* ---- Resort ---- *@
+                        <div class="col-12 kt-type-field" data-for-types="Resort" hidden="@(!Show("Resort"))">
+                            <label asp-for="Form.Facilities" class="form-label"></label>
+                            <input asp-for="Form.Facilities" class="form-control" placeholder="Private beach, pool, spa, kids club…" />
+                            <span asp-validation-for="Form.Facilities"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <label asp-for="Form.Description" class="form-label kt-req"></label>
+                            <textarea asp-for="Form.Description" rows="4" class="form-control"
+                                      placeholder="What makes your place special: location, rooms or dishes, services…"></textarea>
+                            <span asp-validation-for="Form.Description"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label kt-req" for="photos">Photos</label>
+                            <input type="file" id="photos" name="photos" class="form-control" multiple data-photo-preview
+                                   accept="@string.Join(",", KarnelTravelGuide.Services.PlacePhotoStore.AllowedExtensions)" />
+                            <div class="form-text">
+                                @ListYourBusinessController.MinPhotos to @ListYourBusinessController.MaxPhotos photos of your business, 5 MB each (JPG, PNG, WebP or GIF).
+                                The first photo becomes the main photo. Please choose them all at once.
+                            </div>
+                            @Html.ValidationMessage("photos", new { @class = "text-danger" })
+                            <div class="kt-photo-preview mt-2"></div>
+                        </div>
+                    </div>
+
+                    <h2 class="h5 mt-4">Contact person</h2>
+                    <p class="kt-muted small">We use these details only to talk to you about this request; they are not shown on the site.</p>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label asp-for="Form.OwnerName" class="form-label kt-req"></label>
+                            <input asp-for="Form.OwnerName" class="form-control" autocomplete="name" />
+                            <span asp-validation-for="Form.OwnerName"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Form.OwnerEmail" class="form-label kt-req"></label>
+                            <input asp-for="Form.OwnerEmail" class="form-control" autocomplete="email" />
+                            <span asp-validation-for="Form.OwnerEmail"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Form.OwnerPhone" class="form-label kt-req"></label>
+                            <input asp-for="Form.OwnerPhone" class="form-control" inputmode="numeric" autocomplete="tel" placeholder="0912345678" />
+                            <span asp-validation-for="Form.OwnerPhone"></span>
+                        </div>
+                        <div class="col-12">
+                            @* Checked on the server only (a "must be true" rule has no client-side check) *@
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="confirm" name="Form.Confirm" value="true" checked="@f.Confirm" />
+                                <label class="form-check-label" for="confirm">@Html.DisplayNameFor(m => m.Form.Confirm)</label>
+                            </div>
+                            <span asp-validation-for="Form.Confirm"></span>
+                        </div>
+                        <div class="col-12 text-end">
+                            <button type="submit" class="btn btn-primary px-4">Send request</button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <div class="col-lg-4">
+            <aside class="kt-panel">
+                <h2 class="h5">How it works</h2>
+                <ol class="kt-steps">
+                    <li><b>Send the form</b> with the details and photos of your business.</li>
+                    <li><b>We check it</b>, usually within 2 working days.</li>
+                    <li><b>You get an email</b>. Once approved, your business appears in the
+                        <a asp-controller="Information" asp-action="Index">Information</a> pages and in search, and travellers can book it.</li>
+                </ol>
+                <p class="small kt-muted mb-0">Already listed and want to change something? <a asp-controller="Contact" asp-action="Index" asp-fragment="feedback">Contact us</a>.</p>
+            </aside>
+        </div>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScripts" /> }

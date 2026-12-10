@@ -1,6 +1,6 @@
 @inject Microsoft.Extensions.Configuration.IConfiguration Config
 @{
-    // Which menu item to underline: each view sets ViewData["Menu"] (Home, About, Search, Information, Contact)
+    // Which menu item to underline: each view sets ViewData["Menu"] (Home, About, Search, Information, Contact, ListYourBusiness)
     var menu = ViewData["Menu"] as string ?? "";
     string Active(string name) => menu == name ? "active" : "";
 }
@@ -54,6 +54,7 @@
                             </ul>
                         </li>
                         <li class="nav-item"><a class="nav-link @Active("Contact")" asp-area="" asp-controller="Contact" asp-action="Index">Contact Us</a></li>
+                        <li class="nav-item"><a class="nav-link @Active("ListYourBusiness")" asp-area="" asp-controller="ListYourBusiness" asp-action="Index">List your business</a></li>
                     </ul>
                 </div>
             </div>
@@ -80,6 +81,7 @@
                         <li><a asp-area="" asp-controller="Information" asp-action="Hotels">Hotels</a></li>
                         <li><a asp-area="" asp-controller="Information" asp-action="Resorts">Resorts</a></li>
                         <li><a asp-area="" asp-controller="Search" asp-action="Advanced">Advanced search</a></li>
+                        <li><a asp-area="" asp-controller="ListYourBusiness" asp-action="Index">List your business</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-md-4">

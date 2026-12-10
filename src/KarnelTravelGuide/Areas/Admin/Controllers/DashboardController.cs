@@ -25,6 +25,7 @@ public class DashboardController : Controller
         {
             NewBookings = await _db.Bookings.CountAsync(b => b.Status == "New"),
             UnreadFeedback = await _db.Feedbacks.CountAsync(f => !f.IsRead),
+            PendingListings = await _db.BusinessListings.CountAsync(l => l.Status == "Pending"),
             Spots = await _db.TouristSpots.CountAsync(),
             Hotels = await _db.Hotels.CountAsync(),
             Restaurants = await _db.Restaurants.CountAsync(),

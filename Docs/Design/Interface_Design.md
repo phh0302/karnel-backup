@@ -16,11 +16,14 @@ For each screen: the address, the controller action that serves it, what it show
 | Hotel Information | `/Information/Hotels` | `InformationController.Hotels` | Hotel cards | City | Hotel detail | FR-45 |
 | Restaurant Information | `/Information/Restaurants` | `InformationController.Restaurants` | Restaurant cards | City | Restaurant detail | FR-46 |
 | Resorts Information | `/Information/Resorts` | `InformationController.Resorts` | Resort cards | City | Resort detail | FR-47 |
-| Detail pages | `/Information/{Spot|Hotel|Restaurant|Resort|Package}/{id}` | matching action | Photo, facts, description, Book button | – | Contact Us pre-filled | FR-43 – FR-47 |
+| Detail pages | `/Information/{Spot\|Hotel\|Restaurant\|Resort\|Package}/{id}` | matching action | Photo, facts, description, Book button; hotels, restaurants and resorts show a gallery (main photo + PlaceImages) with ‹ › arrows, ← → keys and small photos | Arrows, small photos | Contact Us pre-filled | FR-43 – FR-47, FR-49 |
 | Contact Us | `/Contact` | `ContactController.Index` (GET) | Booking form, feedback form, company details | See below | Thanks page | FR-50 – FR-54 |
 | Booking submit | `/Contact/Book` (POST) | `ContactController.Book` | – | Booking form | `/Contact/Thanks` or form with errors | FR-50, FR-53, FR-54 |
 | Feedback submit | `/Contact/Feedback` (POST) | `ContactController.Feedback` | – | Feedback form | `/Contact/Thanks` or form with errors | FR-52 – FR-54 |
 | Thanks | `/Contact/Thanks` | `ContactController.Thanks` | Confirmation with booking number | – | Home | FR-54 |
+| List your business | `/ListYourBusiness?type=Hotel` | `ListYourBusinessController.Index` (GET) | Request form, "How it works" | See below | Request sent page | FR-70, FR-71 |
+| Request submit | `/ListYourBusiness` (POST) | `ListYourBusinessController.Submit` | – | Request form + photos | `/ListYourBusiness/Thanks` or form with errors | FR-72 – FR-74 |
+| Request sent | `/ListYourBusiness/Thanks` | `ListYourBusinessController.Thanks` | Request number and the email the answer goes to | – | Home, Information | FR-74 |
 
 ## Form fields
 
@@ -47,15 +50,40 @@ For each screen: the address, the controller action that serves it, what it show
 | Subject | text | optional, up to 150 characters |
 | Message | textarea | required, 10–2000 characters |
 
+### List your business form
+
+Fields marked *type* appear only for that type of business.
+
+| Field | Type | Rule | Error message |
+| --- | --- | --- | --- |
+| Type of business | select | Hotel, Restaurant or Resort | Please choose the type of business. |
+| City | select | one of the locations | Please choose a city. |
+| Business name | text | required, 2–150 characters; not already listed or waiting in this city | Please enter the name of your business. / … is already listed on our site. |
+| Address | text | required, up to 250 characters | Please enter the address. |
+| Business phone | tel | required, 8–19 digits, spaces, dots or dashes | Please enter a valid phone number (digits, spaces, dots or dashes). |
+| Stars (*hotel, resort*) | select | 1–5 | Please choose the star class. |
+| Cuisine (*restaurant*) | text | required, up to 50 characters | Please enter the cuisine, e.g. Vietnamese or Seafood. |
+| Price level (*restaurant*) | select | 1–4 (₫ to ₫₫₫₫) | Please choose the price level. |
+| Opening hours (*restaurant*) | text | optional, up to 50 characters | – |
+| Facilities (*resort*) | text | optional, up to 300 characters | – |
+| Price (VND) | number | required, 1,000 – 1,000,000,000; label changes to "Price per night" or "Average price per person" | Please enter the price. |
+| Rooms / seats / villas | number | required, 1–10,000; label changes with the type | Please enter the number of rooms, seats or villas. |
+| Description | textarea | required, 30–1000 characters | The description must be 30 to 1000 characters. |
+| Photos | file, multiple | 1–6 files, JPG / PNG / WebP / GIF, up to 5 MB each | Please add at least one photo of your business. |
+| Your full name, Your email, Your phone | as in the booking form | as in the booking form | as in the booking form |
+| Confirm | checkbox | must be ticked | Please confirm that you own or manage this business. |
+
 ## Admin pages
 
 | Screen | URL | Action | Notes |
 | --- | --- | --- | --- |
 | Login | `/Admin/Account/Login` | `AccountController.Login` | Username + password; one error message for any wrong pair |
-| Dashboard | `/Admin` | `DashboardController.Index` | Counts of new bookings, unread feedback, places; latest 5 bookings |
-| Places (6 types) | `/Admin/{Hotels|Restaurants|Resorts|TouristSpots|Transports|Packages}` | `Index`, `Create`, `Edit`, `Delete` | Table, add/edit form, delete confirmation page |
-| Bookings | `/Admin/Bookings` | `Index`, `UpdateStatus` | Filter by status; status buttons follow Algorithm A8 |
+| Dashboard | `/Admin` | `DashboardController.Index` | Counts of new bookings, unread feedback, business requests to review and places; each count links to its page; latest 5 bookings |
+| Places (6 types) | `/Admin/{Hotels\|Restaurants\|Resorts\|TouristSpots\|Transports\|Packages}` | `Index`, `Create`, `Edit`, `Delete` | Table, add/edit form, delete confirmation page. The hotel, restaurant and resort Add form takes up to 10 photos at once |
+| Photos | `/Admin/PlaceImages/{Add\|MakeMain\|Move\|Delete}` (POST) | `PlaceImagesController` | Photos panel on the hotel, restaurant and resort Edit pages (Algorithm A9) |
+| Bookings | `/Admin/Bookings` | `Index`, `UpdateStatus` | Filter by status; status buttons follow Algorithm A8; Contacted emails the customer |
 | Feedback | `/Admin/Feedbacks` | `Index`, `MarkRead` | Unread first |
+| Business requests | `/Admin/BusinessListings?status=Pending` | `Index`, `Details`, `Approve`, `Reject` | Filter by status; request page with photos and owner; Approve publishes the place, Reject needs a reason (Algorithm A11) |
 | Logout | `/Admin/Account/Logout` (POST) | `AccountController.Logout` | Clears the cookie |
 
 All admin pages require the admin cookie; without it the user is sent to the login page.

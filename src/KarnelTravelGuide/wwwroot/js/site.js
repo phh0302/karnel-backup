@@ -70,3 +70,26 @@ document.addEventListener("change", function (e) {
         box.appendChild(img);
     });
 });
+
+// "List your business" form: show only the fields of the chosen type (elements with
+// data-for-types="Hotel Resort") and switch the price / capacity labels (data-label-hotel ...).
+// Hidden fields are skipped by jQuery validation, so they never block the form.
+function ktApplyListingType(select) {
+    var type = select.value;
+    var form = select.form;
+    form.querySelectorAll("[data-for-types]").forEach(function (el) {
+        el.hidden = !type || el.dataset.forTypes.split(" ").indexOf(type) < 0;
+    });
+    form.querySelectorAll("label[data-label-hotel]").forEach(function (label) {
+        if (!label.dataset.defaultLabel) label.dataset.defaultLabel = label.textContent;
+        label.textContent = (type && label.getAttribute("data-label-" + type.toLowerCase())) || label.dataset.defaultLabel;
+    });
+}
+
+document.addEventListener("change", function (e) {
+    if (e.target.matches && e.target.matches("select[data-listing-type]")) ktApplyListingType(e.target);
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("select[data-listing-type]").forEach(ktApplyListingType);
+});

@@ -25,6 +25,7 @@ public class KarnelDbContext : DbContext
     public DbSet<Feedback> Feedbacks => Set<Feedback>();
     public DbSet<Admin> Admins => Set<Admin>();
     public DbSet<PlaceImage> PlaceImages => Set<PlaceImage>();
+    public DbSet<BusinessListing> BusinessListings => Set<BusinessListing>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -42,6 +43,7 @@ public class KarnelDbContext : DbContext
         b.Entity<Feedback>().ToTable("Feedbacks");
         b.Entity<Admin>().ToTable("Admins");
         b.Entity<PlaceImage>().ToTable("PlaceImages").HasKey(x => x.ImageId);
+        b.Entity<BusinessListing>().ToTable("BusinessListings").HasKey(x => x.ListingId);
 
         // ---- Money and rating columns: same precision as the SQL script ----
         b.Entity<TouristSpot>().Property(x => x.EntryFee).HasPrecision(12, 0);
@@ -54,6 +56,7 @@ public class KarnelDbContext : DbContext
         b.Entity<Transport>().Property(x => x.Fare).HasPrecision(12, 0);
         b.Entity<Transport>().Property(x => x.DurationHours).HasPrecision(4, 1);
         b.Entity<Package>().Property(x => x.Price).HasPrecision(12, 0);
+        b.Entity<BusinessListing>().Property(x => x.Price).HasPrecision(12, 0);
 
         // ---- DATE columns (no time part) ----
         b.Entity<Package>().Property(x => x.ValidFrom).HasColumnType("date");
@@ -70,6 +73,7 @@ public class KarnelDbContext : DbContext
         b.Entity<Feedback>().Property(x => x.CreatedAt).HasDefaultValueSql("SYSDATETIME()");
         b.Entity<Admin>().Property(x => x.CreatedAt).HasDefaultValueSql("SYSDATETIME()");
         b.Entity<PlaceImage>().Property(x => x.CreatedAt).HasDefaultValueSql("SYSDATETIME()");
+        b.Entity<BusinessListing>().Property(x => x.CreatedAt).HasDefaultValueSql("SYSDATETIME()");
 
         // ---- Relationships: deleting a location must not delete its places ----
         b.Entity<TouristSpot>().HasOne(x => x.Location).WithMany(l => l.TouristSpots)
@@ -81,6 +85,8 @@ public class KarnelDbContext : DbContext
         b.Entity<Resort>().HasOne(x => x.Location).WithMany(l => l.Resorts)
             .HasForeignKey(x => x.LocationId).OnDelete(DeleteBehavior.Restrict);
         b.Entity<Package>().HasOne(x => x.Location).WithMany(l => l.Packages)
+            .HasForeignKey(x => x.LocationId).OnDelete(DeleteBehavior.Restrict);
+        b.Entity<BusinessListing>().HasOne(x => x.Location).WithMany()
             .HasForeignKey(x => x.LocationId).OnDelete(DeleteBehavior.Restrict);
 
         // A route has two links to Locations (from and to)

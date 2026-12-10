@@ -4,13 +4,15 @@ Tick every line before uploading. **Only one submission is allowed per group**, 
 
 ## Website
 
-- [ ] `Database/01_create_schema.sql` and `02_seed_data.sql` run without errors on a clean SQL Server
+- [ ] `Database/01_create_schema.sql`, `02_seed_data.sql` and `04` to `07` run without errors on a clean SQL Server
 - [ ] The site builds with no errors (`dotnet build`)
 - [ ] http://www.karneltravelguide.com opens the Home Page (hosts script + port 80 profile)
 - [ ] Every menu link works; no 404 from the menu or footer
 - [ ] All tests in `Docs/Testing/Unit_Testing_Checklist.md` are Pass
 - [ ] Admin login works with the credentials in the setup guide
-- [ ] Photos are in `wwwroot/images/` with the names from the database
+- [ ] Photos are in `wwwroot/images/` with the names from the database; every hotel, restaurant and resort shows its gallery
+- [ ] A confirmed booking and a "List your business" request each produce an email (sent, or saved in `App_Data/OutgoingMail`)
+- [ ] A "List your business" request can be approved and the place appears on the website
 - [ ] Every code file has comments
 
 ## Project Report (in this order)
@@ -20,7 +22,7 @@ Tick every line before uploading. **Only one submission is allowed per group**, 
 - [ ] Problem Definition (`Docs/Requirements/CRS.md`, section 2)
 - [ ] Customer Requirement Specification (`Docs/Requirements/CRS.docx`)
 - [ ] Project Plan (`Docs/Planning/Project_Plan_and_Task_Sheet.docx`)
-- [ ] E-R Diagrams (`Docs/Design/ERD.png`, `Database_Design.md`)
+- [ ] E-R Diagrams (`Docs/Design/ERD.png`, drawn from `ERD.dot`; `Database_Design.md`) – 14 tables
 - [ ] Algorithms (`Docs/Design/Algorithms.md`)
 - [ ] GUI Standards Document (`Docs/Design/GUI_Standards.md`)
 - [ ] Interface Design Document (`Docs/Design/Interface_Design.md`, `Sitemap_and_Wireframes.md`)

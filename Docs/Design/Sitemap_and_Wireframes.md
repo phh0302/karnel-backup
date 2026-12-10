@@ -2,7 +2,7 @@
 
 ## 1. Sitemap
 
-Every public page shows the same header menu with the five sections the client asked for.
+Every public page shows the same header menu with the five sections the client asked for, plus "List your business" for owners of hotels, restaurants and resorts.
 
 ```
 www.karneltravelguide.com
@@ -20,6 +20,8 @@ www.karneltravelguide.com
 │   └── /Information/Package/{id}  Package detail
 ├── /Contact                       Contact Us (booking form + feedback form)
 │   └── /Contact/Thanks            Confirmation
+├── /ListYourBusiness              List your business (request form for owners)
+│   └── /ListYourBusiness/Thanks   Request sent
 │
 └── /Admin                         Administration (login required)
     ├── /Admin/Account/Login
@@ -27,14 +29,16 @@ www.karneltravelguide.com
     ├── /Admin/TouristSpots · /Admin/Hotels · /Admin/Restaurants · /Admin/Resorts
     ├── /Admin/Transports · /Admin/Packages
     ├── /Admin/Bookings
-    └── /Admin/Feedbacks
+    ├── /Admin/Feedbacks
+    ├── /Admin/BusinessListings    Business requests → /Admin/BusinessListings/Details/{id}
+    └── /Admin/PlaceImages/…       Photo actions on the hotel / restaurant / resort Edit pages
 ```
 
 ## 2. Shared frame
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
-│ [Logo] Karnel Travel Guide    Home  About Us  Search  Information ▾  Contact Us │
+│ [Logo] Karnel Travel Guide  Home  About Us  Search  Information ▾  Contact Us  List your business │
 ├──────────────────────────────────────────────────────────────────────┤
 │                                                                      │
 │                         page content                                 │
@@ -134,8 +138,15 @@ On screens narrower than 992 px the menu folds into a ☰ button.
 │  [card] [card] [card]                                                 │
 │  [card] [card] [card]                                                 │
 └──────────────────────────────────────────────────────────────────────┘
-Detail page: photo · name · stars · address · phone · price · rooms left
+Detail page: photo gallery · name · stars · address · phone · price · rooms left
              · description · [ Book this hotel ] → Contact Us, pre-filled
+
+Photo gallery on the detail page:
+┌──────────────────────────────────────┐
+│ ‹            big photo             › │   ‹ › arrows (and ← → keys) change the photo
+│                                1 / 3 │
+└──────────────────────────────────────┘
+[thumb] [thumb] [thumb]                     click a small photo to show it
 ```
 
 ### Contact Us
@@ -158,12 +169,36 @@ Detail page: photo · name · stars · address · phone · price · rooms left
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
+### List your business
+
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│  List your business                                                  │
+│  ┌────────────── Your business ────────────┐ ┌── How it works ─────┐ │
+│  │ Type [Hotel ▾]       City [▾]           │ │ 1. Send the form    │ │
+│  │ Business name [                      ]  │ │ 2. We check it      │ │
+│  │ Address [                ] Phone [    ] │ │ 3. You get an email │ │
+│  │ Stars [▾]   (hotel / resort only)        │ └─────────────────────┘ │
+│  │ Cuisine · Price level · Opening hours    │                         │
+│  │             (restaurant only)            │                         │
+│  │ Price per night [   ]  Number of rooms [ ]                         │
+│  │ Facilities (resort only)                 │                         │
+│  │ Description [                         ]  │                         │
+│  │ Photos [Choose files]  [prev][prev][prev]│                         │
+│  │ ── Contact person ──                     │                         │
+│  │ Name [     ] Email [      ] Phone [    ] │                         │
+│  │ [x] I own or manage this business        │                         │
+│  │                        [ Send request ]  │                         │
+│  └─────────────────────────────────────────┘                         │
+└──────────────────────────────────────────────────────────────────────┘
+```
+
 ### Admin
 
 ```
 ┌───────────────┬──────────────────────────────────────────────────────┐
 │ Karnel Admin  │  Dashboard                                           │
-│ Dashboard     │  [New bookings 2] [Unread feedback 2] [Hotels 12]    │
+│ Dashboard     │  [New bookings 2] [Unread feedback 2] [Requests 1]   │
 │ Tourist spots │  Latest bookings table                               │
 │ Hotels        │                                                      │
 │ Restaurants   │  List pages: table + [Add] + Edit / Delete per row    │
@@ -171,7 +206,10 @@ Detail page: photo · name · stars · address · phone · price · rooms left
 │ Transports    │                                                      │
 │ Packages      │                                                      │
 │ Bookings      │                                                      │
-│ Feedback      │                                                      │
-│ Log out       │                                                      │
+│ Feedback      │  Dashboard tiles are links to their pages            │
+│ Business      │  Business requests: table → request page with photos, │
+│  requests     │    [Approve and publish] / [Reject + reason]         │
+│ Log out       │  Hotel / restaurant / resort Edit: Photos panel       │
+│               │    [Add photos] · Make main · ← → · Delete            │
 └───────────────┴──────────────────────────────────────────────────────┘
 ```

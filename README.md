@@ -15,17 +15,26 @@ Built with **ASP.NET Core MVC 8 (C#)**, **Entity Framework Core** and **Microsof
 | `Docs/Testing` | Unit testing checklist |
 | `Docs/Reports` | Status reports, review report, final checklist, setup guide |
 | `scripts` | Windows hosts-file script for www.karneltravelguide.com |
-| `Database` | SQL Server scripts: schema, then sample data |
+| `Database` | SQL Server scripts: `01` schema, `02` sample data, `03` backup, `04` more places, `05` photo table, `06` gallery photos, `07` business listing requests |
 | `src/KarnelTravelGuide` | The website source code |
 
 ## Quick start
 
-1. Database: on first run the site creates `KarnelTravelDB` itself from the scripts in `Database/` (needs SQL Server LocalDB, installed with Visual Studio). To do it by hand instead, run `Database/01_create_schema.sql`, `Database/02_seed_data.sql`, then `Database/04_more_places.sql` in SQL Server Management Studio.
+1. Database: on first run the site creates `KarnelTravelDB` itself from the scripts in `Database/` (needs SQL Server LocalDB, installed with Visual Studio). Scripts `04` to `07` run again on every start and only add what is missing. To do it by hand instead, run `Database/01_create_schema.sql`, `02_seed_data.sql`, `04_more_places.sql`, `05_place_images.sql`, `06_more_place_photos.sql` and `07_business_listings.sql` in SQL Server Management Studio, in that order.
 2. Check the connection string in `src/KarnelTravelGuide/appsettings.json`.
 3. Open `KarnelTravelGuide.sln` in Visual Studio 2022 and press F5, or run `dotnet run --project src/KarnelTravelGuide`.
 4. To use the real domain locally, follow `Docs/Reports/Setup_Guide.md`.
 
 Admin area: `/Admin` — demo login `admin` / `Admin@123`.
+
+## Main features
+
+- Information pages for tourist spots, transport, hotels, restaurants, resorts and packages, with search and advanced search
+- Photo galleries for hotels, restaurants and resorts (arrows, ← → keys, small photos); photos managed in the admin area
+- Contact Us: booking and feedback forms; confirming a booking in the admin area emails the customer
+- List your business (`/ListYourBusiness`): owners send their hotel, restaurant or resort with photos; an admin approves or rejects it under **Business requests**
+
+Emails need an SMTP server: see `Docs/Reports/Setup_Guide.md`, section 7. Without one, they are saved in `src/KarnelTravelGuide/App_Data/OutgoingMail/`. Photo sources are listed in `Docs/Image_Credits.md`.
 
 ## Team
 

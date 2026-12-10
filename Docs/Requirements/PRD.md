@@ -5,7 +5,7 @@
 | Dự án | Karnel Travel Guide (Aptech eProject) |
 | Khách hàng | Karnel Travels, công ty du lịch và lữ hành |
 | URL | `http://www.Karneltravelguide.com` |
-| Phiên bản | 1.0 (bản nháp) · 29/10/2026 |
+| Phiên bản | 1.1 · 10/12/2026 (bản 1.0: 29/10/2026) — thêm email xác nhận đặt chỗ, thư viện ảnh, trang List your business |
 | Nhóm | Batch: ______ · Group: ______ |
 
 > **Cách đọc file này:** yêu cầu gắn nhãn **[ĐỀ]** lấy trực tiếp từ đề bài, bắt buộc phải có. Yêu cầu gắn nhãn **[ĐỀ XUẤT]** là do nhóm tự đặt thêm cho website hoàn chỉnh hơn, có thể bỏ nếu thiếu thời gian.
@@ -33,13 +33,14 @@ Công ty muốn có một **website gắn với tên miền riêng** để thu h
 | Vai trò | Mô tả | Nhu cầu chính |
 |---|---|---|
 | Khách truy cập | Bất kỳ ai vào website, không cần đăng nhập | Xem thông tin, tìm kiếm, đặt dịch vụ, gửi góp ý |
-| Quản trị viên **[ĐỀ XUẤT]** | Nhân viên Karnel Travels | Thêm/sửa/xóa dữ liệu, xem đơn đặt và góp ý |
+| Chủ cơ sở kinh doanh **[ĐỀ XUẤT]** | Chủ hoặc người quản lý khách sạn, nhà hàng, resort; không cần đăng nhập | Đăng ký để cơ sở của mình xuất hiện trên website, nhận kết quả qua email |
+| Quản trị viên **[ĐỀ XUẤT]** | Nhân viên Karnel Travels | Thêm/sửa/xóa dữ liệu, xem đơn đặt và góp ý, duyệt yêu cầu đăng ký cơ sở |
 
 ## 4. Phạm vi
 
-**Trong phạm vi:** website thông tin du lịch gồm Home, About Us, Search (kèm Advanced Search), Information (5 trang con) và Contact Us (kèm Feedback). Có CSDL lưu dữ liệu và đơn đặt.
+**Trong phạm vi:** website thông tin du lịch gồm Home, About Us, Search (kèm Advanced Search), Information (5 trang con) và Contact Us (kèm Feedback). Có CSDL lưu dữ liệu và đơn đặt. Nhóm đề xuất thêm: thư viện ảnh cho khách sạn/nhà hàng/resort, email xác nhận khi nhân viên xác nhận đơn, và trang **List your business** để chủ cơ sở đăng ký (admin duyệt trước khi hiện).
 
-**Ngoài phạm vi:** thanh toán trực tuyến, ứng dụng di động, đa ngôn ngữ, dịch vụ du lịch nước ngoài (đề chỉ nói "trong nước").
+**Ngoài phạm vi:** thanh toán trực tuyến, tài khoản đăng nhập cho khách hàng và chủ cơ sở, ứng dụng di động, đa ngôn ngữ, dịch vụ du lịch nước ngoài (đề chỉ nói "trong nước").
 
 ---
 
@@ -99,6 +100,7 @@ Công ty muốn có một **website gắn với tên miền riêng** để thu h
 | FR-46 | **Restaurant Information**: danh sách nhà hàng trong nước (tên, địa điểm, loại món, mức giá, đánh giá) | [ĐỀ] CRS 9 |
 | FR-47 | **Resorts Information**: danh sách resort trong nước (tên, địa điểm, số sao, giá, tình trạng còn chỗ) | [ĐỀ] CRS 9 |
 | FR-48 | Mỗi mục có trang chi tiết riêng | [ĐỀ XUẤT] |
+| FR-49 | Trang chi tiết khách sạn, nhà hàng, resort có thư viện ảnh: ảnh lớn, dải ảnh nhỏ bên dưới, nút mũi tên trước/sau (và phím ← →) | [ĐỀ XUẤT] |
 
 ### 5.6. Contact Us
 
@@ -111,6 +113,7 @@ Công ty muốn có một **website gắn với tên miền riêng** để thu h
 | FR-54 | Kiểm tra dữ liệu nhập: không bỏ trống trường bắt buộc, email và số điện thoại đúng định dạng, ngày đi không ở quá khứ | [ĐỀ XUẤT] |
 | FR-55 | Gửi xong thì báo thành công và lưu vào CSDL | [ĐỀ XUẤT] |
 | FR-56 | Hiển thị địa chỉ, số điện thoại, email của công ty | [ĐỀ XUẤT] |
+| FR-57 | Khi nhân viên xác nhận đơn (trạng thái Đã liên hệ / Contacted), khách nhận email xác nhận gửi từ địa chỉ công ty admin@karnel.com | [ĐỀ XUẤT] |
 
 ### 5.7. Quản trị [ĐỀ XUẤT]
 
@@ -120,6 +123,19 @@ Công ty muốn có một **website gắn với tên miền riêng** để thu h
 | FR-61 | Thêm/sửa/xóa: điểm du lịch, phương tiện, khách sạn, nhà hàng, resort, gói tour |
 | FR-62 | Xem danh sách đơn đặt và cập nhật trạng thái (Mới → Đã liên hệ → Hoàn tất / Hủy) |
 | FR-63 | Xem danh sách góp ý |
+| FR-64 | Thêm nhiều ảnh cùng lúc cho khách sạn, nhà hàng, resort (cả ở form Thêm mới); chọn ảnh chính, đổi thứ tự, xóa ảnh |
+| FR-65 | Các ô số liệu trên Dashboard bấm được, dẫn tới trang quản trị tương ứng |
+| FR-66 | Duyệt yêu cầu "List your business": **Duyệt** (cơ sở được thêm lên website cùng ảnh của chủ) hoặc **Từ chối** kèm lý do; cả hai trường hợp đều gửi email cho chủ |
+
+### 5.8. List your business – chủ cơ sở đăng ký [ĐỀ XUẤT]
+
+| ID | Yêu cầu |
+|---|---|
+| FR-70 | Có trang "List your business", vào được từ menu và footer |
+| FR-71 | Form gồm: loại hình (khách sạn/nhà hàng/resort), tên, thành phố, địa chỉ, điện thoại, giá, số phòng/ghế/villa, mô tả, người liên hệ. Các ô chỉ dành cho một loại (số sao, món ăn, mức giá, giờ mở cửa, tiện ích) chỉ hiện khi chọn loại đó |
+| FR-72 | Chủ cơ sở gửi 1–6 ảnh (JPG, PNG, WebP, GIF, tối đa 5 MB/ảnh); ảnh đầu tiên làm ảnh chính |
+| FR-73 | Báo lỗi khi thiếu/sai dữ liệu, khi cơ sở đã có trên website ở cùng thành phố, hoặc khi đã có yêu cầu trùng đang chờ duyệt |
+| FR-74 | Yêu cầu được lưu ở trạng thái Chờ duyệt (Pending), báo mã yêu cầu trên màn hình và qua email; chỉ hiện lên website sau khi admin duyệt |
 
 > Đề không yêu cầu trang quản trị. Tuy vậy, có trang này thì dữ liệu "mới" và "khuyến mãi" ở FR-41/42 mới cập nhật được, và tài liệu nộp cũng phải có "login credentials".
 
@@ -155,6 +171,8 @@ Công ty muốn có một **website gắn với tên miền riêng** để thu h
 | Booking | Id, CustomerId, ServiceType, ServiceId, TravelDate, People, Note, Status, CreatedAt |
 | Feedback | Id, CustomerId, Rating, Message, CreatedAt |
 | Admin [ĐỀ XUẤT] | Id, Username, PasswordHash |
+| PlaceImage [ĐỀ XUẤT] | Id, PlaceType (Hotel/Restaurant/Resort), PlaceId, ImageUrl, SortOrder |
+| BusinessListing [ĐỀ XUẤT] | Id, PlaceType, LocationId, Name, Address, Phone, Price, Capacity, Description, PhotoUrls, OwnerName, OwnerEmail, OwnerPhone, Status (Pending/Approved/Rejected), AdminNote, PlaceId |
 
 **Dữ liệu mẫu tối thiểu:** khoảng 10 điểm du lịch trải trên ít nhất 5 tỉnh/thành; khách sạn, nhà hàng, resort mỗi loại ít nhất 8 mục; ít nhất 10 tuyến di chuyển; ít nhất 3 gói tour.
 
@@ -172,6 +190,9 @@ Công ty muốn có một **website gắn với tên miền riêng** để thu h
 - [ ] Information hiển thị cơ sở mới và gói khuyến mãi
 - [ ] Đặt dịch vụ ở Contact Us lưu được vào bảng Booking
 - [ ] Gửi Feedback lưu được vào bảng Feedback
+- [ ] Xác nhận đơn trong trang quản trị thì khách nhận được email
+- [ ] Trang chi tiết khách sạn/nhà hàng/resort có thư viện ảnh và nút chuyển ảnh
+- [ ] Gửi form List your business thì yêu cầu ở trạng thái Chờ duyệt; admin duyệt xong thì cơ sở hiện trên website
 - [ ] Nhập sai dữ liệu thì form báo lỗi rõ ràng
 - [ ] Mọi file code đều có comment
 
@@ -188,6 +209,6 @@ Công ty muốn có một **website gắn với tên miền riêng** để thu h
 | # | Nội dung | Trạng thái |
 |---|---|---|
 | Q1 | Đề có yêu cầu đặt dịch vụ online, nhưng đơn đặt chỉ cần lưu lại (không thanh toán) đúng không? | Giả định: đúng |
-| Q2 | Có cần tài khoản cho khách hàng không? | Giả định: không, khách đặt mà không cần đăng nhập |
+| Q2 | Có cần tài khoản cho khách hàng không? | Giả định: không, khách đặt mà không cần đăng nhập. Chủ cơ sở cũng gửi yêu cầu không cần tài khoản; admin duyệt trước khi hiện |
 | Q3 | Công nghệ sử dụng | Đã chốt: ASP.NET Core MVC + SQL Server (EF Core). Hỏi lại giảng viên để chắc chắn được chấp nhận |
 | Q4 | Thời lượng chính xác của dự án? | Tạm tính 30 ngày (29/10 → 27/11) |

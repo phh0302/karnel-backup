@@ -2,11 +2,13 @@
 
 **Database:** KarnelTravelDB · **DBMS:** Microsoft SQL Server 2019+ · **Access:** Entity Framework Core
 
-The database has 12 tables. Every place a customer can visit or book (tourist spot, hotel, restaurant, resort, package, transport route) belongs to a **Location**. This is what lets the Search page filter by location.
+The database has 14 tables: the 12 created by `01_create_schema.sql`, plus PlaceImages (`05_place_images.sql`) and BusinessListings (`07_business_listings.sql`). Every place a customer can visit or book (tourist spot, hotel, restaurant, resort, package, transport route) belongs to a **Location**. This is what lets the Search page filter by location.
 
 ## 1. Entity–Relationship Diagram
 
 ![ERD](ERD.png)
+
+The diagram is drawn with Graphviz from `ERD.dot`. After changing a table, edit `ERD.dot` and run `dot -Tpng -Gdpi=110 ERD.dot -o ERD.png`.
 
 ## 2. Tables and the pages that use them
 
@@ -25,6 +27,7 @@ The database has 12 tables. Every place a customer can visit or book (tourist sp
 | Feedbacks | Feedback from Contact Us | Contact Us, Admin |
 | Admins | Staff accounts for the admin area | Admin login |
 | PlaceImages | Extra photos of hotels, restaurants and resorts (the place's ImageUrl is the main photo) | Hotel / restaurant / resort detail, Admin edit pages |
+| BusinessListings | Requests from owners to list their hotel, restaurant or resort; Pending until an admin approves or rejects them | List your business, Admin → Business requests |
 
 ## 3. Relationships
 
@@ -35,8 +38,11 @@ The database has 12 tables. Every place a customer can visit or book (tourist sp
 | Packages ↔ TouristSpots | PackageSpots | many – many | Deleting a package or spot removes its links |
 | Customers | Bookings | 1 – many | |
 | Customers | Feedbacks | 1 – many | |
+| Locations | BusinessListings | 1 – many | City of the business |
 
 **PlaceImages.PlaceType + PlaceId** work the same way for Hotels, Restaurants and Resorts; the application deletes a place's photos when the place is deleted (table added by `Database/05_place_images.sql`).
+
+**BusinessListings.PlaceType + PlaceId**: when an admin approves a request, the application adds the row to Hotels, Restaurants or Resorts (marked IsNew, first photo as ImageUrl, the other photos in PlaceImages) and stores its id in PlaceId (table added by `Database/07_business_listings.sql`).
 
 **Bookings.ServiceType + ServiceId** point to one row in Hotels, Restaurants, Resorts, Transports or Packages, depending on the type. A single foreign key cannot cover five tables, so the application checks that the row exists before saving (Algorithms, A5).
 
@@ -254,6 +260,36 @@ Table rules: UNIQUE (Email)
 
 Index IX_PlaceImages_Place on (PlaceType, PlaceId, SortOrder).
 
+### BusinessListings
+
+| Column | Type | Null | Key / rule |
+| --- | --- | --- | --- |
+| ListingId | INT | No | PK; identity |
+| PlaceType | NVARCHAR(20) | No | check: Hotel, Restaurant or Resort |
+| LocationId | INT | No | FK → Locations |
+| Name | NVARCHAR(150) | No |  |
+| Address | NVARCHAR(250) | No |  |
+| Phone | NVARCHAR(20) | No | business phone |
+| Stars | TINYINT | Yes | hotel and resort, 1–5 |
+| Cuisine | NVARCHAR(50) | Yes | restaurant |
+| PriceLevel | TINYINT | Yes | restaurant, 1–4 |
+| OpenHours | NVARCHAR(50) | Yes | restaurant |
+| Facilities | NVARCHAR(300) | Yes | resort |
+| Price | DECIMAL(12,0) | No | per night (hotel, resort) or per person (restaurant), VND |
+| Capacity | INT | No | rooms, seats or villas |
+| Description | NVARCHAR(1000) | No |  |
+| PhotoUrls | NVARCHAR(2000) | Yes | uploaded photos separated by "\|"; the first is the main photo |
+| OwnerName | NVARCHAR(100) | No | contact person |
+| OwnerEmail | NVARCHAR(150) | No |  |
+| OwnerPhone | NVARCHAR(20) | No |  |
+| Status | NVARCHAR(20) | No | default Pending; check: Pending, Approved or Rejected |
+| AdminNote | NVARCHAR(500) | Yes | note sent on approval, or reason for rejection |
+| PlaceId | INT | Yes | id of the created hotel / restaurant / resort |
+| CreatedAt | DATETIME2 | No | default SYSDATETIME() |
+| ReviewedAt | DATETIME2 | Yes | when approved or rejected |
+
+Index IX_BusinessListings_Status on (Status, CreatedAt).
+
 ## 6. Sample data
 
 `02_seed_data.sql` loads 10 locations, 20 tourist spots, 12 hotels, 12 restaurants, 8 resorts, 14 transport routes, 5 packages, 5 customers, 5 bookings, 3 feedbacks and 1 admin account. Places are real destinations in Viet Nam. Prices, ratings and room counts are illustrative sample values.
@@ -261,6 +297,8 @@ Index IX_PlaceImages_Place on (PlaceType, PlaceId, SortOrder).
 **Demo admin login:** `admin` / `Admin@123`. The password is stored as an ASP.NET Core `PasswordHasher` hash.
 
 ## 7. Images to collect
+
+Gallery photos (`{place}-2.jpg`, `{place}-3.jpg`) are added by `06_more_place_photos.sql`; their sources are listed in `Docs/Image_Credits.md`. Photos uploaded through the admin area or with "List your business" requests are saved in `wwwroot/images/uploads/` and are not part of Git.
 
 Each row stores an `ImageUrl` such as `/images/hotels/rex-saigon.jpg`. Put the photos in the project's `wwwroot/images/` folder using exactly these names. Use photos you are allowed to use, such as your own, or free-licence photos from Unsplash, Pexels or Wikimedia Commons.
 

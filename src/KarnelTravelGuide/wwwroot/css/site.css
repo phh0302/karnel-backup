@@ -65,6 +65,11 @@ h3 { font-size: 1.125rem; font-weight: 600; }
 .kt-brand { display: flex; align-items: center; gap: .55rem; font-family: var(--kt-font-heading); font-weight: 600; }
 .kt-brand strong { color: #FFE2A6; font-weight: 700; }
 .kt-header .nav-link { color: rgba(255,255,255,.9); font-weight: 500; padding: .5rem .9rem !important; border-bottom: 3px solid transparent; }
+/* Menu items stay on one line; on medium desktops (992-1199 px) they sit closer together so all six fit */
+.kt-header .nav-link { white-space: nowrap; }
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .kt-header .nav-link { padding: .5rem .55rem !important; font-size: .95rem; }
+}
 .kt-header .nav-link:hover, .kt-header .nav-link:focus { color: #fff; }
 .kt-header .nav-link.active { color: #fff; border-bottom-color: var(--kt-accent); }
 .kt-header .dropdown-item.active, .kt-header .dropdown-item:active { background: var(--kt-primary); }
@@ -234,3 +239,14 @@ a.kt-stat:focus-visible { outline: 3px solid var(--kt-accent); outline-offset: 2
     --bs-pagination-active-bg: var(--kt-primary); --bs-pagination-active-border-color: var(--kt-primary);
     --bs-pagination-focus-box-shadow: 0 0 0 .2rem rgba(11,110,115,.25); flex-wrap: wrap; }
 .form-check-input:checked { background-color: var(--kt-primary); border-color: var(--kt-primary); }
+
+/* ---- List your business ---- */
+/* Honeypot field: off screen for people, still filled in by simple bots */
+.kt-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.kt-steps { padding-left: 1.2rem; margin-bottom: 1rem; }
+.kt-steps li { margin-bottom: .6rem; }
+.kt-pill-pending { background: #FDF1D9; color: #8A5A08; }
+.kt-pill-approved { background: #DCEFE3; color: var(--kt-success); }
+.kt-pill-rejected { background: #F6DCD9; color: var(--kt-danger); }
+.kt-listing-photos { display: flex; flex-wrap: wrap; gap: .5rem; }
+.kt-listing-photos img { width: 180px; height: 135px; object-fit: cover; border-radius: 8px; border: 1px solid #ddd; }

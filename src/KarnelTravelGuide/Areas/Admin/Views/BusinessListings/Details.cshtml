@@ -1,0 +1,106 @@
+@model BusinessListing
+@* One "List your business" request: everything the owner sent, and the Approve / Reject forms *@
+@{
+    ViewData["Title"] = $"Request #{Model.ListingId}";
+    var duplicate = ViewBag.Duplicate as string;
+    string adminController = Model.PlaceType + "s";
+}
+<p><a asp-action="Index">← All requests</a></p>
+<div class="d-flex flex-wrap align-items-center gap-2">
+    <h1 class="h3 mb-0">@Model.Name</h1>
+    <span class="kt-pill kt-pill-@Model.Status.ToLowerInvariant()">@Model.Status</span>
+</div>
+<p class="kt-muted">Request #@Model.ListingId · @Model.PlaceType in @Model.Location?.City · sent @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+    @if (Model.ReviewedAt != null) { <text> · reviewed @Model.ReviewedAt.Value.ToString("dd/MM/yyyy HH:mm")</text> }</p>
+
+@if (duplicate != null)
+{
+    <div class="alert alert-warning">@duplicate</div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <section class="kt-panel">
+            <h2 class="h5">Photos (@Model.Photos.Count)</h2>
+            <p class="small kt-muted">The first photo becomes the main photo; the others go to the gallery.</p>
+            <div class="kt-listing-photos">
+                @foreach (var p in Model.Photos)
+                {
+                    <a href="@p" target="_blank" rel="noopener"><img src="@p" alt="Photo of @Model.Name" class="kt-img" /></a>
+                }
+            </div>
+
+            <h2 class="h5 mt-4">Details</h2>
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Type</dt><dd class="col-sm-8">@Model.PlaceType</dd>
+                <dt class="col-sm-4">City</dt><dd class="col-sm-8">@Model.Location?.City (@Model.Location?.Province)</dd>
+                <dt class="col-sm-4">Address</dt><dd class="col-sm-8">@Model.Address</dd>
+                <dt class="col-sm-4">Business phone</dt><dd class="col-sm-8">@Model.Phone</dd>
+                @if (Model.Stars != null)
+                {
+                    <dt class="col-sm-4">Stars</dt><dd class="col-sm-8">@Money.Stars(Model.Stars.Value)</dd>
+                }
+                @if (Model.PlaceType == "Restaurant")
+                {
+                    <dt class="col-sm-4">Cuisine</dt><dd class="col-sm-8">@Model.Cuisine</dd>
+                    <dt class="col-sm-4">Price level</dt><dd class="col-sm-8">@Money.PriceLevel(Model.PriceLevel ?? 1)</dd>
+                    <dt class="col-sm-4">Opening hours</dt><dd class="col-sm-8">@(Model.OpenHours ?? "—")</dd>
+                }
+                @if (Model.PlaceType == "Resort")
+                {
+                    <dt class="col-sm-4">Facilities</dt><dd class="col-sm-8">@(Model.Facilities ?? "—")</dd>
+                }
+                <dt class="col-sm-4">@Model.PriceLabel</dt><dd class="col-sm-8">@Money.Vnd(Model.Price)</dd>
+                <dt class="col-sm-4">@Model.CapacityLabel</dt><dd class="col-sm-8">@Model.Capacity</dd>
+                <dt class="col-sm-4">Description</dt><dd class="col-sm-8" style="white-space:pre-line">@Model.Description</dd>
+            </dl>
+        </section>
+    </div>
+
+    <div class="col-lg-4">
+        <section class="kt-panel">
+            <h2 class="h5">Owner</h2>
+            <p class="mb-0">@Model.OwnerName<br />
+                <a href="mailto:@Model.OwnerEmail">@Model.OwnerEmail</a><br />
+                <a href="tel:@Model.OwnerPhone">@Model.OwnerPhone</a></p>
+        </section>
+
+        @if (Model.Status == "Pending")
+        {
+            <section class="kt-panel mt-3">
+                <h2 class="h5">Approve</h2>
+                <p class="small kt-muted">Adds the @Model.PlaceType.ToLowerInvariant() to the website (marked as new) with these photos and emails the owner. You can edit it afterwards.</p>
+                <form asp-action="Approve" asp-route-id="@Model.ListingId" method="post">
+                    <label for="note" class="form-label small">Note to the owner (optional)</label>
+                    <textarea id="note" name="note" rows="2" maxlength="500" class="form-control mb-2"></textarea>
+                    <button type="submit" class="btn btn-success w-100" disabled="@(duplicate != null)">Approve and publish</button>
+                </form>
+            </section>
+            <section class="kt-panel mt-3">
+                <h2 class="h5">Reject</h2>
+                <form asp-action="Reject" asp-route-id="@Model.ListingId" method="post">
+                    <label for="reason" class="form-label small kt-req">Reason (sent to the owner)</label>
+                    <textarea id="reason" name="reason" rows="3" minlength="5" maxlength="500" required class="form-control mb-2"
+                              placeholder="e.g. The photos do not show the business."></textarea>
+                    <button type="submit" class="btn btn-outline-danger w-100">Reject</button>
+                </form>
+            </section>
+        }
+        else
+        {
+            <section class="kt-panel mt-3">
+                <h2 class="h5">Decision</h2>
+                <p>@Model.Status@(Model.ReviewedAt != null ? " on " + Model.ReviewedAt.Value.ToString("dd/MM/yyyy") : "").</p>
+                @if (!string.IsNullOrEmpty(Model.AdminNote))
+                {
+                    <p class="small"><b>@(Model.Status == "Rejected" ? "Reason" : "Note"):</b> @Model.AdminNote</p>
+                }
+                @if (Model.Status == "Approved" && Model.PlaceId != null)
+                {
+                    <a class="btn btn-sm btn-primary" asp-area="" asp-controller="Information" asp-action="@Model.PlaceType" asp-route-id="@Model.PlaceId" target="_blank" rel="noopener">View on website ↗</a>
+                    <a class="btn btn-sm btn-outline-primary" asp-controller="@adminController" asp-action="Edit" asp-route-id="@Model.PlaceId">Edit @Model.PlaceType.ToLowerInvariant()</a>
+                }
+            </section>
+        }
+    </div>
+</div>

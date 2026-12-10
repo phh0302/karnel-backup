@@ -12,7 +12,7 @@ This CRS records what Karnel Travels expects from its new website and serves as 
 | Client | Karnel Travels (Tours and Travels Company) |
 | Website URL | http://www.Karneltravelguide.com |
 | Document | Customer Requirement Specification (CRS) |
-| Version | 1.0 |
+| Version | 1.1 (10/12/2026: booking confirmation email, photo galleries, List your business) |
 | Batch | \_\_\_\_\_\_\_\_ |
 | Group | \_\_\_\_\_\_\_\_ |
 | Prepared by | \_\_\_\_\_\_\_\_ |
@@ -44,11 +44,14 @@ The project covers a public information website with search, ordering enquiries 
 - Home Page, About Us, Search Page with Advanced Search, Information Page with five sub-pages, Contact Us with Feedback
 - A database holding tourist spots, transport, hotels, restaurants, resorts, packages, orders and feedback
 - An administration area to maintain the data (recommended by the team, not stated by the client)
+- Photo galleries for hotels, restaurants and resorts, managed in the administration area (Team)
+- A booking confirmation email sent to the customer when staff confirm a booking (Team)
+- A "List your business" page where owners of hotels, restaurants and resorts ask to be listed; an administrator approves or rejects each request (Team)
 
 **Out of scope**
 
 - Online payment
-- Customer accounts and login
+- Customer and business-owner accounts and login
 - Mobile apps
 - Destinations outside the country
 - Multi-language support
@@ -58,7 +61,8 @@ The project covers a public information website with search, ordering enquiries 
 | User | Description | Main needs |
 | --- | --- | --- |
 | Visitor / Customer | Anyone browsing the website, no login required | View information, search services, place an order, send feedback |
-| Administrator | Karnel Travels staff member, logs in to the admin area | Add, edit and delete data; view orders and feedback |
+| Business owner | Owner or manager of a hotel, restaurant or resort, no login required | Ask for their business to be listed, receive the decision by email |
+| Administrator | Karnel Travels staff member, logs in to the admin area | Add, edit and delete data; view orders and feedback; review listing requests |
 
 ## 6. Functional Requirements
 
@@ -109,6 +113,7 @@ Each requirement traces to the numbered client requirement (CR) in the assignmen
 | FR-45 | Hotel Information lists hotels within the country | CR 9 |
 | FR-46 | Restaurant Information lists restaurants within the country | CR 9 |
 | FR-47 | Resorts Information lists resorts within the country | CR 9 |
+| FR-49 | Hotel, restaurant and resort detail pages show a photo gallery: the main photo, small photos below it, and previous / next arrows (also the left and right arrow keys) | Team |
 
 ### 6.6 Contact Us
 
@@ -119,6 +124,7 @@ Each requirement traces to the numbered client requirement (CR) in the assignmen
 | FR-52 | A feedback form collects feedback from website users | CR 10 |
 | FR-53 | Forms validate required fields, email and phone formats, and reject past travel dates | Team |
 | FR-54 | Submitted orders and feedback are saved to the database and confirmed on screen | Team |
+| FR-57 | When staff confirm a booking (status Contacted), the customer receives a confirmation email sent from the company address (admin@karnel.com) | Team |
 
 ### 6.7 Administration
 
@@ -128,6 +134,19 @@ Each requirement traces to the numbered client requirement (CR) in the assignmen
 | FR-61 | Add, edit and delete tourist spots, transport, hotels, restaurants, resorts and packages | Team |
 | FR-62 | View orders and update their status | Team |
 | FR-63 | View customer feedback | Team |
+| FR-64 | Add several photos at once to a hotel, restaurant or resort (also on the Add form); choose the main photo, change the order and delete photos | Team |
+| FR-65 | Each count on the dashboard links to the matching admin page | Team |
+| FR-66 | Review "List your business" requests: approve (the place is published with the owner's photos) or reject with a reason; the owner is emailed either way | Team |
+
+### 6.8 List your business
+
+| ID | Requirement | Source |
+| --- | --- | --- |
+| FR-70 | A "List your business" page is reachable from the menu and the footer | Team |
+| FR-71 | The form asks for the type (hotel, restaurant or resort), name, city, address, phone, price, rooms / seats / villas, description and the contact person; fields that only apply to one type (stars, cuisine, price level, opening hours, facilities) appear when that type is chosen | Team |
+| FR-72 | The owner adds 1 to 6 photos (JPG, PNG, WebP or GIF, up to 5 MB each); the first photo becomes the main photo | Team |
+| FR-73 | The form rejects missing or invalid fields, a business already listed in the same city, and a duplicate request that is still waiting | Team |
+| FR-74 | A request is saved as Pending, confirmed on screen with a request number and by email; nothing appears on the website until an administrator approves it | Team |
 
 ## 7. Non-Functional Requirements and Standards
 
@@ -156,6 +175,12 @@ Each requirement traces to the numbered client requirement (CR) in the assignmen
 - Order details: name, email, phone, service, travel date, number of people, notes
 - Feedback: name, email, rating, message
 
+**Inputs from business owners**
+
+- Business details: type, name, city, address, phone, price, capacity, description, type-specific details
+- 1 to 6 photos of the business
+- Contact person: name, email, phone
+
 **Expected outputs**
 
 - Information pages showing data stored in the database
@@ -163,6 +188,8 @@ Each requirement traces to the numbered client requirement (CR) in the assignmen
 - Highlights of new hotels, restaurants, resorts and current packages
 - Confirmation messages after an order or feedback is submitted
 - Order and feedback records stored for the company to follow up
+- A confirmation email to the customer when a booking is confirmed
+- Listing requests stored for review, and an email to the owner when a request is received, approved or rejected
 
 ## 9. Hardware and Software Requirements
 
@@ -186,6 +213,8 @@ The assignment lists a minimum PC and a set of permitted technologies; the team'
 
 - Orders are stored as enquiries for staff to follow up; no online payment is taken.
 - Customers order without creating an account.
+- Business owners send listing requests without an account; nothing is published until an administrator approves it.
+- Emails are sent through an SMTP server set in the configuration; without one, they are saved as files for testing.
 - Sample data for real destinations in the country is prepared by the team where the client supplies none.
 - During development and demonstration, the domain is pointed to the local machine through the hosts file.
 
@@ -214,6 +243,9 @@ The website is accepted when every item below passes.
 - [ ] New hotels, restaurants, resorts and current packages are displayed
 - [ ] An order placed on Contact Us is saved
 - [ ] Feedback submitted is saved
+- [ ] Confirming a booking emails the customer
+- [ ] Detail pages of hotels, restaurants and resorts show a photo gallery
+- [ ] A "List your business" request is saved as Pending and, once approved, the place appears on the website
 - [ ] Invalid form input shows a clear error message
 - [ ] Every code block has comments
 

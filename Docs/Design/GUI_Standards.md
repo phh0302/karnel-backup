@@ -62,6 +62,9 @@ Both fonts load from Google Fonts and support Vietnamese. If they fail to load, 
 - Validation runs in the browser first and again on the server.
 - Error text appears in red directly under the field, in plain words: "Please enter a valid email address."
 - After a successful submit, the page shows a green message that names what happened: "Your booking #12 was sent."
+- Fields that only apply to one choice (for example the hotel-only Stars field on "List your business") stay hidden until that choice is made; hidden fields are never required.
+- Status pills use the same colours everywhere: New / Approved green, Contacted / Pending amber, Completed teal, Cancelled / Rejected red.
+- Emails to customers and owners use the site's teal heading colour, a short table or paragraph, and the company address in the footer.
 - Placeholders show an example value, never the label.
 
 ## 6. Images
@@ -69,6 +72,9 @@ Both fonts load from Google Fonts and support Vietnamese. If they fail to load, 
 - Photos are JPG, 1200 × 900 px or close to 4:3, under 300 KB.
 - Every image has `alt` text with the place name.
 - Missing photos fall back to `/images/placeholder.svg`.
+- Gallery photos kept in the project are cropped to 640 × 480 (4:3) and named `{place}-2.jpg`, `{place}-3.jpg` next to the main photo.
+- Photos uploaded in the admin area or with a "List your business" request may be JPG, PNG, WebP or GIF, up to 5 MB each; the site checks the file type and saves them under `images/uploads/` with a random name.
+- On detail pages the gallery shows one big 4:3 photo with ‹ › arrows and a "1 / 3" counter, and the small photos below it; the active small photo has a teal border.
 
 ## 7. Naming in code
 

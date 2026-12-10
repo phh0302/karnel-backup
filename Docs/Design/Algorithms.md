@@ -1,6 +1,6 @@
 # Karnel Travel Guide – Algorithms
 
-These algorithms describe the logic behind each feature in the Customer Requirement Specification. Table and column names match `01_create_schema.sql`. Each algorithm lists its input, its output, and the steps in pseudo-code.
+These algorithms describe the logic behind each feature in the Customer Requirement Specification. Table and column names match `01_create_schema.sql` (PlaceImages: `05_place_images.sql`, BusinessListings: `07_business_listings.sql`). Each algorithm lists its input, its output, and the steps in pseudo-code.
 
 | ID | Algorithm | Requirement |
 | --- | --- | --- |
@@ -11,7 +11,10 @@ These algorithms describe the logic behind each feature in the Customer Requirem
 | A5 | Place an order (booking) | FR-50, FR-51, FR-53, FR-54 |
 | A6 | Send feedback | FR-52, FR-53, FR-54 |
 | A7 | Admin login | FR-60 |
-| A8 | Update booking status | FR-62 |
+| A8 | Update booking status (and email the confirmation) | FR-62, FR-57 |
+| A9 | Add photos to a place | FR-64, FR-49 |
+| A10 | Send a "List your business" request | FR-70 – FR-74 |
+| A11 | Approve or reject a listing request | FR-66 |
 
 ---
 
@@ -200,7 +203,7 @@ Every page under `/admin` checks the cookie first. If there is no valid cookie, 
 
 ## A8. Update booking status
 
-**Input:** bookingId, newStatus · **Output:** booking with its new status; availability adjusted
+**Input:** bookingId, newStatus · **Output:** booking with its new status; availability adjusted; confirmation email when confirmed
 
 Allowed changes: New → Contacted → Completed, and New or Contacted → Cancelled.
 
@@ -220,5 +223,92 @@ BEGIN
         give the held rooms / seats / units back
     UPDATE booking SET Status = newStatus
   COMMIT
+
+  // Confirmation email (FR-57). The status is already saved, so a mail problem only shows a warning.
+  IF newStatus = 'Contacted' THEN
+      IF customer has no email THEN warning "Booking confirmed, but the customer has no email address."
+      ELSE send email FROM admin@karnel.com TO customer.Email
+               subject "Booking #BookingId confirmed", body: service, travel date, people, quantity, note
+           IF sending fails THEN warning "Booking confirmed, but the email could not be sent."
+  END IF
+END
+```
+
+Emails go through the SMTP server in the `Email` settings. When no SMTP server is set, the email is saved as an `.eml` file in `App_Data/OutgoingMail` so it can still be checked.
+
+## A9. Add photos to a place
+
+**Input:** placeType (Hotel, Restaurant or Resort), placeId, files (up to 10) · **Output:** saved photos, or a message for each refused file
+
+```
+BEGIN
+  IF place not found THEN error "Place not found"; STOP
+  IF number of files > 10 THEN error "Please upload at most 10 photos at a time."; STOP
+  FOR EACH file IN files
+      IF extension NOT IN (.jpg, .jpeg, .png, .webp, .gif) THEN refuse "… is not a JPG, PNG, WebP or GIF photo."; CONTINUE
+      IF size = 0 OR size > 5 MB THEN refuse "… is empty / larger than 5 MB."; CONTINUE
+      IF first bytes are not a JPG, PNG, GIF or WebP signature THEN refuse "… is not a valid image file."; CONTINUE
+      save the file as wwwroot/images/uploads/{type}s/{type}-{placeId}-{random}.{ext}
+      INSERT INTO PlaceImages (placeType, placeId, URL, SortOrder = last + 1)
+  END FOR
+  DISPLAY "Added n photos." and the refused files
+END
+```
+
+On the **Add** form of a new place the same checks run after the place is saved; if Image URL was left empty, the first accepted photo becomes the main photo (`ImageUrl`) and the others go to PlaceImages. On the Edit page, **Make main** swaps a gallery photo with the main photo, the arrows change SortOrder, and **Delete** removes the row and the uploaded file.
+
+**Detail page gallery:** photos = [place.ImageUrl] + PlaceImages of the place ORDER BY SortOrder, leaving out local files that do not exist. The big frame shows photo 1; the arrows and the ← → keys move to the previous / next photo and wrap around; clicking a small photo shows it.
+
+## A10. Send a "List your business" request
+
+**Input:** placeType, name, city, address, phone, type fields (stars / cuisine, price level, opening hours / facilities), price, capacity, description, photos (1–6), owner name, email, phone, confirm box · **Output:** a Pending request and a thank-you message, or the form with errors
+
+```
+BEGIN
+  IF hidden field "Website" is filled THEN show the thank-you page; save nothing; STOP   // spam bot
+  validate the fields as in the Interface Design Document
+  IF placeType IN (Hotel, Resort) AND stars is empty THEN error "Please choose the star class."
+  IF placeType = Restaurant AND cuisine is empty   THEN error "Please enter the cuisine, e.g. Vietnamese or Seafood."
+  IF placeType = Restaurant AND priceLevel is empty THEN error "Please choose the price level."
+  IF number of photos < 1 THEN error "Please add at least one photo of your business."
+  IF number of photos > 6 THEN error "Please choose at most 6 photos."
+  IF a place of this type with this name exists in this city THEN error "… is already listed on our site."
+  IF a Pending request of this type with this name exists in this city THEN error "… is already waiting for review."
+  IF any error THEN redisplay the form; STOP
+
+  INSERT INTO BusinessListings (…, Status = 'Pending')
+  save each photo as in A9 to wwwroot/images/uploads/listings/
+  IF no photo was accepted THEN DELETE the request; redisplay the form with the photo errors; STOP
+  UPDATE request SET PhotoUrls = URLs joined with "|"
+  email the owner "We received your request #ListingId"        // a mail problem is only logged
+  DISPLAY "Thank you! Your request #ListingId to list … was sent."
+END
+```
+
+## A11. Approve or reject a listing request
+
+**Input:** listingId, decision, note or reason · **Output:** request with its new status; on approval a new hotel, restaurant or resort
+
+```
+BEGIN
+  request ← SELECT FROM BusinessListings WHERE ListingId = listingId
+  IF request not found THEN error "Not found"; STOP
+  IF request.Status <> 'Pending' THEN error "Request #… was already approved / rejected."; STOP
+
+  IF decision = Approve THEN
+      IF a place of this type with this name exists in this city THEN error "… is already listed in this city."; STOP
+      BEGIN TRANSACTION
+        INSERT INTO Hotels / Restaurants / Resorts (from the request; available = capacity;
+                     IsNew = 1; ImageUrl = first photo)
+        FOR i = 2 TO number of photos: INSERT INTO PlaceImages (placeType, new id, photo i, SortOrder = i - 1)
+        UPDATE request SET Status = 'Approved', PlaceId = new id, AdminNote = note, ReviewedAt = NOW
+      COMMIT
+      email the owner "… is now listed" with the link to the new detail page
+  ELSE   // Reject
+      IF LENGTH(TRIM(reason)) < 5 THEN error "Please write the reason (5 to 500 characters)."; STOP
+      UPDATE request SET Status = 'Rejected', AdminNote = reason, ReviewedAt = NOW
+      email the owner the reason
+  END IF
+  // as in A8, a mail problem only shows a warning; the decision is already saved
 END
 ```

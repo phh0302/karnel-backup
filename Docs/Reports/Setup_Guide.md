@@ -16,7 +16,9 @@
 1. Open SQL Server Management Studio and connect to your server.
 2. Open `Database/01_create_schema.sql` and press **Execute**. It creates `KarnelTravelDB` (and drops an old copy first).
 3. Open `Database/02_seed_data.sql` and press **Execute**. It loads the sample data.
-   Then open `Database/04_more_places.sql` and press **Execute**. It adds more hotels, restaurants and resorts (safe to run again).
+   Then run, in this order: `Database/04_more_places.sql` (more hotels, restaurants and resorts), `05_place_images.sql` (photo table), `06_more_place_photos.sql` (gallery photos) and `07_business_listings.sql` (List your business requests). All four are safe to run again.
+
+You can skip this section: when the site starts it creates `KarnelTravelDB` from these scripts if it does not exist, and runs `04` to `07` every time.
 
 ## 3. Connection string
 
@@ -54,9 +56,30 @@ To undo step 1: `powershell -ExecutionPolicy Bypass -File scripts\setup-hosts.ps
 
 ## 6. Photos
 
-The sample data points to photos such as `/images/hotels/rex-saigon.jpg`. Put the photo files in `src/KarnelTravelGuide/wwwroot/images/<folder>/` with those exact names. The full list is in `Docs/Design/Database_Design.md`, section 7. Until then, every card shows a placeholder picture.
+The main and gallery photos are already in `src/KarnelTravelGuide/wwwroot/images/` (sources in `Docs/Image_Credits.md`). Photos uploaded in the admin area or with "List your business" requests are saved in `wwwroot/images/uploads/`; this folder is not in Git, so copy it by hand when you move the site to another PC.
 
-## 7. Login credentials
+## 7. Email (booking confirmations and business requests)
+
+The site emails customers when a booking is confirmed, and owners when their "List your business" request is received, approved or rejected. Emails are sent from `admin@karnel.com`.
+
+- **Without an SMTP server** (default): every email is saved as an `.eml` file in `src/KarnelTravelGuide/App_Data/OutgoingMail/`. Open it with Outlook or Windows Mail to check it.
+- **To really send emails**, create `src/KarnelTravelGuide/appsettings.local.json` (it is ignored by Git, so the password stays on your PC):
+
+```json
+{
+  "Email": {
+    "SmtpHost": "smtp.gmail.com",
+    "SmtpPort": 587,
+    "EnableSsl": true,
+    "Username": "your.account@gmail.com",
+    "Password": "<16-character app password>"
+  }
+}
+```
+
+For Gmail, turn on 2-Step Verification and create an **App password** in your Google account; the normal password does not work. Restart the site after changing the file.
+
+## 8. Login credentials
 
 | What | Value |
 | --- | --- |
@@ -67,6 +90,6 @@ The sample data points to photos such as `/images/hotels/rex-saigon.jpg`. Put th
 
 Change the admin password before any real use. The `Admins.PasswordHash` column stores an ASP.NET Core `PasswordHasher` hash, not the password.
 
-## 8. Backup for the final submission
+## 9. Backup for the final submission
 
 Create `C:\KarnelBackup`, then run `Database/03_backup_database.sql`. Put `KarnelTravelDB.bak` in the final ZIP under `Database/`.

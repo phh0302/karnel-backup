@@ -6,7 +6,7 @@ namespace KarnelTravelGuide.Services;
 
 /// <summary>
 /// Saves and removes the photos of hotels, restaurants and resorts.
-/// Uploaded files go to wwwroot/images/uploads/{hotels|restaurants|resorts}/ with a random
+/// Uploaded files go to wwwroot/images/uploads/{hotels|restaurants|resorts|listings}/ with a random
 /// file name; the rows live in table PlaceImages.
 /// </summary>
 public class PlacePhotoStore
@@ -98,6 +98,22 @@ public class PlacePhotoStore
         for (int i = 0; i < urls.Count; i++)
             _db.PlaceImages.Add(new PlaceImage { PlaceType = placeType, PlaceId = placeId, ImageUrl = urls[i], SortOrder = i + 1 });
         return (main, urls.Count, problems);
+    }
+
+    /// <summary>
+    /// Saves the photos sent with a "List your business" request to wwwroot/images/uploads/listings/.
+    /// Returns the URLs of the accepted photos and the messages for the refused ones.
+    /// </summary>
+    public async Task<(List<string> Urls, List<string> Problems)> SaveListingPhotosAsync(int listingId, IReadOnlyList<IFormFile> files, int maxFiles)
+    {
+        var urls = new List<string>();
+        var problems = new List<string>();
+        foreach (var file in files.Take(maxFiles))
+        {
+            try { urls.Add(await SaveUploadAsync("Listing", listingId, file)); }
+            catch (InvalidDataException ex) { problems.Add(ex.Message); }
+        }
+        return (urls, problems);
     }
 
     /// <summary>Short message about the photos saved for a new place, e.g. "Main photo and 3 gallery photos saved."</summary>

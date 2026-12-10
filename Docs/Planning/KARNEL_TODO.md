@@ -79,6 +79,18 @@
 - [ ] Rà lại: **mọi đoạn code đều có comment**
 - [ ] Viết **Project Review and Monitoring Report**
 
+## Bổ sung sau kiểm thử (tháng 12/2026)
+- [x] Email xác nhận gửi cho khách khi admin xác nhận đơn (Contacted), từ admin@karnel.com (FR-57)
+- [x] Nhiều ảnh cho khách sạn, nhà hàng, resort: bảng PlaceImages, quản lý ảnh trong admin, thêm nhiều ảnh cùng lúc (FR-64)
+- [x] Thư viện ảnh ở trang chi tiết, có nút mũi tên và phím ← → (FR-49)
+- [x] Mỗi khách sạn, nhà hàng, resort có thêm 2 ảnh phụ (`06_more_place_photos.sql`, nguồn ảnh trong `Docs/Image_Credits.md`)
+- [x] Các ô số liệu trên Dashboard bấm được (FR-65)
+- [x] Trang **List your business** cho chủ cơ sở + mục **Business requests** để admin duyệt/từ chối (FR-66, FR-70 → FR-74)
+- [x] Chạy test UT-102 → UT-108 cho List your business (đạt hết; sửa link trang chi tiết sau khi duyệt)
+- [x] Vẽ lại ERD (14 bảng) và cập nhật CRS, PRD, Algorithms, Interface Design, Sitemap, GUI Standards, Database Design, Setup Guide, README
+
+---
+
 ## Giai đoạn 6 · Tài liệu & nộp bài (ngày 28–30 · 25/11 → 27/11)
 
 ### Project Report (ghép theo đúng thứ tự)

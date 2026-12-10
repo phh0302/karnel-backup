@@ -1,5 +1,5 @@
 @model DashboardViewModel
-@* Admin home: counts of new bookings, unread feedback and each kind of place, plus the latest bookings *@
+@* Admin home: counts of new bookings, unread feedback, business requests and each kind of place, plus the latest bookings *@
 @{
     ViewData["Title"] = "Dashboard";
 }
@@ -9,6 +9,7 @@
 <div class="kt-stats mt-3">
     <a class="kt-stat text-decoration-none" asp-controller="Bookings" asp-action="Index" asp-route-status="New"><b>@Model.NewBookings</b><span>new bookings to call back</span></a>
     <a class="kt-stat text-decoration-none" asp-controller="Feedbacks" asp-action="Index"><b>@Model.UnreadFeedback</b><span>unread feedback</span></a>
+    <a class="kt-stat text-decoration-none" asp-controller="BusinessListings" asp-action="Index" asp-route-status="Pending"><b>@Model.PendingListings</b><span>business requests to review</span></a>
     <a class="kt-stat text-decoration-none" asp-controller="TouristSpots" asp-action="Index"><b>@Model.Spots</b><span>tourist spots</span></a>
     <a class="kt-stat text-decoration-none" asp-controller="Hotels" asp-action="Index"><b>@Model.Hotels</b><span>hotels</span></a>
     <a class="kt-stat text-decoration-none" asp-controller="Restaurants" asp-action="Index"><b>@Model.Restaurants</b><span>restaurants</span></a>

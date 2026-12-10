@@ -21,6 +21,7 @@ public class DashboardViewModel
 {
     public int NewBookings { get; set; }
     public int UnreadFeedback { get; set; }
+    public int PendingListings { get; set; }
     public int Spots { get; set; }
     public int Hotels { get; set; }
     public int Restaurants { get; set; }
@@ -60,4 +61,12 @@ public class PlacePhotosViewModel
     public int PlaceId { get; set; }
     public string? MainPhotoUrl { get; set; }        // the place's ImageUrl column
     public List<KarnelTravelGuide.Models.Entities.PlaceImage> Photos { get; set; } = new();
+}
+
+/// <summary>"List your business" requests with the status filter and the count per status.</summary>
+public class BusinessListingsViewModel
+{
+    public List<BusinessListing> Rows { get; set; } = new();
+    public string? Status { get; set; }
+    public Dictionary<string, int> Counts { get; set; } = new();
 }
