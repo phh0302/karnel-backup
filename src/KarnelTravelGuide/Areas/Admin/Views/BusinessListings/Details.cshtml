@@ -1,5 +1,5 @@
 @model BusinessListing
-@* One "List your business" request: everything the owner sent, and the Approve / Reject forms *@
+@* One "List your business" request: everything the owner sent, the Approve / Reject forms, and Delete once it is reviewed *@
 @{
     ViewData["Title"] = $"Request #{Model.ListingId}";
     var duplicate = ViewBag.Duplicate as string;
@@ -100,6 +100,16 @@
                     <a class="btn btn-sm btn-primary" asp-area="" asp-controller="Information" asp-action="@Model.PlaceType" asp-route-id="@Model.PlaceId" target="_blank" rel="noopener">View on website ↗</a>
                     <a class="btn btn-sm btn-outline-primary" asp-controller="@adminController" asp-action="Edit" asp-route-id="@Model.PlaceId">Edit @Model.PlaceType.ToLowerInvariant()</a>
                 }
+            </section>
+            <section class="kt-panel mt-3">
+                <h2 class="h5">Delete request</h2>
+                <p class="small kt-muted">Removes this request from the list. @(Model.Status == "Approved"
+                    ? "The " + Model.PlaceType.ToLowerInvariant() + " stays on the website."
+                    : "Its photos are deleted too.")</p>
+                <form asp-action="Delete" asp-route-id="@Model.ListingId" method="post"
+                      onsubmit="return confirm('Delete request #@Model.ListingId? This cannot be undone.');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete request</button>
+                </form>
             </section>
         }
     </div>

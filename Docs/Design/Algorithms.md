@@ -312,3 +312,5 @@ BEGIN
   // as in A8, a mail problem only shows a warning; the decision is already saved
 END
 ```
+
+**Delete a request:** only an Approved or Rejected request can be deleted. For a Rejected request the uploaded photos are deleted as well; an Approved request's photos are kept because the new place uses them.

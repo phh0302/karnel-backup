@@ -83,7 +83,7 @@ Fields marked *type* appear only for that type of business.
 | Photos | `/Admin/PlaceImages/{Add\|MakeMain\|Move\|Delete}` (POST) | `PlaceImagesController` | Photos panel on the hotel, restaurant and resort Edit pages (Algorithm A9) |
 | Bookings | `/Admin/Bookings` | `Index`, `UpdateStatus` | Filter by status; status buttons follow Algorithm A8; Contacted emails the customer |
 | Feedback | `/Admin/Feedbacks` | `Index`, `MarkRead` | Unread first |
-| Business requests | `/Admin/BusinessListings?status=Pending` | `Index`, `Details`, `Approve`, `Reject` | Filter by status; request page with photos and owner; Approve publishes the place, Reject needs a reason (Algorithm A11) |
+| Business requests | `/Admin/BusinessListings?status=Pending` | `Index`, `Details`, `Approve`, `Reject`, `Delete` | Filter by status; request page with photos and owner; Approve publishes the place, Reject needs a reason (Algorithm A11); a reviewed request can be deleted (the photos of a rejected one are deleted too) |
 | Logout | `/Admin/Account/Logout` (POST) | `AccountController.Logout` | Clears the cookie |
 
 All admin pages require the admin cookie; without it the user is sent to the login page.

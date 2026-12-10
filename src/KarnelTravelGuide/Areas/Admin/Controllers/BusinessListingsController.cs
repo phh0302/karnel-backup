@@ -11,21 +11,23 @@ namespace KarnelTravelGuide.Areas.Admin.Controllers;
 /// <summary>
 /// /Admin/BusinessListings: review the "List your business" requests sent by owners.
 /// Approve creates the hotel, restaurant or resort (with the owner's photos) and emails the owner;
-/// Reject emails the owner the reason.
+/// Reject emails the owner the reason. Reviewed requests can be deleted.
 /// </summary>
 [Area("Admin")]
 [Authorize]
 public class BusinessListingsController : Controller
 {
     private readonly KarnelDbContext _db;
+    private readonly PlacePhotoStore _photos;
     private readonly IEmailSender _email;
     private readonly IConfiguration _config;
     private readonly ILogger<BusinessListingsController> _logger;
 
-    public BusinessListingsController(KarnelDbContext db, IEmailSender email, IConfiguration config,
+    public BusinessListingsController(KarnelDbContext db, PlacePhotoStore photos, IEmailSender email, IConfiguration config,
         ILogger<BusinessListingsController> logger)
     {
         _db = db;
+        _photos = photos;
         _email = email;
         _config = config;
         _logger = logger;
@@ -119,6 +121,30 @@ public class BusinessListingsController : Controller
         TempData["Ok"] = $"Request #{id} rejected.";
         await SendEmail(listing, () => ListingEmails.Rejected(listing, _config));
         return RedirectToAction(nameof(Details), new { id });
+    }
+
+    // POST /Admin/BusinessListings/Delete/5
+    // Removes a request that was already approved or rejected (old or test requests).
+    // Pending requests must be approved or rejected first. The photos of a rejected request are
+    // deleted too; an approved request's photos belong to the place now, so they are kept.
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var listing = await _db.BusinessListings.FindAsync(id);
+        if (listing == null) return NotFound();
+        if (listing.Status == "Pending")
+        {
+            TempData["Error"] = $"Request #{id} is still waiting: approve or reject it first.";
+            return RedirectToAction(nameof(Details), new { id });
+        }
+
+        if (listing.Status == "Rejected")
+            foreach (var url in listing.Photos) _photos.DeleteFileIfUploaded(url);
+        _db.BusinessListings.Remove(listing);
+        await _db.SaveChangesAsync();
+
+        TempData["Ok"] = $"Deleted request #{id} ({listing.Name}).";
+        return RedirectToAction(nameof(Index));
     }
 
     // ------------------------------------------------------------------

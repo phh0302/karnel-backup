@@ -250,3 +250,6 @@ a.kt-stat:focus-visible { outline: 3px solid var(--kt-accent); outline-offset: 2
 .kt-pill-rejected { background: #F6DCD9; color: var(--kt-danger); }
 .kt-listing-photos { display: flex; flex-wrap: wrap; gap: .5rem; }
 .kt-listing-photos img { width: 180px; height: 135px; object-fit: cover; border-radius: 8px; border: 1px solid #ddd; }
+
+/* Links to a part of a page (e.g. /Contact#feedback) stop below the sticky header, not under it */
+:target { scroll-margin-top: 5.5rem; }
