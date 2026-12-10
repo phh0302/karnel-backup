@@ -101,3 +101,23 @@ Extra photos of the hotel, restaurant or resort itself, shown in the gallery of 
 | `images/resorts/vinpearl-ha-long-3.jpg` | Vinpearl Resort & Spa Ha Long | Wang Fonghu | CC BY-NC-SA 2.0 | [Flickr](https://www.flickr.com/photos/60396351@N05/23896535846) |
 | `images/resorts/vinpearl-nha-trang-2.jpg` | Vinpearl Resort & Spa Nha Trang Bay | RG72 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Na%C4%9Dejo_en_Vinpearl_Nha_Trang_04.jpg) |
 | `images/resorts/vinpearl-nha-trang-3.jpg` | Vinpearl Resort & Spa Nha Trang Bay | James Nguyễn | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Vinpearl_Hotel_-_Nha_Trang.jpg) |
+
+### Resort photos supplied by the project team
+
+These gallery photos were collected by the project team (Ha Pham, 10/12/2026) for this school project. Their original source and licence were not recorded; check them, or replace them with your own photos, before the site is published or used commercially.
+
+| Image | Place | Original file name |
+|---|---|---|
+| `images/resorts/six-senses-ninh-van-2.jpg` | Six Senses Ninh Van Bay | Six Senses Ninh Van Bay.jpg |
+| `images/resorts/six-senses-ninh-van-3.jpg` | Six Senses Ninh Van Bay | Six Senses Ninh Van Bay 2.jpg |
+| `images/resorts/vedana-lagoon-2.jpg` | Vedana Lagoon Resort & Spa | Vedana Lagoon Resort & Spa.jpg |
+| `images/resorts/vedana-lagoon-3.jpg` | Vedana Lagoon Resort & Spa | Vedana Lagoon Resort & Spa 2.jpg |
+| `images/resorts/terracotta-dalat-2.jpg` | Terracotta Hotel & Resort Dalat | Terracotta Hotel & Resort Dalat.jpg |
+| `images/resorts/terracotta-dalat-3.jpg` | Terracotta Hotel & Resort Dalat | Terracotta Hotel & Resort Dalat 2.jpg |
+| `images/resorts/melia-ba-vi-2.jpg` | Melia Ba Vi Mountain Retreat | Melia Ba Vi Mountain Retreat.jpg |
+| `images/resorts/melia-ba-vi-3.jpg` | Melia Ba Vi Mountain Retreat | Melia Ba Vi Mountain Retreat 2.jpg |
+| `images/resorts/melia-ho-tram-2.jpg` | Melia Ho Tram Beach Resort | Melia Ho Tram Beach Resort.jpg |
+| `images/resorts/melia-ho-tram-3.jpg` | Melia Ho Tram Beach Resort | Melia Ho Tram Beach Resort 2.jpg |
+| `images/resorts/fusion-phu-quoc-2.jpg` | Fusion Resort Phu Quoc | Fusion Resort Phu Quoc.jpg |
+| `images/resorts/fusion-phu-quoc-3.jpg` | Fusion Resort Phu Quoc | Fusion Resort Phu Quoc 2.jpg |
+| `images/resorts/topas-ecolodge-3.jpg` | Topas Ecolodge | Topas Ecolodge.jpg |

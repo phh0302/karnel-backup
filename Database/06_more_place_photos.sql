@@ -2,8 +2,8 @@
    Karnel Travel Guide - gallery photos of hotels, restaurants and resorts
    Run after 05_place_images.sql. Adds up to 2 extra photos of the place
    itself to PlaceImages (the place's ImageUrl stays the main photo).
-   Only places with free-licence photos of the place itself are listed;
-   add photos for the other places from the admin Edit page.
+   Most photos have free licences; some resort photos were supplied by the
+   project team. Add photos for the other places from the admin Edit page.
    Safe to run many times: places are found by name, and a photo is only
    added when the place does not have that photo yet.
    The site runs this script automatically on start-up (Data/DatabaseSetup.cs).
@@ -20,7 +20,20 @@ SET NOCOUNT ON;
 -- photos added from the admin pages are never removed.
 DELETE FROM PlaceImages
 WHERE (ImageUrl LIKE N'/images/hotels/%-[23].jpg' OR ImageUrl LIKE N'/images/restaurants/%-[23].jpg' OR ImageUrl LIKE N'/images/resorts/%-[23].jpg')
-  AND ImageUrl NOT IN (N'/images/hotels/caravelle-saigon-2.jpg',
+  AND ImageUrl NOT IN (N'/images/resorts/topas-ecolodge-3.jpg',
+    N'/images/resorts/melia-ho-tram-3.jpg',
+    N'/images/resorts/six-senses-ninh-van-3.jpg',
+    N'/images/resorts/six-senses-ninh-van-2.jpg',
+    N'/images/resorts/vedana-lagoon-2.jpg',
+    N'/images/resorts/vedana-lagoon-3.jpg',
+    N'/images/resorts/terracotta-dalat-2.jpg',
+    N'/images/resorts/terracotta-dalat-3.jpg',
+    N'/images/resorts/melia-ba-vi-2.jpg',
+    N'/images/resorts/melia-ba-vi-3.jpg',
+    N'/images/resorts/melia-ho-tram-2.jpg',
+    N'/images/resorts/fusion-phu-quoc-2.jpg',
+    N'/images/resorts/fusion-phu-quoc-3.jpg',
+    N'/images/hotels/caravelle-saigon-2.jpg',
     N'/images/hotels/caravelle-saigon-3.jpg',
     N'/images/hotels/dalat-palace-2.jpg',
     N'/images/hotels/dalat-palace-3.jpg',
@@ -150,10 +163,23 @@ FROM (VALUES
     (N'Pilgrimage Village Boutique Resort', N'/images/resorts/pilgrimage-village-2.jpg', 1),
     (N'Pilgrimage Village Boutique Resort', N'/images/resorts/pilgrimage-village-3.jpg', 2),
     (N'Topas Ecolodge', N'/images/resorts/topas-ecolodge-2.jpg', 1),
+    (N'Topas Ecolodge', N'/images/resorts/topas-ecolodge-3.jpg', 2),
     (N'Vinpearl Resort & Spa Ha Long', N'/images/resorts/vinpearl-ha-long-2.jpg', 1),
     (N'Vinpearl Resort & Spa Ha Long', N'/images/resorts/vinpearl-ha-long-3.jpg', 2),
     (N'Vinpearl Resort & Spa Nha Trang Bay', N'/images/resorts/vinpearl-nha-trang-2.jpg', 1),
-    (N'Vinpearl Resort & Spa Nha Trang Bay', N'/images/resorts/vinpearl-nha-trang-3.jpg', 2)
+    (N'Vinpearl Resort & Spa Nha Trang Bay', N'/images/resorts/vinpearl-nha-trang-3.jpg', 2),
+    (N'Six Senses Ninh Van Bay', N'/images/resorts/six-senses-ninh-van-2.jpg', 1),
+    (N'Six Senses Ninh Van Bay', N'/images/resorts/six-senses-ninh-van-3.jpg', 2),
+    (N'Vedana Lagoon Resort & Spa', N'/images/resorts/vedana-lagoon-2.jpg', 1),
+    (N'Vedana Lagoon Resort & Spa', N'/images/resorts/vedana-lagoon-3.jpg', 2),
+    (N'Terracotta Hotel & Resort Dalat', N'/images/resorts/terracotta-dalat-2.jpg', 1),
+    (N'Terracotta Hotel & Resort Dalat', N'/images/resorts/terracotta-dalat-3.jpg', 2),
+    (N'Melia Ba Vi Mountain Retreat', N'/images/resorts/melia-ba-vi-2.jpg', 1),
+    (N'Melia Ba Vi Mountain Retreat', N'/images/resorts/melia-ba-vi-3.jpg', 2),
+    (N'Melia Ho Tram Beach Resort', N'/images/resorts/melia-ho-tram-2.jpg', 1),
+    (N'Melia Ho Tram Beach Resort', N'/images/resorts/melia-ho-tram-3.jpg', 2),
+    (N'Fusion Resort Phu Quoc', N'/images/resorts/fusion-phu-quoc-2.jpg', 1),
+    (N'Fusion Resort Phu Quoc', N'/images/resorts/fusion-phu-quoc-3.jpg', 2)
 ) AS v(Name, ImageUrl, SortOrder)
 JOIN Resorts p ON p.Name = v.Name
 WHERE NOT EXISTS (SELECT 1 FROM PlaceImages x WHERE x.PlaceType = N'Resort' AND x.PlaceId = p.ResortId AND x.ImageUrl = v.ImageUrl);
