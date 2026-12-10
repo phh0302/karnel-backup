@@ -17,18 +17,20 @@ Tick every line before uploading. **Only one submission is allowed per group**, 
 
 ## Project Report (in this order)
 
-- [ ] Certificate of Completion
-- [ ] Table of Contents
-- [ ] Problem Definition (`Docs/Requirements/CRS.md`, section 2)
-- [ ] Customer Requirement Specification (`Docs/Requirements/CRS.docx`)
-- [ ] Project Plan (`Docs/Planning/Project_Plan_and_Task_Sheet.docx`)
-- [ ] E-R Diagrams (`Docs/Design/ERD.png`, drawn from `ERD.dot`; `Database_Design.md`) – 14 tables
-- [ ] Algorithms (`Docs/Design/Algorithms.md`)
-- [ ] GUI Standards Document (`Docs/Design/GUI_Standards.md`)
-- [ ] Interface Design Document (`Docs/Design/Interface_Design.md`, `Sitemap_and_Wireframes.md`)
-- [ ] Task Sheet (`Docs/Planning/Project_Plan_and_Task_Sheet.docx`)
-- [ ] Project Review and Monitoring Report (`Docs/Reports/Project_Review_and_Monitoring_Report.md`)
-- [ ] Unit Testing Check List, filled in (`Docs/Testing/Unit_Testing_Checklist.md`)
+All parts below are assembled in `Docs/Reports/Project_Report.docx` and `Project_Report.pdf` (96 pages, built 10/12/2026). Fill in the names, Batch, Group and signatures on the cover and the Certificate page before printing.
+
+- [ ] Certificate of Completion (page 2: names, enrollment numbers and signatures still to fill in)
+- [x] Table of Contents
+- [x] Problem Definition (`Docs/Requirements/CRS.md`, section 2)
+- [x] Customer Requirement Specification (`Docs/Requirements/CRS.docx`)
+- [x] Project Plan (`Docs/Planning/Project_Plan_and_Task_Sheet.docx`)
+- [x] E-R Diagrams (`Docs/Design/ERD.png`, drawn from `ERD.dot`; `Database_Design.md`) – 14 tables
+- [x] Algorithms (`Docs/Design/Algorithms.md`)
+- [x] GUI Standards Document (`Docs/Design/GUI_Standards.md`)
+- [x] Interface Design Document (`Docs/Design/Interface_Design.md`, `Sitemap_and_Wireframes.md`)
+- [x] Task Sheet (`Docs/Planning/Project_Plan_and_Task_Sheet.docx`)
+- [x] Project Review and Monitoring Report (`Docs/Reports/Project_Review_and_Monitoring_Report.md`)
+- [x] Unit Testing Check List, filled in (`Docs/Testing/Unit_Testing_Checklist.md`)
 - [ ] Final Check List (this file, ticked)
 
 ## ZIP file
