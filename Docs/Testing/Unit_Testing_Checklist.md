@@ -8,7 +8,7 @@ Tester: Claude (run for Ha Pham)  Browser: Claude desktop built-in browser (Chro
 
 | ID | Test | Steps | Expected result | Result |
 | --- | --- | --- | --- | --- |
-| UT-01 | Domain | Run the hosts script, start the site, open http://www.karneltravelguide.com | Home Page opens | Blocked – needs the hosts script run as Administrator; not run |
+| UT-01 | Domain | Run the hosts script, start the site, open http://www.karneltravelguide.com | Home Page opens | Pass (10/12/2026) – after running the hosts script as Administrator and starting the karneltravelguide.com profile (port 80), http://www.karneltravelguide.com opens the Home Page (checked by Ha Pham in the PC's browser) |
 | UT-02 | Menu on every page | Open each page from the menu | Menu shows Home, About Us, Search, Information, Contact Us; current page underlined | Pass – menu has the 5 items on every page; current item has the underline (active) class |
 | UT-03 | Information dropdown | Open the Information menu | 6 links: All information + the 5 sections | Pass – All information + 5 sections |
 | UT-04 | Mobile menu | Narrow the window below 992 px | Menu folds into ☰ and opens on click | Pass – at 900 px the menu folds into ☰ and opens on click |

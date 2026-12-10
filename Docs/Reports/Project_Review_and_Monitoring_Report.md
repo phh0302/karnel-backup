@@ -41,14 +41,14 @@ The Actual column uses the dates of the Git commits for each phase (see `git log
 
 | Area | Tests | Passed | Failed | Fixed and re-tested |
 | --- | --- | --- | --- | --- |
-| Navigation and layout | 6 | 5 | 0 | – (UT-01 blocked: needs the hosts script run as Administrator) |
+| Navigation and layout | 6 | 6 | 0 | – (UT-01 run on 10/12 after the hosts script) |
 | Home and About Us | 5 | 5 | 0 | – |
 | Search | 13 | 13 | 0 | – |
 | Information | 8 | 8 | 0 | – |
 | Contact Us | 12 | 12 | 0 | – |
 | Admin (incl. photos and List your business) | 28 | 28 | 0 | UT-93 (login page links), UT-106 (link after approval) |
 | Code standards | 2 | 2 | 0 | UT-95 (missing comments) |
-| **Total** | **74** | **73** | **0** | 1 blocked |
+| **Total** | **74** | **74** | **0** | – |
 
 ## 4. Issues and decisions
 

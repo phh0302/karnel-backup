@@ -6,9 +6,9 @@ Tick every line before uploading. **Only one submission is allowed per group**, 
 
 - [ ] `Database/01_create_schema.sql`, `02_seed_data.sql` and `04` to `07` run without errors on a clean SQL Server
 - [x] The site builds with no errors (`dotnet build`)
-- [ ] http://www.karneltravelguide.com opens the Home Page (hosts script + port 80 profile)
+- [x] http://www.karneltravelguide.com opens the Home Page (hosts script + port 80 profile)
 - [x] Every menu link works; no 404 from the menu or footer
-- [ ] All tests in `Docs/Testing/Unit_Testing_Checklist.md` are Pass (73 of 74 pass; UT-01 needs the hosts script run as Administrator)
+- [x] All tests in `Docs/Testing/Unit_Testing_Checklist.md` are Pass (74 of 74)
 - [x] Admin login works with the credentials in the setup guide
 - [x] Photos are in `wwwroot/images/` with the names from the database; every hotel, restaurant and resort shows its gallery
 - [x] A confirmed booking and a "List your business" request each produce an email (sent, or saved in `App_Data/OutgoingMail`)
