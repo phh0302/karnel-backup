@@ -35,11 +35,14 @@ All parts below are assembled in `Docs/Reports/Project_Report.docx` and `Project
 
 ## ZIP file
 
-- [ ] Database backup made with `Database/03_backup_database.sql` → `KarnelTravelDB.bak`
+Double-click `scripts\make-zip.cmd`: it asks for Batch and Group, copies the source code (without `bin`, `obj`, `.vs`, `.git`, `App_Data` and `appsettings.local.json`), the database backup, all documents with `LoginCredentials.txt`, the screenshots and the Feedback Form, checks that no password is inside, and saves `<Batch>_<Group>_KarnelTravelGuide.zip` next to the project folder.
+
+
+- [x] Database backup made with `Database/03_backup_database.sql` → `KarnelTravelDB.bak` (10/12/2026)
 - [x] Setup guide with login credentials (`Docs/Reports/Setup_Guide.md`)
 - [ ] eProjects Feedback Form filled in
 - [x] Screenshots of every page in `Screenshots/` (35 pictures: public pages, admin pages, mobile; taken 10/12/2026)
-- [ ] `bin/`, `obj/` and `.vs/` folders removed
+- [ ] `bin/`, `obj/` and `.vs/` folders removed (done by `make-zip.cmd`)
 - [ ] ZIP named `<Batch>_<Group>_KarnelTravelGuide.zip`
 - [ ] ZIP unzipped and run on another PC
 - [ ] Email subject starts with `PROJECT SUBMISSION:`

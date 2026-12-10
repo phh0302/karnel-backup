@@ -14,7 +14,7 @@ Built with **ASP.NET Core MVC 8 (C#)**, **Entity Framework Core** and **Microsof
 | `Docs/Design` | ERD, database design, algorithms, GUI standards, interface design |
 | `Docs/Testing` | Unit testing checklist |
 | `Docs/Reports` | Project Report (Word and PDF), status reports, review report, final checklist, setup guide |
-| `scripts` | Windows hosts-file script for www.karneltravelguide.com |
+| `scripts` | `setup-hosts.ps1` (www.karneltravelguide.com on this PC) and `make-zip.cmd` (builds the final submission ZIP) |
 | `Screenshots` | Pictures of every page (public, admin and mobile) for the Project Report |
 | `Database` | SQL Server scripts: `01` schema, `02` sample data, `03` backup, `04` more places, `05` photo table, `06` gallery photos, `07` business listing requests |
 | `src/KarnelTravelGuide` | The website source code |

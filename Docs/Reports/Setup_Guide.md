@@ -92,4 +92,4 @@ Change the admin password before any real use. The `Admins.PasswordHash` column 
 
 ## 9. Backup for the final submission
 
-Create `C:\KarnelBackup`, then run `Database/03_backup_database.sql`. Put `KarnelTravelDB.bak` in the final ZIP under `Database/`.
+Create `C:\KarnelBackup`, then run `Database/03_backup_database.sql`. Then double-click `scripts\make-zip.cmd`: it puts `KarnelTravelDB.bak` under `Database/` in the final ZIP together with the source code, documents and screenshots, and leaves out `appsettings.local.json`.
