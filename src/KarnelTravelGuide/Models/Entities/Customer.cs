@@ -57,6 +57,16 @@ public class Feedback
     public bool IsRead { get; set; }
     public DateTime CreatedAt { get; set; }
 
+    /// <summary>Answer emailed to the customer from the admin Feedback page (Database/08_feedback_replies.sql).</summary>
+    public string? ReplyMessage { get; set; }
+    public DateTime? RepliedAt { get; set; }
+
+    /// <summary>Ratings at or below this are "low" and need attention from staff.</summary>
+    public const byte LowRating = 2;
+
+    /// <summary>True for a low rating that nobody has read or answered yet.</summary>
+    public bool NeedsAttention => Rating <= LowRating && !IsRead;
+
     public Customer? Customer { get; set; }
 }
 

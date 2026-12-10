@@ -2,7 +2,7 @@
 
 **Database:** KarnelTravelDB · **DBMS:** Microsoft SQL Server 2019+ · **Access:** Entity Framework Core
 
-The database has 14 tables: the 12 created by `01_create_schema.sql`, plus PlaceImages (`05_place_images.sql`) and BusinessListings (`07_business_listings.sql`). Every place a customer can visit or book (tourist spot, hotel, restaurant, resort, package, transport route) belongs to a **Location**. This is what lets the Search page filter by location.
+The database has 14 tables: the 12 created by `01_create_schema.sql`, plus PlaceImages (`05_place_images.sql`) and BusinessListings (`07_business_listings.sql`). `08_feedback_replies.sql` adds the reply columns to Feedbacks. Every place a customer can visit or book (tourist spot, hotel, restaurant, resort, package, transport route) belongs to a **Location**. This is what lets the Search page filter by location.
 
 ## 1. Entity–Relationship Diagram
 
@@ -236,6 +236,8 @@ Table rules: UNIQUE (Email)
 | Message | NVARCHAR(2000) | No |  |
 | IsRead | BIT | No | default 0 |
 | CreatedAt | DATETIME2 | No | default SYSDATETIME() |
+| ReplyMessage | NVARCHAR(2000) | Yes | answer emailed to the customer (`08_feedback_replies.sql`) |
+| RepliedAt | DATETIME2 | Yes | when the answer was sent |
 
 ### Admins
 

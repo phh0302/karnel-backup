@@ -10,6 +10,8 @@
     <a class="kt-stat text-decoration-none" asp-controller="Bookings" asp-action="Index" asp-route-status="New"><b>@Model.NewBookings</b><span>new bookings to call back</span></a>
     <a class="kt-stat text-decoration-none" asp-controller="Feedbacks" asp-action="Index"><b>@Model.UnreadFeedback</b><span>unread feedback</span></a>
     <a class="kt-stat text-decoration-none" asp-controller="BusinessListings" asp-action="Index" asp-route-status="Pending"><b>@Model.PendingListings</b><span>business requests to review</span></a>
+    <a class="kt-stat text-decoration-none @(Model.LowFeedback > 0 ? "kt-stat-alert" : "")" asp-controller="Feedbacks" asp-action="Index" asp-route-filter="low"><b>@Model.LowFeedback</b><span>low-rated feedback (1–@Feedback.LowRating ★) to handle</span></a>
+    <a class="kt-stat text-decoration-none" asp-controller="Feedbacks" asp-action="Index"><b>@(Model.AverageRating30?.ToString("0.0") ?? "–") ★</b><span>average rating, last 30 days (@Model.Feedback30 feedback)</span></a>
     <a class="kt-stat text-decoration-none" asp-controller="TouristSpots" asp-action="Index"><b>@Model.Spots</b><span>tourist spots</span></a>
     <a class="kt-stat text-decoration-none" asp-controller="Hotels" asp-action="Index"><b>@Model.Hotels</b><span>hotels</span></a>
     <a class="kt-stat text-decoration-none" asp-controller="Restaurants" asp-action="Index"><b>@Model.Restaurants</b><span>restaurants</span></a>

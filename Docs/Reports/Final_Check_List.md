@@ -8,7 +8,7 @@ Tick every line before uploading. **Only one submission is allowed per group**, 
 - [x] The site builds with no errors (`dotnet build`)
 - [x] http://www.karneltravelguide.com opens the Home Page (hosts script + port 80 profile)
 - [x] Every menu link works; no 404 from the menu or footer
-- [x] All tests in `Docs/Testing/Unit_Testing_Checklist.md` are Pass (74 of 74)
+- [x] All tests in `Docs/Testing/Unit_Testing_Checklist.md` are Pass (77 of 77)
 - [x] Admin login works with the credentials in the setup guide
 - [x] Photos are in `wwwroot/images/` with the names from the database; every hotel, restaurant and resort shows its gallery
 - [x] A confirmed booking and a "List your business" request each produce an email (sent, or saved in `App_Data/OutgoingMail`)

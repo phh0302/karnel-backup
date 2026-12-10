@@ -6,7 +6,7 @@ namespace KarnelTravelGuide.Data;
 /// <summary>
 /// Creates the database on a new PC so the site runs straight after cloning.
 /// On start-up: if KarnelTravelDB does not exist yet, runs Database/01_create_schema.sql
-/// and Database/02_seed_data.sql. Database/04_more_places.sql, 05_place_images.sql, 06_more_place_photos.sql and 07_business_listings.sql are run every time;
+/// and Database/02_seed_data.sql. Database/04_more_places.sql, 05_place_images.sql, 06_more_place_photos.sql, 07_business_listings.sql and 08_feedback_replies.sql are run every time;
 /// they only add rows or tables that are missing, so they never duplicate or overwrite data.
 /// Existing databases are never dropped or reset.
 /// </summary>
@@ -41,7 +41,7 @@ public static class DatabaseSetup
         }
 
         // Scripts that are safe to run every time: they only add what is missing
-        foreach (var name in new[] { "04_more_places.sql", "05_place_images.sql", "06_more_place_photos.sql", "07_business_listings.sql" })
+        foreach (var name in new[] { "04_more_places.sql", "05_place_images.sql", "06_more_place_photos.sql", "07_business_listings.sql", "08_feedback_replies.sql" })
         {
             var extra = Path.Combine(folder, name);
             if (File.Exists(extra)) RunScript(conn, extra);

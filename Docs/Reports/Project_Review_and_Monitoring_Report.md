@@ -33,6 +33,7 @@ The Actual column uses the dates of the Git commits for each phase (see `git log
 | FR-64 Photos in admin | `PlaceImagesController`, `PlacePhotoStore`, PlacePhotos view component | UT-97, UT-98, UT-100, UT-101 |
 | FR-65 Dashboard links | `Areas/Admin/Views/Dashboard/Index.cshtml` | UT-110 |
 | FR-66 Review listing requests | `Areas/Admin/Controllers/BusinessListingsController.cs` | UT-106, UT-107, UT-109 |
+| FR-67, FR-68 Low feedback and replies | `FeedbacksController`, `FeedbackEmails.cs`, dashboard tiles | UT-111 – UT-113 |
 | FR-70 – FR-74 List your business | `ListYourBusinessController`, `Views/ListYourBusiness` | UT-102 – UT-105, UT-108 |
 | NFR-01 Comments | all source files | UT-95 |
 | NFR-07 Parameterised queries, hashed password | EF Core, `PasswordHasher` | UT-96, UT-81 |
@@ -46,9 +47,9 @@ The Actual column uses the dates of the Git commits for each phase (see `git log
 | Search | 13 | 13 | 0 | – |
 | Information | 8 | 8 | 0 | – |
 | Contact Us | 12 | 12 | 0 | – |
-| Admin (incl. photos and List your business) | 28 | 28 | 0 | UT-93 (login page links), UT-106 (link after approval) |
+| Admin (incl. photos, List your business and feedback replies) | 31 | 31 | 0 | UT-93 (login page links), UT-106 (link after approval) |
 | Code standards | 2 | 2 | 0 | UT-95 (missing comments) |
-| **Total** | **74** | **74** | **0** | – |
+| **Total** | **77** | **77** | **0** | – |
 
 ## 4. Issues and decisions
 
@@ -65,6 +66,7 @@ The Actual column uses the dates of the Git commits for each phase (see `git log
 | 9 | Owners want to add their own business | "List your business" form + admin review; nothing is public until approved | A |
 | 10 | Photos supplied by the team have no recorded source or licence | Noted in `Docs/Image_Credits.md`; check or replace before real publishing | C |
 | 11 | Link after approving a request opened a 404 page | Found by UT-106; the detail action is `Information/Hotel/{id}`, link fixed | A |
+| 12 | Low ratings were easy to miss among other feedback | Low ratings not read yet go first with a red border; dashboard tile; staff reply by email and the reply is kept (A12) | A |
 
 ## 5. Lessons learned
 

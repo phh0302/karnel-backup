@@ -78,11 +78,11 @@ Fields marked *type* appear only for that type of business.
 | Screen | URL | Action | Notes |
 | --- | --- | --- | --- |
 | Login | `/Admin/Account/Login` | `AccountController.Login` | Username + password; one error message for any wrong pair |
-| Dashboard | `/Admin` | `DashboardController.Index` | Counts of new bookings, unread feedback, business requests to review and places; each count links to its page; latest 5 bookings |
+| Dashboard | `/Admin` | `DashboardController.Index` | Counts of new bookings, unread feedback, business requests to review, low-rated feedback to handle (red when above 0), average rating of the last 30 days, and places; each count links to its page; latest 5 bookings |
 | Places (6 types) | `/Admin/{Hotels\|Restaurants\|Resorts\|TouristSpots\|Transports\|Packages}` | `Index`, `Create`, `Edit`, `Delete` | Table, add/edit form, delete confirmation page. The hotel, restaurant and resort Add form takes up to 10 photos at once |
 | Photos | `/Admin/PlaceImages/{Add\|MakeMain\|Move\|Delete}` (POST) | `PlaceImagesController` | Photos panel on the hotel, restaurant and resort Edit pages (Algorithm A9) |
 | Bookings | `/Admin/Bookings` | `Index`, `UpdateStatus` | Filter by status; status buttons follow Algorithm A8; Contacted emails the customer |
-| Feedback | `/Admin/Feedbacks` | `Index`, `MarkRead` | Unread first |
+| Feedback | `/Admin/Feedbacks?filter=unread\|low` | `Index`, `MarkRead`, `Reply` | Low ratings not read yet first, red border and "Needs attention"; filter All / Unread / Low rating; reply by email (saved and shown under the feedback, Algorithm A12) |
 | Business requests | `/Admin/BusinessListings?status=Pending` | `Index`, `Details`, `Approve`, `Reject`, `Delete` | Filter by status; request page with photos and owner; Approve publishes the place, Reject needs a reason (Algorithm A11); a reviewed request can be deleted (the photos of a rejected one are deleted too) |
 | Logout | `/Admin/Account/Logout` (POST) | `AccountController.Logout` | Clears the cookie |
 

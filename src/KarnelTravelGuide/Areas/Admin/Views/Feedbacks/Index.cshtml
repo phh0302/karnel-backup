@@ -1,42 +1,80 @@
 @model List<Feedback>
-@* Feedback from the Contact Us page, unread first, with a "Mark as read" button *@
+@* Feedback from the Contact Us page. Low ratings (1-2 stars) not handled yet come first with a red border;
+   each card can be marked as read or answered by email (the reply is kept and shown under the feedback). *@
 @{
     ViewData["Title"] = "Feedback";
+    var filter = ViewBag.Filter as string;
+    int max = KarnelTravelGuide.Areas.Admin.Controllers.FeedbacksController.MaxReplyLength;
+    int min = KarnelTravelGuide.Areas.Admin.Controllers.FeedbacksController.MinReplyLength;
 }
 <h1 class="h3">Feedback</h1>
-<p class="kt-muted">Unread feedback is listed first.</p>
+<p class="kt-muted">Low ratings (@Feedback.LowRating stars or fewer) that nobody has read yet are listed first and marked <span class="kt-pill kt-pill-cancelled">Needs attention</span>.
+Reply by email to answer the customer; the reply is saved and the feedback is marked as read.</p>
+
+<ul class="nav nav-pills mb-3">
+    <li class="nav-item"><a class="nav-link @(filter == null ? "active" : "")" asp-action="Index">All (@ViewBag.AllCount)</a></li>
+    <li class="nav-item"><a class="nav-link @(filter == "unread" ? "active" : "")" asp-action="Index" asp-route-filter="unread">Unread (@ViewBag.UnreadCount)</a></li>
+    <li class="nav-item"><a class="nav-link @(filter == "low" ? "active" : "")" asp-action="Index" asp-route-filter="low">Low rating, 1–@Feedback.LowRating ★ (@ViewBag.LowCount)</a></li>
+</ul>
 
 @if (!Model.Any())
 {
-    <div class="kt-empty">No feedback yet.</div>
+    <div class="kt-empty">No feedback here.</div>
 }
 else
 {
     <div class="d-flex flex-column gap-3">
         @foreach (var f in Model)
         {
-            <article class="kt-panel @(f.IsRead ? "opacity-75" : "")">
+            <article class="kt-panel @(f.NeedsAttention ? "kt-feedback-alert" : "") @(f.IsRead ? "kt-feedback-read" : "")" id="feedback-@f.FeedbackId">
                 <div class="d-flex justify-content-between flex-wrap gap-2">
                     <div>
-                        <span class="kt-stars" aria-label="@f.Rating stars">@Money.Stars(f.Rating)</span>
+                        <span class="kt-stars @(f.Rating <= Feedback.LowRating ? "kt-stars-low" : "")" aria-label="@f.Rating stars">@Money.Stars(f.Rating)</span>
                         <strong class="ms-2">@(f.Subject ?? "(no subject)")</strong>
-                        @if (!f.IsRead)
+                        @if (f.NeedsAttention)
+                        {
+                            <span class="kt-pill kt-pill-cancelled ms-2">Needs attention</span>
+                        }
+                        else if (!f.IsRead)
                         {
                             <span class="kt-pill kt-pill-new ms-2">Unread</span>
+                        }
+                        @if (f.RepliedAt != null)
+                        {
+                            <span class="kt-pill kt-pill-completed ms-2">Replied</span>
                         }
                     </div>
                     <span class="small kt-muted">@f.CreatedAt.ToString("dd/MM/yyyy HH:mm")</span>
                 </div>
-                <p class="mt-2 mb-2">@f.Message</p>
+                <p class="mt-2 mb-2" style="white-space:pre-line">@f.Message</p>
                 <div class="d-flex justify-content-between flex-wrap gap-2 small">
                     <span class="kt-muted">@f.Customer?.FullName · @f.Customer?.Email · @f.Customer?.Phone</span>
                     @if (!f.IsRead)
                     {
-                        <form asp-action="MarkRead" asp-route-id="@f.FeedbackId" method="post">
+                        <form asp-action="MarkRead" asp-route-id="@f.FeedbackId" asp-route-filter="@filter" method="post">
                             <button type="submit" class="btn btn-sm btn-outline-primary">Mark as read</button>
                         </form>
                     }
                 </div>
+
+                @if (f.RepliedAt != null)
+                {
+                    <div class="kt-feedback-reply mt-3">
+                        <div class="small kt-muted mb-1">Our reply · @f.RepliedAt.Value.ToString("dd/MM/yyyy HH:mm")</div>
+                        <div style="white-space:pre-line">@f.ReplyMessage</div>
+                    </div>
+                }
+
+                @* Reply form: open straight away for feedback that needs attention *@
+                <details class="mt-3" open="@f.NeedsAttention">
+                    <summary class="small fw-semibold">@(f.RepliedAt == null ? "Reply by email" : "Send another reply")</summary>
+                    <form asp-action="Reply" asp-route-id="@f.FeedbackId" asp-route-filter="@filter" method="post" class="mt-2">
+                        <label class="form-label small" for="reply-@f.FeedbackId">Reply to @f.Customer?.Email</label>
+                        <textarea id="reply-@f.FeedbackId" name="reply" rows="3" required minlength="@min" maxlength="@max" class="form-control mb-2"
+                                  placeholder="Thank the customer, explain what you will do, offer a call back…"></textarea>
+                        <button type="submit" class="btn btn-sm btn-primary">Send reply</button>
+                    </form>
+                </details>
             </article>
         }
     </div>

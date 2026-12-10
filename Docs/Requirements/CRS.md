@@ -12,7 +12,7 @@ This CRS records what Karnel Travels expects from its new website and serves as 
 | Client | Karnel Travels (Tours and Travels Company) |
 | Website URL | http://www.Karneltravelguide.com |
 | Document | Customer Requirement Specification (CRS) |
-| Version | 1.1 (10/12/2026: booking confirmation email, photo galleries, List your business) |
+| Version | 1.2 (10/12/2026: booking confirmation email, photo galleries, List your business, handling low feedback) |
 | Batch | \_\_\_\_\_\_\_\_ |
 | Group | \_\_\_\_\_\_\_\_ |
 | Prepared by | \_\_\_\_\_\_\_\_ |
@@ -137,6 +137,8 @@ Each requirement traces to the numbered client requirement (CR) in the assignmen
 | FR-64 | Add several photos at once to a hotel, restaurant or resort (also on the Add form); choose the main photo, change the order and delete photos | Team |
 | FR-65 | Each count on the dashboard links to the matching admin page | Team |
 | FR-66 | Review "List your business" requests: approve (the place is published with the owner's photos) or reject with a reason; the owner is emailed either way | Team |
+| FR-67 | Feedback rated 1–2 stars that nobody has read yet is listed first and highlighted ("Needs attention"); the feedback list can be filtered to unread or low ratings; the dashboard shows how many low ratings are waiting and the average rating of the last 30 days | Team |
+| FR-68 | Staff answer a feedback by email from the admin Feedback page; the reply is saved with its date and the feedback is marked as read | Team |
 
 ### 6.8 List your business
 

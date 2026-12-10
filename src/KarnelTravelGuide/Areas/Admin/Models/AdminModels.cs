@@ -22,6 +22,11 @@ public class DashboardViewModel
     public int NewBookings { get; set; }
     public int UnreadFeedback { get; set; }
     public int PendingListings { get; set; }
+    /// <summary>Feedback rated 1-2 stars that nobody has read or answered yet.</summary>
+    public int LowFeedback { get; set; }
+    /// <summary>Average rating of the feedback sent in the last 30 days (null when there is none).</summary>
+    public double? AverageRating30 { get; set; }
+    public int Feedback30 { get; set; }
     public int Spots { get; set; }
     public int Hotels { get; set; }
     public int Restaurants { get; set; }

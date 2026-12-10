@@ -253,3 +253,11 @@ a.kt-stat:focus-visible { outline: 3px solid var(--kt-accent); outline-offset: 2
 
 /* Links to a part of a page (e.g. /Contact#feedback) stop below the sticky header, not under it */
 :target { scroll-margin-top: 5.5rem; }
+
+/* ---- Admin feedback ---- */
+.kt-feedback-alert { border: 2px solid var(--kt-danger); box-shadow: 0 0 0 3px rgba(180, 35, 24, .08); }
+.kt-feedback-read { opacity: .8; }
+.kt-stars-low { color: var(--kt-danger); }
+.kt-feedback-reply { background: var(--kt-primary-soft); border-left: 3px solid var(--kt-primary); border-radius: 6px; padding: 10px 14px; }
+.kt-stat.kt-stat-alert b { color: var(--kt-danger); }
+.kt-stat.kt-stat-alert { border-color: var(--kt-danger); }

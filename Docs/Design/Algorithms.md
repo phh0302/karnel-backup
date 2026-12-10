@@ -15,6 +15,7 @@ These algorithms describe the logic behind each feature in the Customer Requirem
 | A9 | Add photos to a place | FR-64, FR-49 |
 | A10 | Send a "List your business" request | FR-70 – FR-74 |
 | A11 | Approve or reject a listing request | FR-66 |
+| A12 | Handle feedback: order, low ratings, reply | FR-63, FR-67, FR-68 |
 
 ---
 
@@ -314,3 +315,37 @@ END
 ```
 
 **Delete a request:** only an Approved or Rejected request can be deleted. For a Rejected request the uploaded photos are deleted as well; an Approved request's photos are kept because the new place uses them.
+
+## A12. Handle feedback: order, low ratings, reply
+
+**Input:** filter (all, unread, low) for the list; feedbackId and reply text for a reply · **Output:** the ordered list; a reply emailed and saved
+
+A feedback is **low** when Rating ≤ 2. It **needs attention** when it is low and IsRead = 0.
+
+```
+// List (admin Feedback page)
+BEGIN
+  rows ← SELECT FROM Feedbacks JOIN Customers
+  IF filter = 'unread' THEN keep rows WHERE IsRead = 0
+  IF filter = 'low'    THEN keep rows WHERE Rating <= 2
+  ORDER BY  (0 IF IsRead = 0 AND Rating <= 2, 1 IF IsRead = 0, ELSE 2),  CreatedAt DESC
+  show "Needs attention" and a red border on rows with IsRead = 0 AND Rating <= 2,
+       and open their reply form straight away
+END
+
+// Dashboard tiles
+lowWaiting ← COUNT Feedbacks WHERE IsRead = 0 AND Rating <= 2          // red tile when > 0
+average30  ← AVG(Rating) OF Feedbacks WHERE CreatedAt >= NOW - 30 days  // "–" when there is none
+
+// Reply
+BEGIN
+  feedback ← SELECT FROM Feedbacks JOIN Customers WHERE FeedbackId = feedbackId
+  IF LENGTH(TRIM(reply)) NOT BETWEEN 5 AND 2000 THEN error "Please write a reply of 5 to 2000 characters."; STOP
+  IF customer has no email THEN error "… has no email address to reply to."; STOP
+  send email TO customer.Email: the reply, with the customer's own feedback quoted below
+  IF sending fails THEN error "The reply could not be sent …"; nothing is saved; STOP
+  UPDATE feedback SET ReplyMessage = reply, RepliedAt = NOW, IsRead = 1
+  DISPLAY "Reply sent to …"
+END
+```
+

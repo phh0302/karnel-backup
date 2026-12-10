@@ -126,6 +126,8 @@ Công ty muốn có một **website gắn với tên miền riêng** để thu h
 | FR-64 | Thêm nhiều ảnh cùng lúc cho khách sạn, nhà hàng, resort (cả ở form Thêm mới); chọn ảnh chính, đổi thứ tự, xóa ảnh |
 | FR-65 | Các ô số liệu trên Dashboard bấm được, dẫn tới trang quản trị tương ứng |
 | FR-66 | Duyệt yêu cầu "List your business": **Duyệt** (cơ sở được thêm lên website cùng ảnh của chủ) hoặc **Từ chối** kèm lý do; cả hai trường hợp đều gửi email cho chủ |
+| FR-67 | Feedback 1–2 sao chưa ai đọc được xếp đầu và làm nổi bật ("Needs attention"); lọc được theo chưa đọc / điểm thấp; Dashboard hiện số feedback thấp đang chờ và điểm trung bình 30 ngày gần nhất |
+| FR-68 | Nhân viên trả lời feedback qua email ngay trong trang Feedback của admin; câu trả lời được lưu kèm ngày giờ và feedback tự chuyển sang đã đọc |
 
 ### 5.8. List your business – chủ cơ sở đăng ký [ĐỀ XUẤT]
 
