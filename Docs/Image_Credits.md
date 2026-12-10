@@ -160,3 +160,45 @@ Collected by the project team (Ha Pham, 10/12/2026) for this school project. The
 | `images/restaurants/pho-thin-lo-duc-3.jpg` | Phở Thìn Lò Đúc | Phở Thìn Lò Đúc.jpg |
 | `images/restaurants/quan-hanh-3.jpg` | Quán Hạnh | Quán Hạnh 2.jpg |
 | `images/restaurants/hong-hanh-3.jpg` | Hồng Hạnh Seafood | Hồng Hạnh Seafood 2.jpg |
+
+### Hotel photos supplied by the project team
+
+Collected by the project team (Ha Pham, 10/12/2026) for this school project. Their original source and licence were not recorded; check them, or replace them with your own photos, before the site is published or used commercially.
+
+| Image | Place | Original file name |
+|---|---|---|
+| `images/hotels/old-quarter-garden-2.jpg` | Hanoi Old Quarter Garden Hotel | Hanoi Old Quarter Garden Hotel.jpg |
+| `images/hotels/old-quarter-garden-3.jpg` | Hanoi Old Quarter Garden Hotel | Hanoi Old Quarter Garden Hotel 2.jpg |
+| `images/hotels/la-siesta-hanoi-2.jpg` | Hanoi La Siesta Hotel & Spa | Hanoi La Siesta Hotel & Spa.jpg |
+| `images/hotels/la-siesta-hanoi-3.jpg` | Hanoi La Siesta Hotel & Spa | Hanoi La Siesta Hotel & Spa 2.jpg |
+| `images/hotels/wyndham-legend-halong-2.jpg` | Wyndham Legend Halong | Wyndham Legend Halong.jpg |
+| `images/hotels/wyndham-legend-halong-3.jpg` | Wyndham Legend Halong | Wyndham Legend Halong 2.jpg |
+| `images/hotels/muong-thanh-quang-ninh-2.jpg` | Mường Thanh Luxury Quảng Ninh | Mường Thanh Luxury Quảng Ninh.jpg |
+| `images/hotels/muong-thanh-quang-ninh-3.jpg` | Mường Thanh Luxury Quảng Ninh | Mường Thanh Luxury Quảng Ninh 2.jpg |
+| `images/hotels/sapa-valley-view-2.jpg` | Sapa Valley View Homestay Hotel | Sapa Valley View Homestay Hotel.jpg |
+| `images/hotels/sapa-valley-view-3.jpg` | Sapa Valley View Homestay Hotel | Sapa Valley View Homestay Hotel 2.jpg |
+| `images/hotels/paos-sapa-2.jpg` | Pao's Sapa Leisure Hotel | Pao's Sapa Leisure Hotel 2.jpg |
+| `images/hotels/indochine-palace-hue-2.jpg` | Indochine Palace | Indochine Palace.jpg |
+| `images/hotels/indochine-palace-hue-3.jpg` | Indochine Palace | Indochine Palace 2.jpg |
+| `images/hotels/grand-mercure-danang-2.jpg` | Grand Mercure Danang | Grand Mercure Danang.jpg |
+| `images/hotels/grand-mercure-danang-3.jpg` | Grand Mercure Danang | Grand Mercure Danang 2.jpg |
+| `images/hotels/my-khe-ocean-breeze-2.jpg` | My Khe Ocean Breeze Hotel | My Khe Ocean Breeze Hotel.jpg |
+| `images/hotels/my-khe-ocean-breeze-3.jpg` | My Khe Ocean Breeze Hotel | My Khe Ocean Breeze Hotel 2.jpg |
+| `images/hotels/royal-hoi-an-2.jpg` | Hotel Royal Hoi An – MGallery | Hotel Royal Hoi An – MGallery.jpg |
+| `images/hotels/royal-hoi-an-3.jpg` | Hotel Royal Hoi An – MGallery | Hotel Royal Hoi An – MGallery 2.jpg |
+| `images/hotels/little-riverside-hoi-an-2.jpg` | Little Riverside Hoi An | Little Riverside Hoi An.jpg |
+| `images/hotels/little-riverside-hoi-an-3.jpg` | Little Riverside Hoi An | Little Riverside Hoi An 2.jpg |
+| `images/hotels/liberty-central-nha-trang-2.jpg` | Liberty Central Nha Trang | Liberty Central Nha Trang.jpg |
+| `images/hotels/liberty-central-nha-trang-3.jpg` | Liberty Central Nha Trang | Liberty Central Nha Trang 2.jpg |
+| `images/hotels/ladalat-hotel-2.jpg` | Ladalat Hotel | Ladalat Hotel.jpg |
+| `images/hotels/ladalat-hotel-3.jpg` | Ladalat Hotel | Ladalat Hotel 2.jpg |
+| `images/hotels/seashells-phu-quoc-2.jpg` | Seashells Phu Quoc Hotel & Spa | Seashells Phu Quoc Hotel & Spa.jpg |
+| `images/hotels/seashells-phu-quoc-3.jpg` | Seashells Phu Quoc Hotel & Spa | Seashells Phu Quoc Hotel & Spa 2.jpg |
+| `images/hotels/sonasea-phu-quoc-2.jpg` | Best Western Premier Sonasea Phu Quoc | Best Western Premier Sonasea Phu Quoc.jpg |
+| `images/hotels/sonasea-phu-quoc-3.jpg` | Best Western Premier Sonasea Phu Quoc | Best Western Premier Sonasea Phu Quoc 2.jpg |
+| `images/hotels/silk-path-hue-3.jpg` | Silk Path Grand Hue Hotel | Silk Path Grand Hue Hotel.jpg |
+| `images/hotels/sheraton-nha-trang-3.jpg` | Sheraton Nha Trang Hotel & Spa | Sheraton Nha Trang Hotel & Spa.jpg |
+| `images/hotels/intercontinental-nha-trang-3.jpg` | InterContinental Nha Trang | InterContinental Nha Trang.jpg |
+| `images/hotels/de-la-coupole-3.jpg` | Hotel de la Coupole – MGallery | Hotel de la Coupole – MGallery.jpg |
+| `images/hotels/novotel-ha-long-3.jpg` | Novotel Ha Long Bay | Novotel Ha Long Bay.jpg |
+| `images/hotels/paos-sapa-3.jpg` | Pao's Sapa Leisure Hotel | Pao's Sapa Leisure Hotel.jpg |
