@@ -2,8 +2,8 @@
    Karnel Travel Guide - gallery photos of hotels, restaurants and resorts
    Run after 05_place_images.sql. Adds up to 2 extra photos of the place
    itself to PlaceImages (the place's ImageUrl stays the main photo).
-   Most photos have free licences; some resort photos were supplied by the
-   project team. Add photos for the other places from the admin Edit page.
+   Most photos have free licences; some resort and restaurant photos were
+   supplied by the project team. Add photos for the other places from the admin Edit page.
    Safe to run many times: places are found by name, and a photo is only
    added when the place does not have that photo yet.
    The site runs this script automatically on start-up (Data/DatabaseSetup.cs).
@@ -20,7 +20,39 @@ SET NOCOUNT ON;
 -- photos added from the admin pages are never removed.
 DELETE FROM PlaceImages
 WHERE (ImageUrl LIKE N'/images/hotels/%-[23].jpg' OR ImageUrl LIKE N'/images/restaurants/%-[23].jpg' OR ImageUrl LIKE N'/images/resorts/%-[23].jpg')
-  AND ImageUrl NOT IN (N'/images/resorts/topas-ecolodge-3.jpg',
+  AND ImageUrl NOT IN (N'/images/restaurants/hong-hanh-3.jpg',
+    N'/images/restaurants/quan-hanh-3.jpg',
+    N'/images/restaurants/pho-thin-lo-duc-3.jpg',
+    N'/images/restaurants/lac-canh-3.jpg',
+    N'/images/restaurants/cuc-gach-quan-3.jpg',
+    N'/images/restaurants/cha-ca-thang-long-3.jpg',
+    N'/images/restaurants/bun-cha-dac-kim-3.jpg',
+    N'/images/restaurants/little-sapa-3.jpg',
+    N'/images/restaurants/hill-station-sapa-3.jpg',
+    N'/images/restaurants/nem-nuong-dang-van-quyen-3.jpg',
+    N'/images/restaurants/banh-can-nha-chung-2.jpg',
+    N'/images/restaurants/banh-can-nha-chung-3.jpg',
+    N'/images/restaurants/banh-xeo-ba-duong-2.jpg',
+    N'/images/restaurants/banh-xeo-ba-duong-3.jpg',
+    N'/images/restaurants/be-man-2.jpg',
+    N'/images/restaurants/be-man-3.jpg',
+    N'/images/restaurants/bun-cha-dac-kim-2.jpg',
+    N'/images/restaurants/bun-cha-huong-lien-2.jpg',
+    N'/images/restaurants/bun-cha-huong-lien-3.jpg',
+    N'/images/restaurants/bun-quay-kien-xay-2.jpg',
+    N'/images/restaurants/bun-quay-kien-xay-3.jpg',
+    N'/images/restaurants/hill-station-sapa-2.jpg',
+    N'/images/restaurants/hong-hanh-2.jpg',
+    N'/images/restaurants/little-sapa-2.jpg',
+    N'/images/restaurants/madam-thu-hue-2.jpg',
+    N'/images/restaurants/madam-thu-hue-3.jpg',
+    N'/images/restaurants/madame-lan-2.jpg',
+    N'/images/restaurants/madame-lan-3.jpg',
+    N'/images/restaurants/nem-nuong-dang-van-quyen-2.jpg',
+    N'/images/restaurants/quan-hanh-2.jpg',
+    N'/images/restaurants/xin-chao-2.jpg',
+    N'/images/restaurants/xin-chao-3.jpg',
+    N'/images/resorts/topas-ecolodge-3.jpg',
     N'/images/resorts/melia-ho-tram-3.jpg',
     N'/images/resorts/six-senses-ninh-van-3.jpg',
     N'/images/resorts/six-senses-ninh-van-2.jpg',
@@ -130,17 +162,49 @@ FROM (VALUES
     (N'Bánh Mì Phượng', N'/images/restaurants/banh-mi-phuong-2.jpg', 1),
     (N'Bánh Mì Phượng', N'/images/restaurants/banh-mi-phuong-3.jpg', 2),
     (N'Chả Cá Thăng Long', N'/images/restaurants/cha-ca-thang-long-2.jpg', 1),
+    (N'Chả Cá Thăng Long', N'/images/restaurants/cha-ca-thang-long-3.jpg', 2),
     (N'Cục Gạch Quán', N'/images/restaurants/cuc-gach-quan-2.jpg', 1),
+    (N'Cục Gạch Quán', N'/images/restaurants/cuc-gach-quan-3.jpg', 2),
     (N'Le Rabelais', N'/images/restaurants/le-rabelais-2.jpg', 1),
     (N'Le Rabelais', N'/images/restaurants/le-rabelais-3.jpg', 2),
     (N'Lạc Cảnh', N'/images/restaurants/lac-canh-2.jpg', 1),
+    (N'Lạc Cảnh', N'/images/restaurants/lac-canh-3.jpg', 2),
     (N'Morning Glory', N'/images/restaurants/morning-glory-2.jpg', 1),
     (N'Morning Glory', N'/images/restaurants/morning-glory-3.jpg', 2),
     (N'Phở Hòa Pasteur', N'/images/restaurants/pho-hoa-pasteur-2.jpg', 1),
     (N'Phở Hòa Pasteur', N'/images/restaurants/pho-hoa-pasteur-3.jpg', 2),
     (N'Phở Thìn Lò Đúc', N'/images/restaurants/pho-thin-lo-duc-2.jpg', 1),
+    (N'Phở Thìn Lò Đúc', N'/images/restaurants/pho-thin-lo-duc-3.jpg', 2),
     (N'Pizza 4P''s Bến Thành', N'/images/restaurants/pizza-4ps-2.jpg', 1),
-    (N'Pizza 4P''s Bến Thành', N'/images/restaurants/pizza-4ps-3.jpg', 2)
+    (N'Pizza 4P''s Bến Thành', N'/images/restaurants/pizza-4ps-3.jpg', 2),
+    (N'Bánh Căn Nhà Chung', N'/images/restaurants/banh-can-nha-chung-2.jpg', 1),
+    (N'Bánh Căn Nhà Chung', N'/images/restaurants/banh-can-nha-chung-3.jpg', 2),
+    (N'Bánh Xèo Bà Dưỡng', N'/images/restaurants/banh-xeo-ba-duong-2.jpg', 1),
+    (N'Bánh Xèo Bà Dưỡng', N'/images/restaurants/banh-xeo-ba-duong-3.jpg', 2),
+    (N'Bé Mặn', N'/images/restaurants/be-man-2.jpg', 1),
+    (N'Bé Mặn', N'/images/restaurants/be-man-3.jpg', 2),
+    (N'Bún Chả Đắc Kim', N'/images/restaurants/bun-cha-dac-kim-2.jpg', 1),
+    (N'Bún Chả Đắc Kim', N'/images/restaurants/bun-cha-dac-kim-3.jpg', 2),
+    (N'Bún Chả Hương Liên', N'/images/restaurants/bun-cha-huong-lien-2.jpg', 1),
+    (N'Bún Chả Hương Liên', N'/images/restaurants/bun-cha-huong-lien-3.jpg', 2),
+    (N'Bún Quậy Kiến Xây', N'/images/restaurants/bun-quay-kien-xay-2.jpg', 1),
+    (N'Bún Quậy Kiến Xây', N'/images/restaurants/bun-quay-kien-xay-3.jpg', 2),
+    (N'Hill Station Signature Restaurant', N'/images/restaurants/hill-station-sapa-2.jpg', 1),
+    (N'Hill Station Signature Restaurant', N'/images/restaurants/hill-station-sapa-3.jpg', 2),
+    (N'Hồng Hạnh Seafood', N'/images/restaurants/hong-hanh-2.jpg', 1),
+    (N'Hồng Hạnh Seafood', N'/images/restaurants/hong-hanh-3.jpg', 2),
+    (N'Little Sapa', N'/images/restaurants/little-sapa-2.jpg', 1),
+    (N'Little Sapa', N'/images/restaurants/little-sapa-3.jpg', 2),
+    (N'Madam Thu', N'/images/restaurants/madam-thu-hue-2.jpg', 1),
+    (N'Madam Thu', N'/images/restaurants/madam-thu-hue-3.jpg', 2),
+    (N'Madame Lân', N'/images/restaurants/madame-lan-2.jpg', 1),
+    (N'Madame Lân', N'/images/restaurants/madame-lan-3.jpg', 2),
+    (N'Nem Nướng Đặng Văn Quyên', N'/images/restaurants/nem-nuong-dang-van-quyen-2.jpg', 1),
+    (N'Nem Nướng Đặng Văn Quyên', N'/images/restaurants/nem-nuong-dang-van-quyen-3.jpg', 2),
+    (N'Quán Hạnh', N'/images/restaurants/quan-hanh-2.jpg', 1),
+    (N'Quán Hạnh', N'/images/restaurants/quan-hanh-3.jpg', 2),
+    (N'Xin Chào Seafood', N'/images/restaurants/xin-chao-2.jpg', 1),
+    (N'Xin Chào Seafood', N'/images/restaurants/xin-chao-3.jpg', 2)
 ) AS v(Name, ImageUrl, SortOrder)
 JOIN Restaurants p ON p.Name = v.Name
 WHERE NOT EXISTS (SELECT 1 FROM PlaceImages x WHERE x.PlaceType = N'Restaurant' AND x.PlaceId = p.RestaurantId AND x.ImageUrl = v.ImageUrl);

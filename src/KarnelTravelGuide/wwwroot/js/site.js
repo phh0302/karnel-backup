@@ -12,17 +12,45 @@ document.addEventListener("error", function (e) {
     }
 }, true); // capture phase: image error events do not bubble
 
-// Detail page gallery: a click on a small photo shows it in the big frame (#ktMainPhoto).
-document.addEventListener("click", function (e) {
-    var thumb = e.target.closest ? e.target.closest(".kt-thumb") : null;
+// Detail page gallery: small photos (.kt-thumb) and the arrows over the big photo (#ktMainPhoto)
+// choose which photo is shown; the left / right arrow keys work too. The arrows wrap around.
+function ktShowPhoto(index) {
+    var thumbs = document.querySelectorAll(".kt-thumb");
     var main = document.getElementById("ktMainPhoto");
-    if (!thumb || !main) return;
+    if (!main || thumbs.length === 0) return;
+    index = (index + thumbs.length) % thumbs.length;
     delete main.dataset.fallback;                // allow the placeholder swap again for the new photo
-    main.src = thumb.dataset.photo;
-    document.querySelectorAll(".kt-thumb").forEach(function (t) {
-        t.classList.toggle("active", t === thumb);
-        t.setAttribute("aria-pressed", t === thumb ? "true" : "false");
+    main.src = thumbs[index].dataset.photo;
+    thumbs.forEach(function (t, i) {
+        t.classList.toggle("active", i === index);
+        t.setAttribute("aria-pressed", i === index ? "true" : "false");
     });
+    var count = document.querySelector(".kt-photo-count");
+    if (count) count.textContent = (index + 1) + " / " + thumbs.length;
+}
+
+function ktCurrentPhoto() {
+    var thumbs = Array.prototype.slice.call(document.querySelectorAll(".kt-thumb"));
+    return Math.max(0, thumbs.findIndex(function (t) { return t.classList.contains("active"); }));
+}
+
+document.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    var thumb = e.target.closest(".kt-thumb");
+    if (thumb) {
+        ktShowPhoto(Array.prototype.indexOf.call(document.querySelectorAll(".kt-thumb"), thumb));
+        return;
+    }
+    var arrow = e.target.closest(".kt-photo-nav");
+    if (arrow) ktShowPhoto(ktCurrentPhoto() + Number(arrow.dataset.step));
+});
+
+document.addEventListener("keydown", function (e) {
+    if (!document.querySelector(".kt-photo-nav")) return;
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable) return;
+    if (e.key === "ArrowLeft") ktShowPhoto(ktCurrentPhoto() - 1);
+    else if (e.key === "ArrowRight") ktShowPhoto(ktCurrentPhoto() + 1);
 });
 
 

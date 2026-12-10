@@ -38,7 +38,16 @@
                 @{
                     var mainPhoto = Model.Gallery.FirstOrDefault() ?? Model.ImageUrl;
                 }
-                <img id="ktMainPhoto" class="kt-img kt-detail-img" src="@(string.IsNullOrEmpty(mainPhoto) ? "/images/placeholder.svg" : mainPhoto)" alt="@Model.Title" />
+                <div class="kt-photo-frame">
+                    <img id="ktMainPhoto" class="kt-img kt-detail-img" src="@(string.IsNullOrEmpty(mainPhoto) ? "/images/placeholder.svg" : mainPhoto)" alt="@Model.Title" />
+                    @if (Model.Gallery.Count > 1)
+                    {
+                        @* Previous / next arrows and a photo counter over the big photo (wwwroot/js/site.js) *@
+                        <button type="button" class="kt-photo-nav kt-photo-prev" data-step="-1" aria-label="Previous photo">&#8249;</button>
+                        <button type="button" class="kt-photo-nav kt-photo-next" data-step="1" aria-label="Next photo">&#8250;</button>
+                        <span class="kt-photo-count" aria-live="polite">1 / @Model.Gallery.Count</span>
+                    }
+                </div>
                 @if (Model.Gallery.Count > 1)
                 {
                     @* Photo gallery: clicking a small photo shows it in the big frame (wwwroot/js/site.js) *@

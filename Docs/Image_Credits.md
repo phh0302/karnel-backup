@@ -121,3 +121,42 @@ These gallery photos were collected by the project team (Ha Pham, 10/12/2026) fo
 | `images/resorts/fusion-phu-quoc-2.jpg` | Fusion Resort Phu Quoc | Fusion Resort Phu Quoc.jpg |
 | `images/resorts/fusion-phu-quoc-3.jpg` | Fusion Resort Phu Quoc | Fusion Resort Phu Quoc 2.jpg |
 | `images/resorts/topas-ecolodge-3.jpg` | Topas Ecolodge | Topas Ecolodge.jpg |
+
+### Restaurant photos supplied by the project team
+
+Collected by the project team (Ha Pham, 10/12/2026) for this school project. Their original source and licence were not recorded; check them, or replace them with your own photos, before the site is published or used commercially.
+
+| Image | Place | Original file name |
+|---|---|---|
+| `images/restaurants/banh-can-nha-chung-2.jpg` | Bánh Căn Nhà Chung | Bánh Căn Nhà Chung.jpg |
+| `images/restaurants/banh-can-nha-chung-3.jpg` | Bánh Căn Nhà Chung | Bánh Căn Nhà Chung 2.jpg |
+| `images/restaurants/banh-xeo-ba-duong-2.jpg` | Bánh Xèo Bà Dưỡng | Bánh Xèo Bà Dưỡng.jpg |
+| `images/restaurants/banh-xeo-ba-duong-3.jpg` | Bánh Xèo Bà Dưỡng | Bánh Xèo Bà Dưỡng 2.jpg |
+| `images/restaurants/be-man-2.jpg` | Bé Mặn | Bé Mặn.jpg |
+| `images/restaurants/be-man-3.jpg` | Bé Mặn | Bé Mặn 2.jpg |
+| `images/restaurants/bun-cha-dac-kim-2.jpg` | Bún Chả Đắc Kim | Bún Chả Đắc Kim.jpg |
+| `images/restaurants/bun-cha-huong-lien-2.jpg` | Bún Chả Hương Liên | Bún Chả Hương Liên.jpg |
+| `images/restaurants/bun-cha-huong-lien-3.jpg` | Bún Chả Hương Liên | Bún Chả Hương Liên 2.jpg |
+| `images/restaurants/bun-quay-kien-xay-2.jpg` | Bún Quậy Kiến Xây | Bún Quậy Kiến Xây.jpg |
+| `images/restaurants/bun-quay-kien-xay-3.jpg` | Bún Quậy Kiến Xây | Bún Quậy Kiến Xây 2.jpg |
+| `images/restaurants/hill-station-sapa-2.jpg` | Hill Station Signature Restaurant | Hill Station Signature Restaurant.jpg |
+| `images/restaurants/hill-station-sapa-3.jpg` | Hill Station Signature Restaurant | Hill Station Signature Restaurant 2.jpg |
+| `images/restaurants/hong-hanh-2.jpg` | Hồng Hạnh Seafood | Hồng Hạnh Seafood.jpg |
+| `images/restaurants/little-sapa-2.jpg` | Little Sapa | Little Sapa 2.jpg |
+| `images/restaurants/little-sapa-3.jpg` | Little Sapa | Little Sapa.jpg (sign shows the restaurant's former name, Little Vietnam Restaurant) |
+| `images/restaurants/madam-thu-hue-2.jpg` | Madam Thu | Madam Thu.jpg |
+| `images/restaurants/madam-thu-hue-3.jpg` | Madam Thu | Madam Thu 2.jpg |
+| `images/restaurants/madame-lan-2.jpg` | Madame Lân | Madame Lân.jpg |
+| `images/restaurants/madame-lan-3.jpg` | Madame Lân | Madame Lân 2.jpg |
+| `images/restaurants/nem-nuong-dang-van-quyen-2.jpg` | Nem Nướng Đặng Văn Quyên | Nem Nướng Đặng Văn Quyên.jpg |
+| `images/restaurants/nem-nuong-dang-van-quyen-3.jpg` | Nem Nướng Đặng Văn Quyên | Nem Nướng Đặng Văn Quyên 2.jpg (shows the restaurant's own phone number) |
+| `images/restaurants/quan-hanh-2.jpg` | Quán Hạnh | Quán Hạnh.jpg |
+| `images/restaurants/xin-chao-2.jpg` | Xin Chào Seafood | Xin Chào Seafood.jpg |
+| `images/restaurants/xin-chao-3.jpg` | Xin Chào Seafood | Xin Chào Seafood 2.jpg |
+| `images/restaurants/bun-cha-dac-kim-3.jpg` | Bún Chả Đắc Kim | Bún Chả Đắc Kim,.jpg |
+| `images/restaurants/cha-ca-thang-long-3.jpg` | Chả Cá Thăng Long | Chả Cá Thăng Long 2.jpg |
+| `images/restaurants/cuc-gach-quan-3.jpg` | Cục Gạch Quán | Cục Gạch Quán.jpg |
+| `images/restaurants/lac-canh-3.jpg` | Lạc Cảnh | Lạc Cảnh.jpg |
+| `images/restaurants/pho-thin-lo-duc-3.jpg` | Phở Thìn Lò Đúc | Phở Thìn Lò Đúc.jpg |
+| `images/restaurants/quan-hanh-3.jpg` | Quán Hạnh | Quán Hạnh 2.jpg |
+| `images/restaurants/hong-hanh-3.jpg` | Hồng Hạnh Seafood | Hồng Hạnh Seafood 2.jpg |
