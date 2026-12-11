@@ -1,9 +1,11 @@
 @model List<Feedback>
-@* Feedback from the Contact Us page. Low ratings (1-2 stars) not handled yet come first with a red border;
+@* Feedback from the Contact Us page, filtered by tab and by number of stars. Low ratings (1-2 stars) not handled yet come first with a red border;
    each card can be marked as read or answered by email (the reply is kept and shown under the feedback). *@
 @{
     ViewData["Title"] = "Feedback";
     var filter = ViewBag.Filter as string;
+    var stars = ViewBag.Stars as int?;
+    var starCounts = ViewBag.StarCounts as Dictionary<int, int> ?? new();
     int max = KarnelTravelGuide.Areas.Admin.Controllers.FeedbacksController.MaxReplyLength;
     int min = KarnelTravelGuide.Areas.Admin.Controllers.FeedbacksController.MinReplyLength;
 }
@@ -16,6 +18,18 @@ Reply by email to answer the customer; the reply is saved and the feedback is ma
     <li class="nav-item"><a class="nav-link @(filter == "unread" ? "active" : "")" asp-action="Index" asp-route-filter="unread">Unread (@ViewBag.UnreadCount)</a></li>
     <li class="nav-item"><a class="nav-link @(filter == "low" ? "active" : "")" asp-action="Index" asp-route-filter="low">Low rating, 1–@Feedback.LowRating ★ (@ViewBag.LowCount)</a></li>
 </ul>
+
+@* Star filter: works together with the tab above *@
+<div class="kt-star-filter mb-3" role="group" aria-label="Filter by number of stars">
+    <span class="small kt-muted me-1">Stars:</span>
+    <a class="btn btn-sm @(stars == null ? "btn-primary" : "btn-outline-primary")" asp-action="Index" asp-route-filter="@filter">Any</a>
+    @for (int s = 1; s <= 5; s++)
+    {
+        int n = starCounts.TryGetValue(s, out var c) ? c : 0;
+        <a class="btn btn-sm @(stars == s ? "btn-primary" : "btn-outline-primary") @(s <= Feedback.LowRating ? "kt-star-low" : "")"
+           asp-action="Index" asp-route-filter="@filter" asp-route-stars="@s" aria-pressed="@(stars == s ? "true" : "false")">@s ★ <span class="opacity-75">(@n)</span></a>
+    }
+</div>
 
 @if (!Model.Any())
 {
@@ -51,7 +65,7 @@ else
                     <span class="kt-muted">@f.Customer?.FullName · @f.Customer?.Email · @f.Customer?.Phone</span>
                     @if (!f.IsRead)
                     {
-                        <form asp-action="MarkRead" asp-route-id="@f.FeedbackId" asp-route-filter="@filter" method="post">
+                        <form asp-action="MarkRead" asp-route-id="@f.FeedbackId" asp-route-filter="@filter" asp-route-stars="@stars" method="post">
                             <button type="submit" class="btn btn-sm btn-outline-primary">Mark as read</button>
                         </form>
                     }
@@ -68,7 +82,7 @@ else
                 @* Reply form: open straight away for feedback that needs attention *@
                 <details class="mt-3" open="@f.NeedsAttention">
                     <summary class="small fw-semibold">@(f.RepliedAt == null ? "Reply by email" : "Send another reply")</summary>
-                    <form asp-action="Reply" asp-route-id="@f.FeedbackId" asp-route-filter="@filter" method="post" class="mt-2">
+                    <form asp-action="Reply" asp-route-id="@f.FeedbackId" asp-route-filter="@filter" asp-route-stars="@stars" method="post" class="mt-2">
                         <label class="form-label small" for="reply-@f.FeedbackId">Reply to @f.Customer?.Email</label>
                         <textarea id="reply-@f.FeedbackId" name="reply" rows="3" required minlength="@min" maxlength="@max" class="form-control mb-2"
                                   placeholder="Thank the customer, explain what you will do, offer a call back…"></textarea>

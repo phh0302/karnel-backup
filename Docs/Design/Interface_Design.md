@@ -82,7 +82,7 @@ Fields marked *type* appear only for that type of business.
 | Places (6 types) | `/Admin/{Hotels\|Restaurants\|Resorts\|TouristSpots\|Transports\|Packages}` | `Index`, `Create`, `Edit`, `Delete` | Table, add/edit form, delete confirmation page. The hotel, restaurant and resort Add form takes up to 10 photos at once |
 | Photos | `/Admin/PlaceImages/{Add\|MakeMain\|Move\|Delete}` (POST) | `PlaceImagesController` | Photos panel on the hotel, restaurant and resort Edit pages (Algorithm A9) |
 | Bookings | `/Admin/Bookings` | `Index`, `UpdateStatus` | Filter by status; status buttons follow Algorithm A8; Contacted emails the customer |
-| Feedback | `/Admin/Feedbacks?filter=unread\|low` | `Index`, `MarkRead`, `Reply` | Low ratings not read yet first, red border and "Needs attention"; filter All / Unread / Low rating; reply by email (saved and shown under the feedback, Algorithm A12) |
+| Feedback | `/Admin/Feedbacks?filter=unread\|low&stars=1..5` | `Index`, `MarkRead`, `Reply` | Low ratings not read yet first, red border and "Needs attention"; filter All / Unread / Low rating, and by 1–5 stars (buttons show how many); reply by email (saved and shown under the feedback, Algorithm A12) |
 | Business requests | `/Admin/BusinessListings?status=Pending` | `Index`, `Details`, `Approve`, `Reject`, `Delete` | Filter by status; request page with photos and owner; Approve publishes the place, Reject needs a reason (Algorithm A11); a reviewed request can be deleted (the photos of a rejected one are deleted too) |
 | Logout | `/Admin/Account/Logout` (POST) | `AccountController.Logout` | Clears the cookie |
 

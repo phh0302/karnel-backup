@@ -2,7 +2,9 @@ using KarnelTravelGuide.Data;
 using KarnelTravelGuide.Helpers;
 using KarnelTravelGuide.Models;
 using KarnelTravelGuide.Models.Entities;
+using KarnelTravelGuide.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 using Microsoft.EntityFrameworkCore;
 
 namespace KarnelTravelGuide.Controllers;
@@ -15,7 +17,20 @@ public class ContactController : Controller
 {
     private readonly KarnelDbContext _db;
 
-    public ContactController(KarnelDbContext db) => _db = db;
+    private readonly IEmailSender _email;
+    private readonly EmailSettings _mail;
+    private readonly IConfiguration _config;
+    private readonly ILogger<ContactController> _logger;
+
+    public ContactController(KarnelDbContext db, IEmailSender email, IOptions<EmailSettings> mail,
+        IConfiguration config, ILogger<ContactController> logger)
+    {
+        _db = db;
+        _email = email;
+        _mail = mail.Value;
+        _config = config;
+        _logger = logger;
+    }
 
     // GET /Contact?serviceType=Hotel&serviceId=7
     // The optional parameters come from the "Book" buttons and pre-fill the form.
@@ -97,15 +112,20 @@ public class ContactController : Controller
         }
 
         var customer = await FindOrCreateCustomer(form.FullName, form.Email, form.Phone);
-        _db.Feedbacks.Add(new Feedback
+        var feedback = new Feedback
         {
             CustomerId = customer.CustomerId,
             Rating = form.Rating,
             Subject = string.IsNullOrWhiteSpace(form.Subject) ? null : form.Subject.Trim(),
             Message = form.Message.Trim(),
             IsRead = false
-        });
+        };
+        _db.Feedbacks.Add(feedback);
         await _db.SaveChangesAsync();
+
+        // A low rating (1-2 stars) is emailed to staff straight away so it is handled quickly (FR-69)
+        if (feedback.Rating <= Feedback.LowRating)
+            await SendLowRatingAlert(feedback, customer);
 
         TempData["Thanks"] = $"Thank you for your feedback, {customer.FullName}. It helps us improve Karnel Travels.";
         return RedirectToAction(nameof(Thanks));
@@ -123,6 +143,25 @@ public class ContactController : Controller
     // ------------------------------------------------------------------
     // Helpers
     // ------------------------------------------------------------------
+
+    /// <summary>
+    /// Emails staff about a new 1-2 star feedback. The feedback is already saved, so a mail
+    /// problem is only logged; the customer still sees the thank-you page.
+    /// </summary>
+    private async Task SendLowRatingAlert(Feedback feedback, Customer customer)
+    {
+        try
+        {
+            feedback.Customer = customer;
+            string link = Url.Action("Index", "Feedbacks", new { area = "Admin", filter = "low" }, Request.Scheme)!;
+            var (subject, html) = FeedbackEmails.LowRatingAlert(feedback, link, _config);
+            await _email.SendAsync(_mail.StaffRecipient(), "Karnel Travels staff", subject, html);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Could not email staff about low-rated feedback {FeedbackId}", feedback.FeedbackId);
+        }
+    }
 
     /// <summary>Builds the list for the "Service" drop-down: every bookable item with its type.</summary>
     private async Task<List<ServiceOption>> LoadServices()

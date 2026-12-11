@@ -261,3 +261,5 @@ a.kt-stat:focus-visible { outline: 3px solid var(--kt-accent); outline-offset: 2
 .kt-feedback-reply { background: var(--kt-primary-soft); border-left: 3px solid var(--kt-primary); border-radius: 6px; padding: 10px 14px; }
 .kt-stat.kt-stat-alert b { color: var(--kt-danger); }
 .kt-stat.kt-stat-alert { border-color: var(--kt-danger); }
+.kt-star-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.kt-star-filter .kt-star-low:not(.btn-primary) { color: var(--kt-danger); border-color: var(--kt-danger); }

@@ -77,6 +77,8 @@ The site emails customers when a booking is confirmed, and owners when their "Li
 }
 ```
 
+Add `"StaffAddress": "you@example.com"` to the same `Email` section to choose where staff alerts go (a new 1–2 star feedback); without it they go to the `Username` mailbox.
+
 For Gmail, turn on 2-Step Verification and create an **App password** in your Google account; the normal password does not work. Restart the site after changing the file.
 
 ## 8. Login credentials

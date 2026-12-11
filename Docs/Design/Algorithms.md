@@ -9,13 +9,13 @@ These algorithms describe the logic behind each feature in the Customer Requirem
 | A3 | Search hotels, restaurants and resorts | FR-31 |
 | A4 | Advanced search | FR-33, FR-34 |
 | A5 | Place an order (booking) | FR-50, FR-51, FR-53, FR-54 |
-| A6 | Send feedback | FR-52, FR-53, FR-54 |
+| A6 | Send feedback | FR-52, FR-53, FR-54, FR-69 |
 | A7 | Admin login | FR-60 |
 | A8 | Update booking status (and email the confirmation) | FR-62, FR-57 |
 | A9 | Add photos to a place | FR-64, FR-49 |
 | A10 | Send a "List your business" request | FR-70 – FR-74 |
 | A11 | Approve or reject a listing request | FR-66 |
-| A12 | Handle feedback: order, low ratings, reply | FR-63, FR-67, FR-68 |
+| A12 | Handle feedback: order, filters, low-rating alert, reply | FR-63, FR-67 – FR-69 |
 
 ---
 
@@ -177,6 +177,7 @@ BEGIN
 
   customer ← find or create by email (A5 step 4)
   INSERT INTO Feedbacks (customer.CustomerId, rating, subject, message, IsRead = 0)
+  IF rating <= 2 THEN email staff about the low rating (A12); a mail problem is only logged
   DISPLAY "Thank you for your feedback."
 END
 ```
@@ -316,9 +317,9 @@ END
 
 **Delete a request:** only an Approved or Rejected request can be deleted. For a Rejected request the uploaded photos are deleted as well; an Approved request's photos are kept because the new place uses them.
 
-## A12. Handle feedback: order, low ratings, reply
+## A12. Handle feedback: order, filters, low-rating alert, reply
 
-**Input:** filter (all, unread, low) for the list; feedbackId and reply text for a reply · **Output:** the ordered list; a reply emailed and saved
+**Input:** filter (all, unread, low) and stars (1–5, optional) for the list; feedbackId and reply text for a reply · **Output:** the ordered list; a reply emailed and saved
 
 A feedback is **low** when Rating ≤ 2. It **needs attention** when it is low and IsRead = 0.
 
@@ -328,10 +329,18 @@ BEGIN
   rows ← SELECT FROM Feedbacks JOIN Customers
   IF filter = 'unread' THEN keep rows WHERE IsRead = 0
   IF filter = 'low'    THEN keep rows WHERE Rating <= 2
+  IF stars is 1..5     THEN keep rows WHERE Rating = stars      // star buttons show the count per rating in the chosen tab
   ORDER BY  (0 IF IsRead = 0 AND Rating <= 2, 1 IF IsRead = 0, ELSE 2),  CreatedAt DESC
   show "Needs attention" and a red border on rows with IsRead = 0 AND Rating <= 2,
        and open their reply form straight away
 END
+
+// Alert to staff (in A6, right after a feedback is saved)
+IF feedback.Rating <= 2 THEN
+    send email TO Email:StaffAddress (or the SMTP account, or the From address when neither is set):
+         rating, subject, message, customer name, email and phone, link to /Admin/Feedbacks?filter=low
+    IF sending fails THEN only log it; the customer still sees the thank-you page
+END IF
 
 // Dashboard tiles
 lowWaiting ← COUNT Feedbacks WHERE IsRead = 0 AND Rating <= 2          // red tile when > 0

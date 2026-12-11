@@ -15,4 +15,16 @@ public class EmailSettings
     public string? Username { get; set; }
     public string? Password { get; set; }
     public string PickupFolder { get; set; } = "App_Data/OutgoingMail";
+
+    /// <summary>Where staff alerts go (for example a new 1-2 star feedback). Optional.</summary>
+    public string? StaffAddress { get; set; }
+
+    /// <summary>
+    /// The address for staff alerts: StaffAddress when it is set, otherwise the SMTP account
+    /// (Username, the mailbox the site sends from), otherwise FromAddress.
+    /// </summary>
+    public string StaffRecipient() =>
+        !string.IsNullOrWhiteSpace(StaffAddress) ? StaffAddress.Trim()
+        : !string.IsNullOrWhiteSpace(Username) && Username.Contains('@') ? Username.Trim()
+        : FromAddress;
 }

@@ -137,8 +137,9 @@ Each requirement traces to the numbered client requirement (CR) in the assignmen
 | FR-64 | Add several photos at once to a hotel, restaurant or resort (also on the Add form); choose the main photo, change the order and delete photos | Team |
 | FR-65 | Each count on the dashboard links to the matching admin page | Team |
 | FR-66 | Review "List your business" requests: approve (the place is published with the owner's photos) or reject with a reason; the owner is emailed either way | Team |
-| FR-67 | Feedback rated 1–2 stars that nobody has read yet is listed first and highlighted ("Needs attention"); the feedback list can be filtered to unread or low ratings; the dashboard shows how many low ratings are waiting and the average rating of the last 30 days | Team |
+| FR-67 | Feedback rated 1–2 stars that nobody has read yet is listed first and highlighted ("Needs attention"); the feedback list can be filtered to unread or low ratings and by number of stars (1–5); the dashboard shows how many low ratings are waiting and the average rating of the last 30 days | Team |
 | FR-68 | Staff answer a feedback by email from the admin Feedback page; the reply is saved with its date and the feedback is marked as read | Team |
+| FR-69 | When a customer sends a 1–2 star feedback, staff receive an email at once with the rating, the message, the customer's contact details and a link to the admin page | Team |
 
 ### 6.8 List your business
 

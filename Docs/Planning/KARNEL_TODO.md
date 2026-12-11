@@ -88,6 +88,7 @@
 - [x] Trang **List your business** cho chủ cơ sở + mục **Business requests** để admin duyệt/từ chối (FR-66, FR-70 → FR-74)
 - [x] Chạy test UT-102 → UT-108 cho List your business (đạt hết; sửa link trang chi tiết sau khi duyệt)
 - [x] Feedback thấp (1–2 sao) được xếp đầu, ô cảnh báo trên Dashboard, trả lời khách qua email (FR-67, FR-68; UT-111 → UT-113)
+- [x] Lọc feedback theo số sao; email báo nhân viên khi có feedback 1–2 sao (FR-67, FR-69; UT-114 đạt, UT-115 chờ xác nhận email)
 - [x] Vẽ lại ERD (14 bảng) và cập nhật CRS, PRD, Algorithms, Interface Design, Sitemap, GUI Standards, Database Design, Setup Guide, README
 
 ---
