@@ -47,9 +47,9 @@ The Actual column uses the dates of the Git commits for each phase (see `git log
 | Search | 13 | 13 | 0 | – |
 | Information | 8 | 8 | 0 | – |
 | Contact Us | 12 | 12 | 0 | – |
-| Admin (incl. photos, List your business and feedback) | 33 | 32 | 0 | UT-93 (login page links), UT-106 (link after approval) |
+| Admin (incl. photos, List your business and feedback) | 33 | 33 | 0 | UT-93 (login page links), UT-106 (link after approval) |
 | Code standards | 2 | 2 | 0 | UT-95 (missing comments) |
-| **Total** | **79** | **78** | **0** | UT-115: email arrival still to confirm |
+| **Total** | **79** | **79** | **0** | – (UT-115 alert email confirmed in the staff mailbox on 16/12) |
 
 ## 4. Issues and decisions
 
