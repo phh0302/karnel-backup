@@ -70,6 +70,14 @@ public class BookingsController : Controller
             return RedirectToAction(nameof(Index), new { status = returnStatus });
         }
 
+        // The hotel, restaurant, resort, route or package may have been deleted after the booking
+        // was made: do not confirm (and email) a booking for something that no longer exists
+        if (newStatus == "Contacted" && !await ServiceExists(booking))
+        {
+            TempData["Error"] = $"Booking #{id} cannot be confirmed: its {booking.ServiceType.ToLower()} no longer exists. Please cancel it and contact the customer.";
+            return RedirectToAction(nameof(Index), new { status = returnStatus });
+        }
+
         // One transaction: availability and status change together or not at all
         await using var tx = await _db.Database.BeginTransactionAsync();
 
@@ -128,6 +136,17 @@ public class BookingsController : Controller
             TempData["Error"] = $"Booking #{booking.BookingId} is confirmed, but the email to {customer.Email} could not be sent: {ex.Message}";
         }
     }
+
+    /// <summary>True when the booked service is still in the database.</summary>
+    private async Task<bool> ServiceExists(Booking b) => b.ServiceType switch
+    {
+        "Hotel" => await _db.Hotels.AnyAsync(x => x.HotelId == b.ServiceId),
+        "Restaurant" => await _db.Restaurants.AnyAsync(x => x.RestaurantId == b.ServiceId),
+        "Resort" => await _db.Resorts.AnyAsync(x => x.ResortId == b.ServiceId),
+        "Transport" => await _db.Transports.AnyAsync(x => x.TransportId == b.ServiceId),
+        "Package" => await _db.Packages.AnyAsync(x => x.PackageId == b.ServiceId),
+        _ => false
+    };
 
     /// <summary>
     /// Adds (direction +1) or removes (direction -1) the booked amount from the service's availability.

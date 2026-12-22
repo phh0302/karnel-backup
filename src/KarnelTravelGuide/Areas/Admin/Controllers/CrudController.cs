@@ -42,6 +42,21 @@ public abstract class CrudController<T> : Controller where T : class, new()
     /// <summary>Removes rows that belong to the item but have no foreign key (e.g. its photos). Runs before the delete.</summary>
     protected virtual Task BeforeDeleteAsync(T item) => Task.CompletedTask;
 
+    /// <summary>Returns a reason when the row must not be deleted yet (for example open bookings), otherwise null.</summary>
+    protected virtual Task<string?> CannotDeleteAsync(T item) => Task.FromResult<string?>(null);
+
+    /// <summary>
+    /// Bookings have no foreign key to the service, so the database would let a booked hotel be
+    /// deleted. Refuse while bookings for it are still New or Contacted.
+    /// </summary>
+    protected async Task<string?> OpenBookingsReason(string serviceType, int serviceId, string name)
+    {
+        int open = await Db.Bookings.CountAsync(b => b.ServiceType == serviceType && b.ServiceId == serviceId
+                                                     && (b.Status == "New" || b.Status == "Contacted"));
+        return open == 0 ? null
+            : $"\"{name}\" has {open} open booking(s) (New or Contacted). Complete or cancel them before deleting it.";
+    }
+
     /// <summary>Fills drop-down lists used by the form. By default: the list of locations.</summary>
     protected virtual async Task LoadLists()
     {
@@ -136,6 +151,12 @@ public abstract class CrudController<T> : Controller where T : class, new()
         var item = await Db.Set<T>().FindAsync(id);
         if (item == null) return NotFound();
         var name = NameOf(item);
+        var reason = await CannotDeleteAsync(item);
+        if (reason != null)
+        {
+            TempData["Error"] = reason;
+            return RedirectToAction(nameof(Index));
+        }
         try
         {
             await BeforeDeleteAsync(item);

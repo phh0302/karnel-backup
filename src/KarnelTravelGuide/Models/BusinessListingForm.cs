@@ -19,6 +19,7 @@ public class BusinessListingForm
     [Display(Name = "Business name")]
     [Required(ErrorMessage = "Please enter the name of your business.")]
     [StringLength(150, MinimumLength = 2, ErrorMessage = "The name must be 2 to 150 characters.")]
+    [RegularExpression(InputRules.OneLine, ErrorMessage = "Please write the name on one line.")]
     public string Name { get; set; } = "";
 
     [Display(Name = "City")]
@@ -28,6 +29,7 @@ public class BusinessListingForm
     [Display(Name = "Address")]
     [Required(ErrorMessage = "Please enter the address.")]
     [StringLength(250, ErrorMessage = "The address can be at most 250 characters.")]
+    [RegularExpression(InputRules.OneLine, ErrorMessage = "Please write the address on one line.")]
     public string Address { get; set; } = "";
 
     [Display(Name = "Business phone")]
@@ -75,11 +77,13 @@ public class BusinessListingForm
     [Display(Name = "Your full name")]
     [Required(ErrorMessage = "Please enter your full name.")]
     [StringLength(100, MinimumLength = 2, ErrorMessage = "Please enter your full name.")]
+    [RegularExpression(InputRules.OneLine, ErrorMessage = "Please enter your full name on one line.")]
     public string OwnerName { get; set; } = "";
 
     [Display(Name = "Your email")]
     [Required(ErrorMessage = "Please enter a valid email address.")]
     [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
+    [RegularExpression(InputRules.Email, ErrorMessage = "Please enter a valid email address.")]
     [StringLength(150)]
     public string OwnerEmail { get; set; } = "";
 

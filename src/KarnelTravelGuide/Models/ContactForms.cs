@@ -12,11 +12,13 @@ public class BookingForm
     [Display(Name = "Full name")]
     [Required(ErrorMessage = "Please enter your full name.")]
     [StringLength(100, MinimumLength = 2, ErrorMessage = "Please enter your full name.")]
+    [RegularExpression(InputRules.OneLine, ErrorMessage = "Please enter your full name on one line.")]
     public string FullName { get; set; } = "";
 
     [Display(Name = "Email")]
     [Required(ErrorMessage = "Please enter a valid email address.")]
     [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
+    [RegularExpression(InputRules.Email, ErrorMessage = "Please enter a valid email address.")]
     [StringLength(150)]
     public string Email { get; set; } = "";
 
@@ -57,11 +59,13 @@ public class FeedbackForm
     [Display(Name = "Full name")]
     [Required(ErrorMessage = "Please enter your full name.")]
     [StringLength(100, MinimumLength = 2, ErrorMessage = "Please enter your full name.")]
+    [RegularExpression(InputRules.OneLine, ErrorMessage = "Please enter your full name on one line.")]
     public string FullName { get; set; } = "";
 
     [Display(Name = "Email")]
     [Required(ErrorMessage = "Please enter a valid email address.")]
     [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
+    [RegularExpression(InputRules.Email, ErrorMessage = "Please enter a valid email address.")]
     [StringLength(150)]
     public string Email { get; set; } = "";
 
@@ -76,6 +80,7 @@ public class FeedbackForm
 
     [Display(Name = "Subject")]
     [StringLength(150, ErrorMessage = "Subject can be at most 150 characters.")]
+    [RegularExpression(InputRules.OneLine, ErrorMessage = "Please write the subject on one line.")]
     public string? Subject { get; set; }
 
     [Display(Name = "Message")]

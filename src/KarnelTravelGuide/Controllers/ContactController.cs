@@ -73,7 +73,7 @@ public class ContactController : Controller
         }
 
         // ---- Step 4: find or create the customer by email ----
-        var customer = await FindOrCreateCustomer(form.FullName, form.Email, form.Phone);
+        var (customer, otherDetails) = await FindOrCreateCustomer(form.FullName, form.Email, form.Phone);
 
         // ---- Step 5: save the booking with status New; staff confirm it later (A8) ----
         var booking = new Booking
@@ -84,14 +84,14 @@ public class ContactController : Controller
             TravelDate = form.TravelDate!.Value.Date,
             NumberOfPeople = form.NumberOfPeople,
             Quantity = form.Quantity,
-            Note = string.IsNullOrWhiteSpace(form.Note) ? null : form.Note.Trim(),
+            Note = WithContactNote(otherDetails, string.IsNullOrWhiteSpace(form.Note) ? null : form.Note.Trim(), 500),
             Status = "New"
         };
         _db.Bookings.Add(booking);
         await _db.SaveChangesAsync();
 
         // Post-Redirect-Get: refreshing the thank-you page does not send the booking twice
-        TempData["Thanks"] = $"Thank you, {customer.FullName}! Your booking number is #{booking.BookingId}. We will call you within 24 hours to confirm.";
+        TempData["Thanks"] = $"Thank you, {form.FullName.Trim()}! Your booking number is #{booking.BookingId}. We will call you within 24 hours to confirm.";
         return RedirectToAction(nameof(Thanks));
     }
 
@@ -111,13 +111,13 @@ public class ContactController : Controller
             });
         }
 
-        var customer = await FindOrCreateCustomer(form.FullName, form.Email, form.Phone);
+        var (customer, otherDetails) = await FindOrCreateCustomer(form.FullName, form.Email, form.Phone);
         var feedback = new Feedback
         {
             CustomerId = customer.CustomerId,
             Rating = form.Rating,
             Subject = string.IsNullOrWhiteSpace(form.Subject) ? null : form.Subject.Trim(),
-            Message = form.Message.Trim(),
+            Message = WithContactNote(otherDetails, form.Message.Trim(), 2000)!,
             IsRead = false
         };
         _db.Feedbacks.Add(feedback);
@@ -127,7 +127,7 @@ public class ContactController : Controller
         if (feedback.Rating <= Feedback.LowRating)
             await SendLowRatingAlert(feedback, customer);
 
-        TempData["Thanks"] = $"Thank you for your feedback, {customer.FullName}. It helps us improve Karnel Travels.";
+        TempData["Thanks"] = $"Thank you for your feedback, {form.FullName.Trim()}. It helps us improve Karnel Travels.";
         return RedirectToAction(nameof(Thanks));
     }
 
@@ -220,22 +220,31 @@ public class ContactController : Controller
     }
 
     /// <summary>A5 step 4: the email identifies a returning customer; new emails create a customer.</summary>
-    private async Task<Customer> FindOrCreateCustomer(string fullName, string email, string phone)
+    private async Task<(Customer Customer, string? OtherDetails)> FindOrCreateCustomer(string fullName, string email, string phone)
     {
         string key = email.Trim().ToLowerInvariant();
+        string name = fullName.Trim(), tel = phone.Trim();
         var customer = await _db.Customers.FirstOrDefaultAsync(c => c.Email == key);
         if (customer == null)
         {
-            customer = new Customer { FullName = fullName.Trim(), Email = key, Phone = phone.Trim() };
+            customer = new Customer { FullName = name, Email = key, Phone = tel };
             _db.Customers.Add(customer);
+            await _db.SaveChangesAsync();
+            return (customer, null);
         }
-        else
-        {
-            // Keep the latest name and phone the customer gave us
-            customer.FullName = fullName.Trim();
-            customer.Phone = phone.Trim();
-        }
-        await _db.SaveChangesAsync();
-        return customer;
+
+        // A visitor who only knows someone's email must not be able to change that customer's
+        // name or phone on all their bookings. The saved customer stays as it is; details that
+        // differ are kept with this booking / feedback so staff can still see them.
+        bool same = string.Equals(customer.FullName, name, StringComparison.OrdinalIgnoreCase) && customer.Phone == tel;
+        return (customer, same ? null : $"[Contact details given: {name}, {tel}]");
+    }
+
+    /// <summary>Puts the "contact details given" line in front of a note or message, within its length limit.</summary>
+    private static string? WithContactNote(string? otherDetails, string? text, int maxLength)
+    {
+        if (otherDetails == null) return text;
+        string joined = string.IsNullOrEmpty(text) ? otherDetails : otherDetails + " " + text;
+        return joined.Length <= maxLength ? joined : joined[..maxLength];
     }
 }

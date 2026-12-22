@@ -52,6 +52,7 @@ public class HotelsController : CrudController<Hotel>
         return PlacePhotoStore.Describe(main != null, extra);
     }
     protected override string Kind => "hotel";
+    protected override Task<string?> CannotDeleteAsync(Hotel x) => OpenBookingsReason("Hotel", x.HotelId, NameOf(x));
     protected override string NameOf(Hotel x) => x.Name;
     protected override IQueryable<Hotel> ListQuery() =>
         Db.Hotels.Include(x => x.Location).OrderBy(x => x.Location!.City).ThenBy(x => x.Name);
@@ -90,6 +91,7 @@ public class RestaurantsController : CrudController<Restaurant>
         return PlacePhotoStore.Describe(main != null, extra);
     }
     protected override string Kind => "restaurant";
+    protected override Task<string?> CannotDeleteAsync(Restaurant x) => OpenBookingsReason("Restaurant", x.RestaurantId, NameOf(x));
     protected override string NameOf(Restaurant x) => x.Name;
     protected override IQueryable<Restaurant> ListQuery() =>
         Db.Restaurants.Include(x => x.Location).OrderBy(x => x.Location!.City).ThenBy(x => x.Name);
@@ -128,6 +130,7 @@ public class ResortsController : CrudController<Resort>
         return PlacePhotoStore.Describe(main != null, extra);
     }
     protected override string Kind => "resort";
+    protected override Task<string?> CannotDeleteAsync(Resort x) => OpenBookingsReason("Resort", x.ResortId, NameOf(x));
     protected override string NameOf(Resort x) => x.Name;
     protected override IQueryable<Resort> ListQuery() =>
         Db.Resorts.Include(x => x.Location).OrderBy(x => x.Location!.City).ThenBy(x => x.Name);
@@ -145,6 +148,7 @@ public class TransportsController : CrudController<Transport>
 {
     public TransportsController(KarnelDbContext db) : base(db) { }
     protected override string Kind => "route";
+    protected override Task<string?> CannotDeleteAsync(Transport x) => OpenBookingsReason("Transport", x.TransportId, NameOf(x));
     protected override string NameOf(Transport x) => $"{x.TransportType} #{x.TransportId}";
     protected override IQueryable<Transport> ListQuery() =>
         Db.Transports.Include(x => x.FromLocation).Include(x => x.ToLocation)
@@ -165,6 +169,7 @@ public class PackagesController : CrudController<Package>
 {
     public PackagesController(KarnelDbContext db) : base(db) { }
     protected override string Kind => "package";
+    protected override Task<string?> CannotDeleteAsync(Package x) => OpenBookingsReason("Package", x.PackageId, NameOf(x));
     protected override string NameOf(Package x) => x.Title;
     protected override IQueryable<Package> ListQuery() =>
         Db.Packages.Include(x => x.Location).OrderByDescending(x => x.IsActive).ThenBy(x => x.ValidUntil);

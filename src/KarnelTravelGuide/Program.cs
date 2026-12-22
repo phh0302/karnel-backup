@@ -4,6 +4,7 @@
 // =====================================================================
 using System.Globalization;
 using KarnelTravelGuide.Data;
+using KarnelTravelGuide.Helpers;
 using KarnelTravelGuide.Models.Entities;
 using KarnelTravelGuide.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -18,8 +19,14 @@ builder.Configuration.AddJsonFile("appsettings.local.json", optional: true, relo
 
 // ---- Services ----
 
-// MVC controllers with views
-builder.Services.AddControllersWithViews();
+// Do not tell visitors which web server runs the site ("Server: Kestrel" header)
+builder.WebHost.ConfigureKestrel(o => o.AddServerHeader = false);
+
+// MVC controllers with views; text from forms is trimmed before it is validated
+builder.Services.AddControllersWithViews(o => o.ModelBinderProviders.Insert(0, new TrimStringBinderProvider()));
+
+// Counts wrong admin passwords so the login can be locked for a few minutes
+builder.Services.AddMemoryCache();
 
 // Database: SQL Server connection string "KarnelDb" from appsettings.json
 builder.Services.AddDbContext<KarnelDbContext>(options =>
@@ -80,6 +87,17 @@ if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
 }
+// Security headers on every response: no MIME sniffing, the site cannot be shown inside
+// another site's frame (clickjacking), and other sites only get the origin as referrer
+app.Use(async (context, next) =>
+{
+    var h = context.Response.Headers;
+    h["X-Content-Type-Options"] = "nosniff";
+    h["X-Frame-Options"] = "DENY";
+    h["Referrer-Policy"] = "strict-origin-when-cross-origin";
+    await next();
+});
+
 // 404 and other error codes show a friendly page instead of a blank one
 app.UseStatusCodePagesWithReExecute("/Home/Missing");
 

@@ -16,6 +16,9 @@ public class SearchController : Controller
 {
     private readonly KarnelDbContext _db;
 
+    // Longest keyword used in a search; longer text is cut (names and descriptions are far shorter)
+    private const int MaxKeywordLength = 100;
+
     public SearchController(KarnelDbContext db) => _db = db;
 
     // GET /Search?type=Hotel&locationId=5&minPrice=500000&maxPrice=2500000&minQuality=3&quantity=2&onlyAvailable=true
@@ -118,6 +121,9 @@ public class SearchController : Controller
             (c.MinPrice, c.MaxPrice) = (c.MaxPrice, c.MinPrice);
         if (c.Quantity < 1) c.Quantity = 1;
         c.Keyword = string.IsNullOrWhiteSpace(c.Keyword) ? null : c.Keyword.Trim();
+        // Keep the keyword short: a very long one (about 4000 characters) made SQL Server fail
+        // with "String or binary data would be truncated" and the page showed an error
+        if (c.Keyword?.Length > MaxKeywordLength) c.Keyword = c.Keyword[..MaxKeywordLength];
         string[] tabs = { "Spot", "Hotel", "Restaurant", "Resort" };
         if (!tabs.Contains(c.Type)) c.Type = "Hotel";
     }

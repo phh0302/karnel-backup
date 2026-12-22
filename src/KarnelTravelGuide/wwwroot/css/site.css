@@ -209,7 +209,7 @@ a.kt-stat:focus-visible { outline: 3px solid var(--kt-accent); outline-offset: 2
 .kt-copy { border-top: 1px solid rgba(255,255,255,.15); margin: 24px 0 0; padding-top: 16px; font-size: .85rem; }
 
 /* ---- 16. Admin area ---- */
-.kt-admin { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+.kt-admin { display: grid; grid-template-columns: 230px minmax(0, 1fr); min-height: 100vh; }
 .kt-admin-side { background: var(--kt-primary-dark); color: #fff; padding: 20px 0; }
 .kt-admin-side .kt-brand { color: #fff; padding: 0 20px 16px; text-decoration: none; }
 .kt-admin-side a.kt-side-link { display: block; padding: 9px 20px; color: rgba(255,255,255,.85); text-decoration: none; border-left: 3px solid transparent; }
@@ -217,7 +217,8 @@ a.kt-stat:focus-visible { outline: 3px solid var(--kt-accent); outline-offset: 2
 .kt-admin-side a.kt-side-link.active { border-left-color: var(--kt-accent); background: rgba(255,255,255,.08); color: #fff; }
 .kt-admin-main { padding: 28px; min-width: 0; }
 @media (max-width: 767.98px) {
-    .kt-admin { grid-template-columns: 1fr; }
+    /* minmax(0, 1fr): a wide table scrolls inside .kt-table-wrap instead of widening the whole page */
+    .kt-admin { grid-template-columns: minmax(0, 1fr); }
     .kt-admin-side { padding: 12px 0; }
     .kt-admin-side nav { display: flex; overflow-x: auto; }
     .kt-admin-side a.kt-side-link { white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; }
