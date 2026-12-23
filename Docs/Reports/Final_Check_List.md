@@ -19,7 +19,7 @@ Tick every line before uploading. **Only one submission is allowed per group**, 
 
 ## Project Report (in this order)
 
-All parts below are assembled in `Docs/Reports/Project_Report.docx` and `Project_Report.pdf` (94 pages, rebuilt 23/12/2026). Fill in the names, Batch, Group and signatures on the cover and the Certificate page before printing.
+All parts below are assembled in `Docs/Reports/Project_Report.docx` and `Project_Report.pdf` (82 pages, rebuilt 23/12/2026). Fill in the names, Batch, Group and signatures on the cover and the Certificate page before printing.
 
 - [ ] Certificate of Completion (page 2: names, enrollment numbers and signatures still to fill in)
 - [x] Table of Contents
