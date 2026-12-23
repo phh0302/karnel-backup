@@ -68,7 +68,7 @@ Tester: Claude (run for Ha Pham)  Browser: Claude desktop built-in browser (Chro
 | UT-65 | Too many rooms | Hotel with 8 rooms left, quantity 9 | "Only 8 rooms are left at …" | Pass – "Only 8 rooms are left at Dalat Palace Heritage Hotel." |
 | UT-66 | Package date | Package, date after Valid until | Message with the valid period | Pass – "This package runs from 01/11/2026 to 30/04/2027…" |
 | UT-67 | Booking saved | Valid booking | Thank-you page with booking number; row in Bookings with status New | Pass – booking #10, status New in admin |
-| UT-68 | Returning customer | Book again with the same email | No new row in Customers; name/phone updated | Pass – booking #11 with same email: #10 and #11 show the same customer with updated name/phone |
+| UT-68 | Returning customer | Book again with the same email | No new row in Customers; the saved name/phone are not changed; details that differ are kept with the booking | Pass (23/12/2026, after the fix in de076bc) – booking #13 with the same email but another name: no new customer, saved customer unchanged, "[Contact details given: …]" shown with the booking |
 | UT-69 | Refresh after send | Press F5 on the thank-you page | No second booking is created | Pass – F5 goes back to Contact Us; no booking #12 |
 | UT-70 | Feedback required | Send empty feedback | Messages for name, email, phone, rating, message | Pass – 5 messages incl. rating and message |
 | UT-71 | Feedback saved | Valid feedback with 4 stars | Thank-you page; row in Feedbacks, IsRead = 0 | Pass – thank-you page; 4-star feedback shown as Unread |
