@@ -9,6 +9,8 @@ Tick every line before uploading. **Only one submission is allowed per group**, 
 - [x] http://www.karneltravelguide.com opens the Home Page (hosts script + port 80 profile)
 - [x] Every menu link works; no 404 from the menu or footer
 - [x] All tests in `Docs/Testing/Unit_Testing_Checklist.md` are Pass (79 of 79)
+- [x] Extended test cases in `Docs/Testing/Karnel_Test_Cases.xlsx` run: 1,993 of 2,008 Pass; the 11 failing ones are known Low limitations and 4 are blocked (Review report 3.1)
+- [ ] For the demo, run the site with the **Production** profile (no error details shown)
 - [x] Admin login works with the credentials in the setup guide
 - [x] Photos are in `wwwroot/images/` with the names from the database; every hotel, restaurant and resort shows its gallery
 - [x] A confirmed booking and a "List your business" request each produce an email (sent, or saved in `App_Data/OutgoingMail`)
@@ -17,7 +19,7 @@ Tick every line before uploading. **Only one submission is allowed per group**, 
 
 ## Project Report (in this order)
 
-All parts below are assembled in `Docs/Reports/Project_Report.docx` and `Project_Report.pdf` (96 pages, built 10/12/2026). Fill in the names, Batch, Group and signatures on the cover and the Certificate page before printing.
+All parts below are assembled in `Docs/Reports/Project_Report.docx` and `Project_Report.pdf` (107 pages, rebuilt 23/12/2026). Fill in the names, Batch, Group and signatures on the cover and the Certificate page before printing.
 
 - [ ] Certificate of Completion (page 2: names, enrollment numbers and signatures still to fill in)
 - [x] Table of Contents

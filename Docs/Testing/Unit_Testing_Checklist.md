@@ -4,6 +4,8 @@ Run each test on the sample data from `02_seed_data.sql` and `04_more_places.sql
 
 Tester: Claude (run for Ha Pham)  Browser: Claude desktop built-in browser (Chromium)  Date: 02/12/2026
 
+> This list holds the 79 main tests. The full set of **2,008 test cases** (wrong input, attacks and checks over every place, link and picture), with results, is in `Docs/Testing/Karnel_Test_Cases.xlsx`; its *Old ID* column links each one to the IDs below. Summary: Project Review and Monitoring Report, section 3.1.
+
 ## 1. Navigation and layout
 
 | ID | Test | Steps | Expected result | Result |

@@ -49,7 +49,7 @@ BEGIN
   IF category is not empty   THEN query ← query WHERE Category = category
   IF locationId is not empty THEN query ← query WHERE LocationId = locationId
   IF keyword is not empty    THEN
-      keyword ← TRIM(keyword)
+      keyword ← first 100 characters of TRIM(keyword)   // a 4,000-character keyword made SQL Server fail
       query ← query WHERE Name CONTAINS keyword OR Description CONTAINS keyword
   END IF
   results ← query ORDER BY IsFeatured DESC, Name
@@ -128,9 +128,11 @@ END
 ```
 BEGIN
   errors ← empty list
-  // 1. Validate the form
-  IF fullName is empty                     THEN ADD "Please enter your full name."              TO errors
-  IF email does not match name@domain.tld  THEN ADD "Please enter a valid email address."       TO errors
+  // 1. Validate the form (every text is trimmed first, so "   A   " counts as one letter)
+  IF fullName is shorter than 2 letters
+     OR fullName has a line break          THEN ADD "Please enter your full name."              TO errors
+  IF email does not match name@domain.tld
+     (no spaces, a dot in the domain, no "..") THEN ADD "Please enter a valid email address."   TO errors
   IF phone is not 10 digits starting with 0 THEN ADD "Please enter a 10-digit phone number."   TO errors
   IF travelDate < TODAY                    THEN ADD "Travel date cannot be in the past."        TO errors
   IF numberOfPeople NOT BETWEEN 1 AND 50   THEN ADD "Number of people must be from 1 to 50."    TO errors
@@ -153,8 +155,10 @@ BEGIN
   customer ← SELECT FROM Customers WHERE Email = LOWER(TRIM(email))
   IF customer not found THEN
       customer ← INSERT INTO Customers (fullName, LOWER(TRIM(email)), phone)
-  ELSE
-      UPDATE customer SET FullName = fullName, Phone = phone
+  ELSE IF fullName or phone differ from the saved customer THEN
+      // Do NOT overwrite the saved customer: anyone who knows an email could otherwise
+      // change that customer's name and phone on all their bookings.
+      note ← "[Contact details given: fullName, phone] " + note
   END IF
 
   // 5. Save the booking; staff confirm and adjust availability later (A8)
@@ -189,12 +193,16 @@ END
 ```
 BEGIN
   IF username or password is empty THEN error "Please enter username and password."; STOP
+  failures ← wrong-password count for username (kept in memory for 5 minutes)
+  IF failures ≥ 5 THEN error "Too many wrong passwords. Please wait 5 minutes and try again."; STOP
   admin ← SELECT FROM Admins WHERE Username = username
   IF admin not found
      OR PasswordHasher.VerifyHashedPassword(admin, admin.PasswordHash, password) = Failed THEN
+      failures ← failures + 1
       error "Username or password is incorrect."            // same message for both cases
       STOP
   END IF
+  clear the wrong-password count for username
   UPDATE admin SET LastLoginAt = NOW
   create authentication cookie with admin.AdminId and admin.FullName
   REDIRECT to /admin
@@ -214,6 +222,8 @@ BEGIN
   booking ← SELECT FROM Bookings WHERE BookingId = bookingId
   IF booking not found THEN error "Booking not found"; STOP
   IF (booking.Status, newStatus) is not an allowed change THEN error "This status change is not allowed"; STOP
+  IF newStatus = 'Contacted' AND the booked service no longer exists THEN
+      error "Booking #… cannot be confirmed: its … no longer exists. Please cancel it and contact the customer."; STOP
 
   BEGIN TRANSACTION
     IF newStatus = 'Contacted' THEN            // staff confirmed with the customer: hold the capacity
@@ -237,6 +247,8 @@ END
 ```
 
 Emails go through the SMTP server in the `Email` settings. When no SMTP server is set, the email is saved as an `.eml` file in `App_Data/OutgoingMail` so it can still be checked.
+
+**Deleting a place.** Bookings have no foreign key to the service, so the admin pages check it in code: a hotel, restaurant, resort, route or package that still has bookings with status New or Contacted cannot be deleted ("… has n open booking(s) (New or Contacted). Complete or cancel them before deleting it.").
 
 ## A9. Add photos to a place
 

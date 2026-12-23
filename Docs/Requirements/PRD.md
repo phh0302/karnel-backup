@@ -156,6 +156,7 @@ Công ty muốn có một **website gắn với tên miền riêng** để thu h
 | NFR-06 | Hiển thị tốt trên máy tính và điện thoại (responsive) | [ĐỀ XUẤT] |
 | NFR-07 | Mỗi trang tải xong trong khoảng 3 giây ở môi trường demo | [ĐỀ XUẤT] |
 | NFR-08 | Chống SQL Injection (dùng tham số hóa truy vấn), mã hóa mật khẩu admin | [ĐỀ XUẤT] |
+| NFR-09 | Kiểm tra dữ liệu nhập ở cả trình duyệt và server (cắt khoảng trắng, email đúng dạng, tên trên một dòng); khóa đăng nhập admin 5 phút sau 5 lần sai mật khẩu; gửi header bảo mật (chống MIME sniffing, chống bị nhúng khung) | [BỔ SUNG sau kiểm thử mở rộng] |
 
 ---
 

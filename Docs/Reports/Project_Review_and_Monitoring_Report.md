@@ -51,6 +51,26 @@ The Actual column uses the dates of the Git commits for each phase (see `git log
 | Code standards | 2 | 2 | 0 | UT-95 (missing comments) |
 | **Total** | **79** | **79** | **0** | – (UT-115 alert email confirmed in the staff mailbox on 16/12) |
 
+### 3.1 Extended test run (21 – 23/12/2026)
+
+After the checklist above, the test cases were extended to **2,008** and all of them were run by hand in the browser on the PC (`http://localhost:5080`). They are kept in `Docs/Testing/Karnel_Test_Cases.xlsx` (sheets *Summary*, *Test Cases*, *Bugs*, *Requirements*), numbered UT-0001 – UT-2008; the column *Old ID* links them to the 79 tests above.
+
+What was added: wrong-input tests on every form field (empty, too short, too long, limits such as 0 / 1 / 50 / 51), attacks (secret files, path traversal, admin pages without login, SQL injection, XSS, CSRF, open redirect, mass assignment, upload attacks, email header injection, flooding), and data-driven checks over every place, city, route pair, link and image (prices, rooms left and stars on each detail page match Admin; every link opens; every picture loads).
+
+| Module | Tests | Pass | Fail | Blocked |
+| --- | --- | --- | --- | --- |
+| Navigation and layout | 325 | 325 | 0 | 0 |
+| Home and About Us | 10 | 10 | 0 | 0 |
+| Search | 383 | 380 | 3 | 0 |
+| Information pages | 702 | 702 | 0 | 0 |
+| Contact Us | 294 | 292 | 2 | 0 |
+| Admin | 169 | 166 | 2 | 1 |
+| Code standards | 28 | 25 | 0 | 3 |
+| Security (attacks) | 97 | 93 | 4 | 0 |
+| **Total** | **2,008** | **1,993 (99.5 %)** | **11** | **4** |
+
+The extended run found **32 bugs**. The 21 that matter (2 High, 8 Medium, 11 Low) were fixed in commit `de076bc` and re-tested on 23/12/2026; they are marked *Pass after fix*. The 11 tests that still fail are Low bugs kept as known limitations (section 4, items 14 – 15). The 4 blocked tests need SQL Server Management Studio or Visual Studio on the PC (or a case the website cannot create).
+
 ## 4. Issues and decisions
 
 | # | Issue | Decision | Owner |
@@ -67,11 +87,15 @@ The Actual column uses the dates of the Git commits for each phase (see `git log
 | 10 | Photos supplied by the team have no recorded source or licence | Noted in `Docs/Image_Credits.md`; check or replace before real publishing | C |
 | 11 | Link after approving a request opened a 404 page | Found by UT-106; the detail action is `Information/Hotel/{id}`, link fixed | A |
 | 12 | Low ratings were easy to miss among other feedback | Low ratings not read yet go first with a red border; dashboard tile; staff reply by email and the reply is kept (A12) | A |
+| 13 | The extended test run (section 3.1) found 32 bugs | Fixed the 2 High, 8 Medium and 11 of the Low ones (commit `de076bc`): search keyword cut to 100 characters (a 4,000-character keyword gave an error page); stricter email check; form text trimmed before it is checked; names, subject and address on one line; a visitor can no longer change a customer's name or phone just by using their email; a place with open bookings cannot be deleted and a booking for a deleted place cannot be confirmed; admin login locked for 5 minutes after 5 wrong passwords; security headers added and the server name hidden; admin tables scroll inside their box on phones | A |
+| 14 | Known limitations (Low, not fixed) | No limit on how often a form can be sent; travel dates have no upper limit (e.g. 2100); a price or quantity too big to read is ignored instead of refused; the duplicate-name check does not see double spaces; Image URL in the admin forms accepts any text; a file that only starts like a GIF is accepted as a photo; a city name typed as a keyword finds nothing | A |
+| 15 | Requests changed by hand (browser tools) | Sending a city id that does not exist, or an id on *Add*, gives an error page instead of a message; nothing is saved. Run the site with the **Production** profile for the demo so error details are never shown (in Development the full error is displayed) | A |
 
 ## 5. Lessons learned
 
 - Writing the test cases with each feature (UT-97 – UT-109) found two problems before users did: the 404 link after approving a request, and the menu wrapping onto two lines on 1024 px screens.
 - Real content takes longer than code: every photo had to be checked so that it shows the place itself, and its source recorded.
+- Testing wrong input and attacks, not only the normal path, found the bugs that mattered most: a 4,000-character search keyword crashed the search page, and a customer's details could be overwritten by anyone who knew their email. Data-driven checks (every place, link and picture) found none, which shows the content itself was consistent.
 - Keep secrets out of Git from the start (`appsettings.local.json`), and create the database automatically so the site runs straight after cloning on another PC.
 
 ## 6. Sign-off

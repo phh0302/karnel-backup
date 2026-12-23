@@ -162,6 +162,7 @@ Each requirement traces to the numbered client requirement (CR) in the assignmen
 | NFR-05 | All pages follow one GUI Standards Document | Team |
 | NFR-06 | Pages display correctly on desktop and mobile screens | Team |
 | NFR-07 | Database queries are parameterised and the admin password is stored hashed | Team |
+| NFR-08 | Form input is checked on the server as well as in the browser (text trimmed, strict email format, names on one line); the admin login is locked for 5 minutes after 5 wrong passwords; every page sends security headers (no MIME sniffing, no framing by other sites) | Team (added after the extended tests) |
 
 ## 8. Inputs and Expected Outputs
 

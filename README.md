@@ -12,7 +12,7 @@ Built with **ASP.NET Core MVC 8 (C#)**, **Entity Framework Core** and **Microsof
 | `Docs/Requirements` | PRD (Vietnamese) and Customer Requirement Specification |
 | `Docs/Planning` | Workflow page, to-do checklist, Project Plan & Task Sheet |
 | `Docs/Design` | ERD, database design, algorithms, GUI standards, interface design |
-| `Docs/Testing` | Unit testing checklist |
+| `Docs/Testing` | Unit testing checklist (79 main tests) and `Karnel_Test_Cases.xlsx` (2,008 test cases with results) |
 | `Docs/Reports` | Project Report (Word and PDF), status reports, review report, final checklist, setup guide |
 | `scripts` | `setup-hosts.ps1` (www.karneltravelguide.com on this PC) and `make-zip.cmd` (builds the final submission ZIP) |
 | `Screenshots` | Pictures of every page (public, admin and mobile) for the Project Report |

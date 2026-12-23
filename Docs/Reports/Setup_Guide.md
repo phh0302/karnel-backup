@@ -41,6 +41,12 @@ dotnet run --launch-profile http
 
 Open http://localhost:5080. In Visual Studio, open `KarnelTravelGuide.sln`, choose the **http** profile and press F5.
 
+For a demo or the final check, run in **Production** mode so a visitor never sees technical error details (Development shows the full error page):
+
+```
+dotnet run --launch-profile http --environment Production
+```
+
 ## 5. Use the real address www.karneltravelguide.com (CRS FR-01)
 
 1. Open PowerShell **as Administrator** in the project folder and run:
@@ -91,6 +97,8 @@ For Gmail, turn on 2-Step Verification and create an **App password** in your Go
 | Database | `KarnelTravelDB` on your SQL Server, Windows authentication |
 
 Change the admin password before any real use. The `Admins.PasswordHash` column stores an ASP.NET Core `PasswordHasher` hash, not the password.
+
+After **5 wrong passwords** for one username the login is locked for **5 minutes** ("Too many wrong passwords. Please wait 5 minutes and try again."). Restarting the site also clears the lock.
 
 ## 9. Backup for the final submission
 
